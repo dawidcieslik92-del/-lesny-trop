@@ -26,7 +26,7 @@ const recovery=stamina;food=water=0;exert(1,false);assert(stamina<2*recovery);
 assert(consume(0));assert.equal(food,55);assert(consume(1));assert.equal(water,60);
 assert(consume(2));const boosted=stamina;assert(exert(1,true));assert.equal(stamina,boosted);
 time=12;exert(1,true);assert(stamina<boosted);
-assert(!purchase(1));profile.money=3;x=2.8;z=-3.6;assert(purchase(1));x=z=0;assert.equal(profile.stock[1],2);
+assert(!purchase(1));profile.money=3;x=3.5;z=6.8;assert(purchase(1));x=z=0;assert.equal(profile.stock[1],2);
 duel=true;assert(!purchase(0));duel=false;time=0;profile=fresh();food=water=stamina=100;boostUntil=0;
 function near(t){things.length=0;add(t,0,.4);step(.01)}
 let chimes=0;ringSale=()=>chimes++;near('shop');action();assert.equal(chimes,0);near('gold');action();assert.equal(gesture.kind,'pick');assert(things[0].cut&&things[0].gone);assert.equal(goods.length,1);near('shop');action();assert.equal(points,50);assert.equal(chimes,1);
