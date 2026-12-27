@@ -36,8 +36,8 @@ mat.onBeforeCompile=s=>{
  vec4 earth=mix(texture2D(map,p),texture2D(litter,p*1.37),coverage);
  float yard=(1.-smoothstep(7.5,8.,world.y))*step(-8.,world.y)*step(abs(world.x),11.7);
  vec4 rock=texture2D(gravel,p);
- float stripe=min(abs(abs(world.x)-1.47),abs(abs(world.x)-6.1));
- rock.rgb+=vec3(.39,.36,.28)*(1.-smoothstep(.028,.052,stripe))*step(1.3,world.y);
+ float stripe=min(abs(world.x+11.1),min(abs(world.x+6.225),abs(world.x+1.375)));
+ rock.rgb+=vec3(.39,.36,.28)*(1.-smoothstep(.028,.052,stripe))*step(-6.5,world.y)*step(world.y,-2.5);
  diffuseColor*=mix(earth,rock,yard);`)
 };
 const ground=new T.Mesh(geom,mat);ground.receiveShadow=true;scene.add(ground);
@@ -171,7 +171,7 @@ wildlifeLoader.loadAsync(new URL('vendor.glb',manifestURL).href).then(asset=>{
   anchor.add(root);const mixer=new T.AnimationMixer(root),idle=mixer.clipAction(clip),look=mixer.clipAction(asset.animations.find(a=>a.name==='look_around')||clip),wave=mixer.clipAction(asset.animations.find(a=>a.name==='wave')||clip);idle.play();vendorActors.push({anchor,type,mixer,idle,look,wave,current:idle,near:false,elapsed:0,next:8+Math.random()*5,transaction:0,arm:root.getObjectByName('forearm_R'),hand:root.getObjectByName('hand_R')});
  }
 }).catch(e=>console.warn('Vendor unavailable',e));
-fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
+await fetch(manifestURL).then(r=>{if(!r.ok)throw Error("Wildlife manifest HTTP "+r.status);return r.json()}).then(async manifest=>{
  for(const [species,entry] of Object.entries(manifest)){
   if(!entry.file||!entry.clips?.idle||!entry.clips?.walk||!entry.clips?.run)continue;
   try{
@@ -181,7 +181,8 @@ fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
    animalModels.set(species,{asset,entry});
   }catch(e){console.warn('Wildlife asset unavailable:',species,e)}
  }
-}).catch(()=>{});
+});
+if(!animalModels.has('boar'))throw Error('Required 3D boar model could not load');
 function animatedAnimal(o,ground,dt){
  const model=animalModels.get(o.type);if(!model)return false;
  let actor=animalActors.get(o);
@@ -192,10 +193,10 @@ function animatedAnimal(o,ground,dt){
  }
  actor.root.visible=true;actor.root.position.set(o.x,ground,-o.z);
  actor.root.rotation.y=-o.heading+(model.entry.yaw||0);
- const state=(o.running||o.until>0)?'run':o.walking?'walk':'idle';
+ const state=o.type==='boar'&&o.attackUntil>lastWildTime?'attack':(o.running||o.until>0)?'run':o.walking?'walk':'idle';
  const clip=model.asset.animations.find(a=>a.name===model.entry.clips[state]);
  const action=actor.mixer.clipAction(clip);
- if(action!==actor.action){actor.action?.fadeOut(.15);action.reset().fadeIn(.15).play();actor.action=action}
+ if(action!==actor.action){actor.action?.fadeOut(.15);action.reset().setLoop(state==='attack'?T.LoopOnce:T.LoopRepeat,state==='attack'?1:Infinity).fadeIn(.15).play();actor.action=action}
  actor.mixer.update(dt);return true;
 }
 const vendorTransaction=e=>{for(const v of vendorActors)if(v.type===e.detail&&v.anchor.visible)v.transaction=1.6};window.addEventListener('vendor-transaction',vendorTransaction);
@@ -258,3 +259,4 @@ frame.dispose=()=>{
 };
 return frame
 }
+

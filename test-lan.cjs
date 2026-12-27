@@ -3,6 +3,15 @@ app.listen(0,'127.0.0.1',async()=>{
 try{
 const url='http://127.0.0.1:'+app.address().port
 assert((await (await fetch(url)).text()).includes('window.localRace=true'))
+const manifest=await (await fetch(url+'/animals/manifest.json')).json();
+assert.equal(manifest.boar.file,'boar.glb');
+const model=await fetch(url+'/animals/boar.glb');
+assert.equal(model.status,200);
+assert.equal(model.headers.get('content-type'),'model/gltf-binary');
+assert.equal(Buffer.from(await model.arrayBuffer()).readUInt32LE(0),0x46546c67);
+assert.equal((await fetch(url+'/animals/basis/basis_transcoder.wasm')).headers.get('content-type'),'application/wasm');
+assert.equal((await fetch(url+'/animals/fox.glb')).status,404);
+
 const post=async data=>fetch(url+'/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
 const A=await (await post({op:'new'})).json()
 assert((await (await post({...A,op:'poll'})).json()).wait)
@@ -15,3 +24,4 @@ await poll(A,12,false);assert.equal((await poll(B,25,true)).points,12)
 let last=await poll(A,20,true);assert(last.end);assert.equal(last.points,25);assert.equal((await poll(B,88,true)).points,20)
 console.log('LAN OK')
 }finally{app.close()}})
+

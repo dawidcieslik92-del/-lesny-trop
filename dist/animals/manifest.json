@@ -1,0 +1,15 @@
+{
+  "boar": {
+    "file": "boar.glb",
+    "clips": {
+      "idle": "Idle",
+      "walk": "Walk",
+      "run": "Run",
+      "attack": "Attack"
+    },
+    "scale": 1,
+    "yaw": 3.141592653589793,
+    "source": "https://mint.gg/api/moving-packs/free/wild-boar",
+    "license": "CC0-1.0"
+  }
+}

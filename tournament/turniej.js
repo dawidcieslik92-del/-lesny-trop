@@ -3,9 +3,9 @@ const habitats={random:'Losowy',mixed:'Mieszany',leaf:'Liściasty',pine:'Iglasty
 const targets={leaf:['cap','red','chan'],pine:['cap','bay','chan','butter','saffron'],mixed:['cap','red','bay','chan','butter','saffron']};
 function describe(r){return (r.mode==='weight'?names[r.species]+' · '+r.goal+' g':modes[r.mode])+' · '+habitats[r.biome]}
 const modes={count:'Najwięcej grzybów',variety:'Najwięcej gatunków',price:'Największy utarg',clean:'Czysty las',weight:'Wyścig na wagę'};
-const lobby=$('match'),panel=$('panel');
+const lobby=$('cupView'),panel=$('panel');
 lobby.open=true;
-lobby.innerHTML=`<summary>Turnieje · 2–8 osób</summary>
+lobby.innerHTML=`<h2>Turnieje · 2–8 osób</h2>
 <section id="lounge">
 <p>Podaj pseudonim i dołącz do otwartego turnieju lub wpisz kod otrzymany od gracza.</p>
 <input id="nickname" maxlength="16" placeholder="Twój nick" aria-label="Twój nick" style="width:100%">
@@ -27,15 +27,15 @@ function raceOptions(){
  $('speciesPick').innerHTML=(targets[$('biome').value]||targets.mixed).map(k=>'<option value="'+k+'">'+names[k]+'</option>').join('')
 }
 $('kind').onchange=$('biome').onchange=raceOptions;raceOptions();
-panel.insertBefore(lobby,$('shopTab'));
+$('cupStatus').textContent='2–8 graczy · wspólny las';
 document.head.insertAdjacentHTML('beforeend','<style>select{background:#263f35;color:white;border:1px solid #fff4;padding:8px;border-radius:10px;font-size:16px}#cupNote{color:#ffd497}#pin{user-select:text}#list button{display:block;margin:7px 0}</style>')
 let session=null,game=null,busy=false,next=null,errors=0,netTimer,requestId=0;
 const note=s=>$('cupNote').textContent=s;
 const normalStep=step,normalRender=render,normalAction=action,normalSummary=summary;
 summary=function(){normalSummary();if(!session){$('lounge').hidden=active||!ready;if(active)note('Wybierz Nowa runda i otwórz Turnieje przed pierwszym krokiem.')}};
-$('info').onclick=()=>{lobby.open=true;pause();if(!session&&!active)browse()};
-$('wallet').onclick=()=>{lobby.open=false;$('shopTab').open=true;pause()};
-panel.addEventListener('cancel',e=>{if(session&&!duel)e.preventDefault()});
+$('closeBag').onclick=$('resume').onclick=()=>closePanel();
+$('cupMode').onclick=()=>{showPanel('cup');if(!session&&!active)browse()};
+const normalClosePanel=closePanel;closePanel=function(){if(session&&!duel){if(!game||game.left===null)next={op:game?.me===0?'cancel':'leave'};else note('Turniej zaraz się zacznie.');return}normalClosePanel()};
 async function post(data){
  const r=await fetch('api.php',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(6000)});
  const res=await r.json();if(!r.ok)throw Error(res.error||'Błąd serwera');return res
@@ -86,7 +86,7 @@ function updateRoom(r){
  $('versus').textContent=ranking;
  if(r.left<=0){
  const high=Math.max(...r.players.map(p=>p[3])),winners=r.players.filter(p=>p[3]===high);
- ended=true;radar.hidden=true;$('resume').hidden=true;$('title').textContent=(winners.length>1?'Remis · ':'Wygrywa ')+winners.map(p=>p[0]).join(', ');summary();if(!panel.open)panel.showModal()
+ ended=true;radar.hidden=true;$('resume').hidden=true;showPanel('end');$('title').textContent=(winners.length>1?'Remis · ':'Wygrywa ')+winners.map(p=>p[0]).join(', ')
  }
 }
 async function tick(){
@@ -95,15 +95,17 @@ async function tick(){
  const r=await post({...session,...cmd,x,z});errors=0;
  if(r.ok){location.reload();return}
  updateRoom(r);if(r.left===0)return
- }catch(e){note(e.message);if(++errors>=4){ended=true;$('title').textContent='Utracono połączenie';$('reset').hidden=false;$('resume').hidden=true;$('waiting').hidden=true;if(!panel.open)panel.showModal();return}}
+ }catch(e){note(e.message);if(++errors>=4){ended=true;showPanel('end');$('title').textContent='Utracono połączenie';return}}
  netTimer=setTimeout(tick,duel?200:650)
 }
 action=function(){
  if(!session)return normalAction();
  if(!duel||ended||!target||target.gone||blocked>time||panel.open||next)return;
- next=target.type==='shop'?{op:'sell'}:target.type==='bin'?{op:'bin'}:{op:'pick',item:things.indexOf(target)}
+ if(target.type==='shop'||target.type==='bin'){showPanel(target.type,target);return}
+ next={op:'pick',item:things.indexOf(target)}
 };
 $('action').onclick=action;
+const normalCompleteTransaction=completeTransaction;completeTransaction=function(){if(!session)return normalCompleteTransaction();if(!duel||ended||next||!dialogTarget||dist(dialogTarget)>(view==='shop'?3.2:2.55))return;next={op:view==='shop'?'sell':'bin'};closePanel()};
 step=function(dt){
  if(!session)return normalStep(dt);
  if(!duel||ended)return;
@@ -124,3 +126,4 @@ render=function(){
  g.font='bold '+Math.max(14,W/65)+'px system-ui';g.textAlign='center';g.fillStyle='white';g.shadowColor='black';g.shadowBlur=6;g.fillText(name,screen,foot-h-10);g.shadowBlur=0
  }
 }
+

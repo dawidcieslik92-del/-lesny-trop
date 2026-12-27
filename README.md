@@ -1,13 +1,13 @@
-# Leśny Trop 0.6.2
+# Leśny Trop 0.7.0
 
 [Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
-Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
+Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza po wyborze trybu wyprawy. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
 ## Start
 
 - Na komputerze rozpakuj cały ZIP. Plik dist/index.html działa bez instalacji w trybie 2,5D. Zachowaj wszystkie pliki w folderze dist.
 - Dla pełnej grafiki i gry na telefonach uruchom na komputerze z Node.js 22 lub nowszym plik Gra-WiFi.cmd (Windows) albo polecenie node lan.cjs w katalogu projektu. Otwórz adres wyświetlony w terminalu na obu urządzeniach. Korzystaj z zaufanej sieci domowej. Serwer nasłuchuje na porcie 8080, używa HTTP i działa do zamknięcia okna. Nie przekierowuj portu na internet.
-- Gra dla każdego z linkiem działa też bez instalacji pod adresem https://lesny-trop-grzybobranie.awareember128.chatgpt.site
+- Gra dla każdego z linkiem działa też bez instalacji pod adresem https://dawidcieslik92-del.github.io/-lesny-trop/
 - Telefon obsługuje dwa drążki. Lewy porusza postacią, prawy obraca kamerę i pozwala spojrzeć pod nogi. Dotknięcie lasu nie steruje kamerą. Na komputerze użyj WASD, strzałek w lewo i prawo lub przeciągania myszą, E do akcji, Shift do biegu i P do menu. Menu zatrzymuje tylko rundę solo.
 
 Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać zajęte miejsca. W środku są zbiory według gatunku, znalezione odpady, stan wyposażenia i prowiant. Przycisk z trzema kreskami otwiera menu gry.
@@ -22,7 +22,7 @@ Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki 
 
 ## Pojedynek
 
-Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Wybierz Bot, aby grać bez połączenia z drugim urządzeniem, albo Gracz, żeby otworzyć pokój. Pierwszy gracz tworzy pokój i podaje drugiemu sześciocyfrowy kod. Drugi wpisuje go i wybiera Dołącz. Obaj używają tej samej wersji i trybu połączenia. Wynik widać na żywo. Każdy ma identyczną mapę, osobne zbiory i podstawowy sprzęt. Zamiast czasu dzik i pszczoły odbierają punkty. Po meczu wróć do solo przez Nową rundę.
+Na ekranie startowym wybierz Pojedynek albo Graj ze znajomym. Wybierz Bot, aby grać bez połączenia z drugim urządzeniem, albo Gracz, żeby otworzyć pokój. Pierwszy gracz tworzy pokój i podaje drugiemu sześciocyfrowy kod. Drugi wpisuje go i wybiera Dołącz. Obaj używają tej samej wersji i trybu połączenia. Wynik widać na żywo. Każdy ma identyczną mapę, osobne zbiory i podstawowy sprzęt. Zamiast czasu dzik odbiera punkty. Po meczu wróć do menu głównego.
 
 - Serwer domowy łączy graczy przez Wi-Fi bez zewnętrznej sygnalizacji. Adres z terminala działa w tej samej sieci. Sieci gościnne mogą blokować połączenia między urządzeniami.
 - Poza serwerem domowym gra oferuje eksperymentalne WebRTC przez PeerJS Cloud i STUN. Połączenie jest nawiązywane dopiero po utworzeniu pokoju lub dołączeniu. Udostępniaj kod wyłącznie znajomemu. Obie osoby otwierają ten sam link. Brak własnego TURN, więc część sieci może blokować zestawienie połączenia.
@@ -32,12 +32,12 @@ Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Wybierz Bot, aby gra
 
 Tryb WebGL 2 zawiera teren proceduralny, pnie i grzyby przestrzenne, światło kierunkowe i mgłę. Część obiektów i roślinności to płaskie obrazy. Gdy WebGL 2 jest niedostępne, uruchamia się wariant zgodności. Bieżący tryb sprawdzisz w Menu → Jak grać.
 
-- Interfejs korzysta z Tabler Icons 3.31.0 (MIT) i Barlow Semi Condensed z Fontsource 6.0.1 (OFL). Pliki osadzone w dist/assets.css działają lokalnie. Układ opisuje dist/hud.css.
+- Interfejs korzysta z Tabler Icons 3.31.0 (MIT) i Barlow Semi Condensed z Fontsource 6.0.1 (OFL). Pliki osadzone w dist/assets.css działają lokalnie. Układ opisują dist/hud.css i dist/interface.css. Joysticki: NippleJS 0.10.2 (MIT) z regulacją czułości, martwej strefy i przezroczystości. Każde okno wyprawy ma przycisk X i obsługuje Esc.
 - Three.js 0.180.0 i simplex-noise 4.0.3 do grafiki i terenu. PeerJS 1.5.5 do połączeń. Licencje w dist/NOTICE.txt.
 - Poly Haven, CC0, tekstury zmniejszone do WebP z 1K JPG. https://polyhaven.com/a/forest_ground_05 i https://polyhaven.com/a/pine_bark (kolor i normalne OpenGL) oraz https://polyhaven.com/a/forest_leaves_03 (kolor). https://polyhaven.com/license
 - Panorama, atlas i tekstury z wersji 0.2 powstały na potrzeby projektu z użyciem generatora obrazów.
 
-Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego i PeerJS użyj npm ci i npm run build. Kod aplikacji jest w dist/index.html, dist/hiker.js oraz src/forest.js.
+Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego użyj npm ci, node scripts/import-wildlife.mjs i npm run build. Modele GLB zapisano lokalnie, aby budowa nie zależała od ich dostawców. Kod aplikacji jest w dist/index.html, dist/hiker.js oraz src/forest.js.
 
 ## Wyprawy i turnieje w 0.6
 
@@ -59,3 +59,4 @@ sleep 1
 node tournament/test.cjs
 kill -- -$pid
 ```
+

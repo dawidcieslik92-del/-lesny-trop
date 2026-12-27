@@ -1,27 +1,58 @@
 <!doctype html><html lang="pl"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Leśny Trop • Grzybobranie</title>
-<link rel="stylesheet" href="assets.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="game-icons.css"><link rel="stylesheet" href="inventory.css">
+<link rel="stylesheet" href="assets.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="game-icons.css"><link rel="stylesheet" href="inventory.css"><link rel="stylesheet" href="interface.css">
 <style>html,body{position:fixed;inset:0;width:100%;height:100%;overflow:hidden;overscroll-behavior:none;touch-action:none}html:has(dialog[open]),body:has(dialog[open]){touch-action:pan-y}dialog,dialog *{touch-action:pan-y}dialog{overscroll-behavior:contain}#joy,#aim,#scene,#gl{touch-action:none;-webkit-touch-callout:none}</style><canvas id="gl"></canvas><canvas id="scene"></canvas>
 <div id="lens" hidden></div><button hidden id="scope" class="ic-optics" aria-label="Lornetka" aria-pressed="false">3×</button><header>
  <div id="stats"><span class="ic-clock" id="score"></span><span class="ic-trophy" id="points"></span></div>
  <button id="wallet" aria-label="Sklep i saldo"><span class="ic-coins" id="money"></span><span id="level"></span></button>
- <button id="info" class="ic-menu-2" aria-label="Menu · 1 na 1" title="Menu · 1 na 1"></button>
+ <button id="info" class="ic-menu-2" aria-label="Menu wyprawy" title="Menu wyprawy"></button>
  <button id="bag" class="ic-backpack" aria-label="Otwórz plecak" title="Plecak (B)"><span id="load"></span></button>
 </header>
 <div id="compass"><div id="dial"><b>N</b><i>S</i><div id="needle"></div></div></div>
 <div class="glass" id="home"></div><div class="glass" id="goal"></div><div class="glass" id="say" aria-live="polite"></div>
 <button id="vitals" aria-label="Zdrowie, kondycja i prowiant"><i class="ic-life" title="Zdrowie"></i><progress id="hp" aria-label="Zdrowie" max="100" value="100"></progress><i class="ic-stamina" title="Kondycja"></i><progress aria-label="Kondycja" id="energy" max="100" value="100"></progress><i class="ic-food" title="Sytość"></i><progress aria-label="Sytość" id="meal" max="100" value="100"></progress><i class="ic-aqua" title="Nawodnienie"></i><progress aria-label="Nawodnienie" id="drink" max="100" value="100"></progress><span id="boost"></span></button>
-<button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><div id="nearby" class="glass"></div><footer><div id="joy"><i id="dot" class="ic-arrows-move"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run" class="ic-run" aria-pressed="false">Bieg</button><button id="action" class="ic-mushroom" aria-describedby="nearby">Ścinaj</button></div><div id="aim"><i id="nub" class="ic-eye"></i></div></footer>
-<dialog id="panel" aria-labelledby="title"><button class="ic-x" id="closeBag" aria-label="Zamknij plecak"></button><h1 id="title"></h1><section id="inventory"></section><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
-<details id="provisions"><summary>Prowiant</summary><p id="statusFood"></p><div id="pack"></div><p>Głód i pragnienie przyspieszają zmęczenie i spowalniają odpoczynek. Po wyczerpaniu wrócisz do biegu przy 25% kondycji.</p></details>
-<details id="shopTab"><summary>Sklep i wyposażenie</summary><p id="notice"></p><div id="wares"></div></details>
-<details id="match"><summary>Pojedynek 1 na 1</summary><p>Wybierz przeciwnika przed pierwszym krokiem. Każdy ma własne zbiory na tej samej mapie, 4 minuty i sprzęt podstawowy. Liczy się wynik. Menu nie zatrzymuje pojedynku.</p>
-<button id="botPlay">Bot · zacznij od razu</button> <button id="human" aria-expanded="false">Gracz · kod pokoju</button>
-<section id="online" hidden><p>Załóż pokój lub wpisz kod znajomego. Start po połączeniu.</p><p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza. Graj ze znajomymi.</p>
-<button id="host">Utwórz pokój</button> <input id="code" placeholder="Kod pokoju" maxlength="6" aria-label="Kod pokoju"> <button id="join">Dołącz</button></section><p id="room"></p></details>
-<details><summary>Atlas i ceny</summary><p>Umowne gatunki i wygląd wyłącznie na potrzeby gry. Nie używaj tego atlasu do oceny prawdziwych grzybów.</p><div id="atlas"></div></details>
-<details><summary>Jak grać</summary><p>Plecak otworzysz ikoną przy kompasie lub klawiszem B. Na parkingu znajdziesz skup, sklep i pojemnik na odpady. Oddaj puszki, opony i butelki, żeby zdobyć materiały. Ulepszenia ubioru zakładają się automatycznie. Nóż wybierzesz w plecaku. Gdy spada zdrowie, szybciej się męczysz. Kanapka przywraca 25 zdrowia. Po zakupie lornetki użyj ikony 3× lub klawisza L. W solo zaczynasz z workiem na 10 okazów. Podejdź do drewnianego sklepiku obok skupu i wybierz Sklepik lub dotknij salda. Poza sklepem możesz oglądać ceny. Przeciągnij myszą w dół, naciśnij Page Down lub wychyl prawy drążek w dół, żeby zobaczyć buty.</p><p>Dotknij GPS lub naciśnij M, żeby wyjąć lub schować telefon. Czas wyprawy biegnie dalej. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę nad przyciskiem. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small><p>Ikony Game-icons.net na licencji CC BY 3.0 · Delapouite, Lorc, Skoll, Guard13007, sbed. <a href="NOTICE.txt" target="_blank">Licencje</a></p></details>
-<button id="sfx">Kasa wł.</button> <button id="sound">Głos</button> <button id="reset">Nowa runda</button></dialog>
-<script src="forest.js"></script><script src="wildlife.js"></script><script src="trail.js"></script><script src="hiker.js"></script><script src="peer.js"></script>
+<button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><div id="nearby" class="glass"></div><footer><div id="joy" aria-label="Ruch"><span class="stick-label">RUCH</span></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run" class="ic-run" aria-pressed="false">Bieg</button><button id="action" class="ic-mushroom" aria-describedby="nearby">Ścinaj</button></div><div id="aim" aria-label="Rozglądanie"><span class="stick-label">WIDOK</span></div></footer>
+<dialog id="panel" aria-labelledby="title">
+<div class="panel-top"><h1 id="title"></h1><button class="ic-x" id="closeBag" aria-label="Zamknij okno" title="Zamknij (Esc)"></button></div>
+<section id="mainView" class="view">
+ <p class="menu-kicker">GRZYBOBRANIE</p>
+ <div class="game-name">Leśny<br>Trop<span>.</span></div>
+ <p class="menu-intro">Wybierz tryb wyprawy</p>
+ <div class="mode-list">
+  <button id="solo" class="mode ic-mushroom"><span><strong>Samotna wyprawa</strong><small>Eksploracja, zbiory i rozwój wyposażenia</small></span><b>›</b></button>
+  <button id="duelMode" class="mode ic-trophy"><span><strong>Pojedynek</strong><small>4 minuty · bot lub drugi gracz</small></span><b>›</b></button>
+  <button id="friendsMode" class="mode ic-backpack"><span><strong>Graj ze znajomym</strong><small>Utwórz pokój lub wpisz kod</small></span><b>›</b></button>
+  <button id="cupMode" class="mode ic-trophy"><span><strong>Turniej</strong><small id="cupStatus">Wymaga serwera turniejowego</small></span><b>›</b></button>
+ </div>
+ <div class="menu-bottom"><button id="menuSettings">Ustawienia</button><span id="loadingState" role="status">Wczytywanie lasu…</span></div>
+</section>
+<section id="match" class="view" hidden>
+ <p>Każdy ma własne zbiory na tej samej mapie, 4 minuty i sprzęt podstawowy. Liczy się wynik.</p>
+ <button id="botPlay" class="primary">Zagraj z botem</button> <button id="human" aria-expanded="false">Zaproś gracza</button>
+ <section id="online" hidden><p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza.</p>
+ <button id="host">Utwórz pokój</button><div class="join-row"><input id="code" placeholder="Kod pokoju" maxlength="6" inputmode="numeric" aria-label="Kod pokoju"> <button id="join">Dołącz</button></div></section><p id="room" aria-live="polite"></p>
+</section>
+<section id="cupView" class="view" hidden><p>Turnieje od 2 do 8 osób wymagają osobnego serwera PHP. Nie są jeszcze dostępne na tym adresie.</p><button id="cupDuel" class="primary">Przejdź do pojedynku</button></section>
+<section id="inventory" class="view" hidden></section>
+<section id="provisions" class="view" hidden><h2>Prowiant</h2><p id="statusFood"></p><div id="pack"></div></section>
+<section id="shopTab" class="view" hidden><div class="balance"><span>Twoje saldo</span><strong id="shopBalance"></strong></div><p id="notice"></p><h2>Wyposażenie i prowiant</h2><div id="wares"></div></section>
+<section id="transaction" class="view" hidden><div class="balance"><span id="transactionLabel"></span><strong id="transactionValue"></strong></div><div id="transactionList"></div><button id="confirmTransaction" class="primary"></button><p id="transactionNote"></p></section>
+<section id="settingsView" class="view" hidden>
+ <h2>Sterowanie</h2>
+ <label class="setting">Czułość ruchu <output id="moveValue"></output><input id="moveSensitivity" type="range" min="50" max="150" step="5"></label>
+ <label class="setting">Czułość rozglądania <output id="lookValue"></output><input id="lookSensitivity" type="range" min="20" max="140" step="5"></label>
+ <label class="setting">Martwa strefa <output id="deadValue"></output><input id="deadZone" type="range" min="5" max="30" step="1"></label>
+ <label class="setting">Przezroczystość drążków <output id="opacityValue"></output><input id="stickOpacity" type="range" min="35" max="100" step="5"></label>
+ <button id="defaults">Przywróć ustawienia sterowania</button>
+ <h2>Dźwięk</h2><button id="sfx">Kasa wł.</button> <button id="sound">Głos</button>
+</section>
+<section id="pauseView" class="view" hidden><p id="summary"></p><button id="pauseSettings" class="wide">Ustawienia</button><button id="atlasButton" class="wide">Atlas i ceny</button><button id="helpButton" class="wide">Jak grać</button></section>
+<section id="atlasView" class="view" hidden><p>Atlas wyłącznie na potrzeby gry. Nie służy do oceny prawdziwych grzybów.</p><div id="atlas"></div></section>
+<section id="helpView" class="view" hidden><p>Lewy drążek lub WASD — ruch. Prawy drążek lub strzałki — rozglądanie. E — interakcja, B — plecak, M — GPS, L — lornetka, P — menu. Shift lub przycisk Bieg — sprint.</p><p>Ścinaj grzyby i sprzedawaj je w skupie. Odpady oddawaj do pojemnika przy skupie. Sprzęt i prowiant kupisz w sklepiku. Unikaj dzika, odpoczywaj i uzupełniaj wodę.</p><small id="graphics"></small><p><a href="NOTICE.txt" target="_blank">Licencje i autorzy zasobów</a></p></section>
+<section id="endView" class="view" hidden><p id="endSummary"></p></section>
+<p id="versus" hidden></p>
+<div id="panelFoot"><button id="resume" class="primary">Wróć do lasu</button><button id="reset">Wróć do menu głównego</button></div>
+</dialog>
+<script src="forest.js"></script><script src="wildlife.js"></script><script src="trail.js"></script><script src="hiker.js"></script><script src="peer.js"></script><script src="nipplejs.js"></script>
 <script>
 const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),{sin,cos,PI,hypot,atan2}=Math;
 let zoom=false,baseF,woodland='mixed',worldSeed=47,W,H,F,horizon,seed=376,R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(R()*a.length)];
@@ -131,10 +162,11 @@ $('inventory').onclick=e=>{
  showItems()
 };
 function summary(){
- if(ended)$('panel').className='';
- if($('panel').className==='inventory')showItems();
+ 
+ if(view==='inventory')showItems();
  $('summary').textContent='Poziom '+level()+' · '+profile.xp%100+'/100 PD · '+profile.money+' monet · '+points+' pkt · Rekord '+profile.best+' · '+bagName()+' '+goods.length+'/'+cap()+' · Śmieci '+trash.length;
  $('sound').textContent='Głos '+(voice?'wł.':'wył.');
+ $('shopBalance').textContent=profile.money+' monet';$('endSummary').textContent=$('summary').textContent;
  $('notice').textContent=duel?'W rywalizacji każdy ma worek na 10 sztuk.':atStore()?'Zakupy zostają na kolejne wyprawy. Oddaj odpady do pojemnika przy skupie, żeby odzyskać materiały.':'Podejdź do sklepiku obok skupu · '+Math.ceil(hypot(x-3.5,z-6.8))+' m. Tu możesz przejrzeć ceny.';
  $('wares').replaceChildren();for(let [id,name,cost,lvl] of gear){
  let b=document.createElement('button'),have=owns(id)||upgrades.includes(id)&&cap()>=[18,28,46][upgrades.indexOf(id)];
@@ -147,11 +179,12 @@ function summary(){
  b.className='ic-'+['bread','droplet','bottle'][i];
  b.textContent=(shop?'Kup · '+cost+' monet · ':'')+name+' × '+profile.stock[i]+' · '+effect;
  b.disabled=shop?!atStore()||profile.money<cost:!usable(i);
- b.onclick=()=>{if(shop)purchase(i);else if(consume(i))$('panel').close();summary()};
+ b.onclick=()=>{if(shop)purchase(i);else if(consume(i))closePanel();summary()};
  $(shop?'wares':'pack').append(b)
  }});
  $('atlas').innerHTML=Object.values(species).map(([name,v])=>'<p>'+name+' · '+(v>0?v+' monet':['fly','pale'].includes(Object.keys(species).find(t=>names[t]===name))?'trujący w grze':'niejadalny w grze')+'</p>').join('');
  if($('join'))$('botPlay').disabled=$('human').disabled=$('join').disabled=$('host').disabled=active||!!peer||!ready;
+ $('solo').disabled=$('duelMode').disabled=$('friendsMode').disabled=!ready||!!peer;$('loadingState').textContent=ready?'Gotowe do wyprawy':'Wczytywanie lasu…';
  if(active&&!duel&&$('room'))$('room').textContent='Zacznij nową rundę, aby rozegrać pojedynek.'
 }
 let bot=null;
@@ -186,7 +219,7 @@ function moveBot(now){
 $('botPlay').onclick=startBot;
 $('human').onclick=()=>{$('online').hidden=false;$('human').setAttribute('aria-expanded','true')};
 function beginDuel(){
- if(active||duel)return;if(zoom)toggleScope();duel=active=true;profile=fresh();deadline=Date.now()+240000;keys={};$('panel').close()
+ if(active||duel)return;if(zoom)toggleScope();duel=active=entered=true;profile=fresh();deadline=Date.now()+240000;resetInputs();$('panel').close()
 }
 function result(){
  $('versus').textContent=(finished&&ended?(points===other?'Remis':points>other?'Wygrana':'Przegrana') :bot?'Ty i bot':'Ty i rywal')+' · '+points+' : '+other+(bot&&ended?' · Bot':'')
@@ -248,7 +281,6 @@ function connect(isHost){
  }catch{peer=null;summary();room.textContent='Połączenie online niedostępne.'}
 }
 $('host').onclick=()=>connect(true);$('join').onclick=()=>connect(false);
-$('panel').onclose=()=>{if($('panel').className==='inventory')$('provisions').open=false;$('panel').className='';if(peer&&!duel){const old=peer;peer=null;link=null;old.destroy();$('room').textContent=''}};
 let x=0,z=0,a=0,time=0,goods=[],weights=[],trash=[],points=0,clock=240,active=false,blocked=0,web=0,alertTime=0,rain=false,vx=0,vz=0,target=null,fast=false,voice=true,ended=false,keys={},jx=0,jy=0;
 const forestEdge=8;
 const spriteIndex={cap:0,red:1,chan:2,bay:3,butter:4,saffron:5,fly:6,pale:7,bitter:8,false:9,gold:10};
@@ -281,7 +313,7 @@ for(let j=0;j<236;j++){
 }
 for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,75+cos(b)*r)}
 add('store',3.5,6.8,1);
-add('car',-3.8,5,4.25);add('car',-8.65,5,4.25);add('parking',-1.44,5.4,1);add('trail',1.5,9.5,2.1);
+add('car',-3.8,-4.5,4.25);add('car',-8.65,-4.5,4.25);add('parking',-1.44,-4.5,1);add('trail',1.5,9.5,2.1);
 for(const side of [-1,1])for(let n=0;n<6;n++)add('post',side*(1.16+1.85*n),7.65,.21);
 function setPool(limit,trashLimit){
  let count=0,waste=0;
@@ -343,20 +375,60 @@ function ringSale(){
  o.connect(v);v.connect(till.destination);o.start(start);o.stop(start+tail+.01)
  }
 }
-function pause(){if(ended)return;turn=tilt=0;keys={};jx=jy=0;$('dot').style.transform='none';const packView=$('panel').className==='inventory';
- $('title').textContent=packView?'Plecak':'Twoja wyprawa';summary();$('panel').showModal();$('panel').scrollTop=0}
-$('vitals').onclick=()=>{$('provisions').open=true;pause()};
-$('wallet').onclick=()=>{$('shopTab').open=true;pause()};
-$('bag').onclick=()=>{if(ended)return;bagTab='harvest';selectedSlot=0;$('panel').className='inventory';$('provisions').open=true;pause()};
-$('closeBag').onclick=()=>$('panel').close();
-$('info').onclick=pause;$('resume').onclick=()=>$('panel').close();$('reset').onclick=()=>location.reload();$('sound').onclick=()=>{voice=!voice;summary();if(!voice)window.speechSynthesis?.cancel()};
+let view='main',entered=false,dialogTarget=null;
+const viewIds={main:['mainView'],match:['match'],cup:['cupView'],inventory:['inventory','provisions'],provisions:['provisions'],store:['shopTab'],shop:['transaction'],bin:['transaction'],pause:['pauseView'],settings:['settingsView'],atlas:['atlasView'],help:['helpView'],end:['endView']};
+const titles={main:'Leśny Trop',match:'Pojedynek',cup:'Turnieje',inventory:'Plecak',provisions:'Prowiant',store:'Sklepik',shop:'Skup grzybów',bin:'Pojemnik na odpady',pause:'Twoja wyprawa',settings:'Ustawienia',atlas:'Atlas i ceny',help:'Jak grać',end:'Koniec wyprawy'};
+function resetInputs(){turn=tilt=jx=jy=vx=vz=0;keys={};drag=null;fast=false;$('run').classList?.remove('on');$('run').setAttribute?.('aria-pressed','false');resetSticks()}
+function showPanel(mode,object=null){
+ view=mode;dialogTarget=object;
+ const panel=$('panel');panel.className=mode;panel.dataset&&(panel.dataset.view=mode);
+ const visible=viewIds[mode];for(const id of new Set(Object.values(viewIds).flat()))$(id).hidden=!visible.includes(id);
+ $('title').textContent=titles[mode];$('closeBag').hidden=mode==='main'||mode==='end';
+ $('panelFoot').hidden=['main','match','cup'].includes(mode)||!entered&&mode!=='end';
+ $('resume').hidden=!entered||mode==='end';$('reset').hidden=!['pause','end'].includes(mode);
+ $('versus').hidden=!duel||!['pause','end'].includes(mode);
+ if(mode==='settings')syncSettings();
+ summary();if(mode==='shop'||mode==='bin')transactionSummary();
+ if(!panel.open)panel.showModal();resetInputs();panel.scrollTop=0
+}
+function cancelPeer(){if(peer&&!duel){const old=peer;peer=null;link=null;old.destroy();$('room').textContent=''}}
+function closePanel(){if(ended)return;if(!entered){cancelPeer();showPanel('main');return}resetInputs();$('panel').close()}
+function pause(){if(!ended)showPanel('pause')}
+function enterSolo(){if(!ready||peer||entered)return;entered=active=true;resetInputs();$('panel').close()}
+$('panel').onclose=()=>{resetInputs();cancelPeer();if(!entered&&!ended&&!$('panel').open)showPanel('main')};
+$('panel').addEventListener?.('cancel',e=>{e.preventDefault();closePanel()});
+$('solo').onclick=enterSolo;
+function showMatch(friends=false){showPanel('match');$('online').hidden=!friends;$('human').setAttribute('aria-expanded',String(friends))}
+$('duelMode').onclick=()=>showMatch();$('friendsMode').onclick=()=>showMatch(true);$('cupMode').onclick=()=>showPanel('cup');$('cupDuel').onclick=()=>showMatch();
+$('menuSettings').onclick=$('pauseSettings').onclick=()=>showPanel('settings');
+$('atlasButton').onclick=()=>showPanel('atlas');$('helpButton').onclick=()=>showPanel('help');
+$('vitals').onclick=()=>{if(!ended)showPanel('provisions')};
+$('wallet').onclick=()=>{if(!ended)showPanel('store')};
+$('bag').onclick=()=>{if(ended)return;bagTab='harvest';selectedSlot=0;showPanel('inventory')};
+$('closeBag').onclick=$('resume').onclick=closePanel;
+$('info').onclick=pause;$('reset').onclick=()=>{if(ended||typeof confirm==='undefined'||confirm('Zakończyć wyprawę i wrócić do menu?'))location.reload()};$('sound').onclick=()=>{voice=!voice;summary();if(!voice)window.speechSynthesis?.cancel()};
+function transactionSummary(){
+ const selling=view==='shop',items=selling?goods:trash,base=goods.reduce((v,k)=>v+value[k],0),cash=Math.round(base*knives[blade()][1]);
+ $('transactionLabel').textContent=selling?'Wartość zbiorów':'Odpady do oddania';
+ $('transactionValue').textContent=selling?cash+' monet':items.length+' szt.';
+ $('transactionList').innerHTML=items.length?Object.entries(items.reduce((acc,k)=>(acc[k]=(acc[k]||0)+1,acc),{})).map(([k,n])=>'<div class="receipt-row"><span>'+names[k]+'</span><b>× '+n+'</b></div>').join(''):'<p>Nie masz nic do oddania.</p>';
+ $('confirmTransaction').textContent=selling?'Sprzedaj zbiory':'Oddaj odpady';$('confirmTransaction').disabled=!items.length;
+ $('transactionNote').textContent=selling?'Otrzymasz '+base+' punktów i PD.':duel?'Każda sztuka daje 3 pkt.':'Odzyskane materiały trafią do plecaka.'
+}
+function completeTransaction(){
+ const t=dialogTarget;if(ended||!entered||!t||t.type!==view||dist(t)>(view==='shop'?3.2:2.55)||!things.includes(t))return;
+ if(view==='shop'&&goods.length){const n=goods.reduce((v,k)=>v+value[k],0),cash=Math.round(n*knives[blade()][1]);points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];weights=[];save();ringSale();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'shop'}));speak('Sprzedane! +'+cash+' monet, +'+n+' PD.')}
+ else if(view==='bin'&&trash.length){if(!duel)for(const k of trash)profile.salvage[k]++;points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(duel?'Las dziękuje!':'Odzyskano materiały × '+trash.length);trash=[]}
+ else return;
+ revision++;target=null;closePanel()
+}
+$('confirmTransaction').onclick=()=>completeTransaction();
 $('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast);$('run').setAttribute('aria-pressed',String(fast))};
 function action(){
- if(!target||ended||blocked>time||$('panel').open)return;
+ if(!entered||!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
- if(t==='store'){$('wallet').onclick();return}
- if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=Math.round(n*knives[blade()][1]);points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];weights=[];save();if(n){ringSale();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'shop'}));}speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
- else if(t==='bin'){if(!duel)for(const k of trash)profile.salvage[k]++;points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(trash.length?(duel?'Las dziękuje!':'Odzyskano materiały × '+trash.length+' · sprawdź plecak'):'Już tu czysto.');trash=[]}
+ if(t==='store'){showPanel('store');return}
+ if(t==='shop'||t==='bin'){showPanel(t,target);return}
  else if(value[t]<0){if(['fly','pale'].includes(t))health=Math.max(0,health-15);let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.cut=true;target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
  else if(!value[t]&&trash.length>=wasteCap())speak('Worek na odpady pełny. Wróć do pojemnika.');
  else if(value[t]&&goods.length>=cap())speak('Brak miejsca! Wracam do skupu.');
@@ -365,11 +437,11 @@ function action(){
 $('action').onclick=action;
 function step(dt){
  if(active){time+=dt;clock=duel?Math.max(0,(deadline-Date.now())/1000):clock-dt;if(duel){time=240-clock;if(bot)moveBot(time);else sync()}}
- if(clock<=0){ended=true;if(duel){sync(true);if(link||finished)result()}$('title').textContent='Koniec wyprawy';summary();$('resume').hidden=true;$('reset').textContent='Zagraj ponownie';if(!$('panel').open)$('panel').showModal();return}
+ if(clock<=0){ended=true;if(duel){sync(true);if(link||finished)result()}showPanel('end');return}
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
  $('scope').hidden=!owns('optics');let down=k=>keys[k]?1:0;
- a+=turn*dt*(zoom?.42:1.41);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt*.6+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
+ a+=turn*dt*(zoom?.38:1.22);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt*.6+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
  let f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-jy,s=down('KeyD')-down('KeyA')+jx;
  let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));
  let speed=(sprint?(owns('boots')?7:6):3.3)/Math.max(1,hypot(f,s))*(rain&&!owns('boots')?.8:1),mix=1-Math.exp(-dt*(rain&&!owns('boots')?2.3:19));
@@ -397,8 +469,9 @@ function step(dt){
  if(!o.until)continue;
  if(d>10||time>o.until){o.until=0;o.cool=time+12;continue}
  danger=t==='boar'?'Uciekaj przed dzikiem!':'Uciekaj przed rojem!';
- if(d<1){health=Math.max(0,health-(t==='boar'?18:8));if(duel)points=Math.max(0,points-(t==='boar'?8:5));else clock-=t==='boar'?8:5;speak(duel?'Złapany! Tracisz punkty.':t==='boar'?'To ja już sobie pójdę… −8 s':'Au! Miodu nie będzie. −5 s');o.until=0;o.cool=time+14}
- else{o.x+=(x-o.x)/d*dt*3.65;o.z+=(z-o.z)/d*dt*3.65}
+ o.heading=atan2(x-o.x,z-o.z);
+ if(d<1){o.attackUntil=time+1.3;health=Math.max(0,health-(t==='boar'?18:8));if(duel)points=Math.max(0,points-(t==='boar'?8:5));else clock-=t==='boar'?8:5;speak(duel?'Złapany! Tracisz punkty.':t==='boar'?'To ja już sobie pójdę… −8 s':'Au! Miodu nie będzie. −5 s');o.until=0;o.cool=time+14}
+ else{const dx=(x-o.x)/d*dt*3.65,dz=(z-o.z)/d*dt*3.65;if(!things.some(q=>['tree','shop','store','car'].includes(q.type)&&hypot(q.x-o.x-dx,q.z-o.z-dz)<(q.type==='tree'?.45:2.3))){o.x+=dx;o.z+=dz}}
  }else if(d<(t==='mos'?1.7:.8)){
  o.cool=time+18;
  if(t==='web'){web=time+4;speak('Pająk mnie złapał!')}
@@ -450,7 +523,7 @@ function loadArt(){
  $('goal').textContent='Wczytywanie lasu…';
  Promise.all(['soil','forest','trees','objects','car','fungi','canopy'].map(key=>new Promise((resolve,reject)=>{
  const im=art[key]=new Image();im.onload=resolve;im.onerror=reject;im.src=key+'.webp'
- }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');art.gravel=gravelTexture();gravel=g.createPattern(art.gravel,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true;if($('panel').open)summary()}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
+ }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');art.gravel=gravelTexture();gravel=g.createPattern(art.gravel,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true;if($('panel').open)summary()}).catch(()=>{$('goal').textContent=$('loadingState').textContent='Błąd wczytywania lasu. Odśwież stronę.'})
 }
 function growPlants(){
 for(let j=0;j<9800;j++){
@@ -492,8 +565,8 @@ function backdrop(cam,S,C){
  }
  crop(X,C,-11.7,11.7);crop(Z,-S,-8,7.6);
  if(hi>lo){gravel.setTransform(mat);g.fillStyle=gravel;g.fillRect(W/2+lo,y,hi-lo,dy);
- if(Math.abs(C)>.02)for(const edge of [-6.1,-1.47,1.47,6.1]){
- let a=(edge-X)*k/C;if(a>=lo&&a<=hi&&Z-a*S/k>1.3){g.fillStyle='#d5ceb39c';g.fillRect(W/2+a,y,.075*k/Math.abs(C),dy)}
+ if(Math.abs(C)>.02)for(const edge of [-11.1,-6.225,-1.375]){
+ let a=(edge-X)*k/C;if(a>=lo&&a<=hi&&Z-a*S/k< -2.5&&Z-a*S/k> -6.5){g.fillStyle='#d5ceb39c';g.fillRect(W/2+a,y,.075*k/Math.abs(C),dy)}
  }}
  }
  y+=dy
@@ -601,24 +674,43 @@ function drawMap(){
  m.save();m.translate(180+1.5*x,278-1.34*z);m.rotate(a);
  m.beginPath();m.moveTo(0,-19);m.lineTo(13,13);m.lineTo(0,8);m.lineTo(-13,13);m.closePath();m.strokeStyle='#0a322a';m.lineWidth=4;m.stroke();m.fillStyle='#58ffce';m.fill();m.restore();m.restore()
 }
-let cameraStick=null;const aim=$('aim');
-aim.onpointerdown=e=>{if(cameraStick!==null)return;cameraStick=e.pointerId;aim.setPointerCapture(cameraStick);aim.onpointermove(e)};
-aim.onpointermove=e=>{if(e.pointerId!==cameraStick)return;let r=aim.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,range=r.width*.31,m=Math.max(range,hypot(dx,dy));const curve=v=>Math.sign(v)*Math.pow(Math.max(0,(Math.abs(v)-.18)/.82),1.6);turn=curve(dx/m);tilt=curve(dy/m);$('nub').style.transform='translate('+turn*range+'px,'+tilt*range+'px)'};
-aim.onlostpointercapture=aim.onpointerup=aim.onpointercancel=e=>{if(cameraStick!==e.pointerId)return;cameraStick=null;turn=tilt=0;$('nub').style.transform='none'};
-let drag=null,lastX,lastY;
-c.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(drag)};
-c.onpointermove=e=>{if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*(zoom?.9:2.65)/innerWidth;if(Number.isFinite(lastY))horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(e.clientY-lastY)*H/innerHeight));lastY=e.clientY;lastX=e.clientX}};
-c.onpointerup=c.onpointercancel=()=>drag=null;
-const joy=$('joy');let stick;
-joy.onpointerdown=e=>{stick=e.pointerId;joy.setPointerCapture(stick);active=true;joy.onpointermove(e)};
-joy.onpointermove=e=>{if(stick!==e.pointerId)return;let r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.max(34,hypot(dx,dy));jx=dx/m;jy=dy/m;$('dot').style.transform='translate('+jx*32+'px,'+jy*32+'px)'};
-joy.onpointerup=joy.onpointercancel=()=>{stick=null;jx=jy=0;$('dot').style.transform='none'};
-onkeydown=e=>{if(e.repeat||e.target?.tagName==='INPUT')return;if(e.code==='KeyB'){if(!$('panel').open)$('bag').onclick();else if($('panel').className==='inventory')$('panel').close();return}if(e.code==='KeyP'){if(!$('panel').open)pause();else if(!ended)$('panel').close();return}if($('panel').open)return;if(e.code==='KeyL'){toggleScope();return}if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown'].includes(e.code))active=true;if(e.code==='KeyE')action()};
-onkeyup=e=>delete keys[e.code];document.onvisibilitychange=()=>{if(!duel&&document.hidden&&active&&!ended&&!$('panel').open)pause()};
+const defaultControls={move:100,look:65,dead:15,opacity:80};
+let controlSettings={...defaultControls};try{const saved=JSON.parse(localStorage.getItem('trop-controls'));for(const [k,min,max] of [['move',50,150],['look',20,140],['dead',5,30],['opacity',35,100]])if(Number.isFinite(saved?.[k]))controlSettings[k]=Math.max(min,Math.min(max,saved[k]))}catch{}
+const joy=$('joy'),aim=$('aim');let drag=null,lastX,lastY,managers=[];
+function stickResponse(X,Y,look=false){
+ const magnitude=Math.hypot(X,Y),dead=controlSettings.dead/100;
+ if(magnitude<=dead)return [0,0];
+ const strength=Math.pow(Math.min(1,(magnitude-dead)/(1-dead)),look?1.65:1.18)*(look?controlSettings.look:controlSettings.move)/100;
+ return [X/magnitude*strength,Y/magnitude*strength]
+}
+function resetSticks(){jx=jy=turn=tilt=0;for(const m of managers)m.destroy();managers=[];if(entered&&!ended&&!$('panel').open)mountSticks()}
+function mountSticks(){
+ if(typeof window==='undefined'||!window.nipplejs||managers.length)return;
+ for(const [zone,look] of [[joy,false],[aim,true]]){
+  const size=Math.round(Math.min(zone.clientWidth,zone.clientHeight)*.94)||85;
+  const manager=window.nipplejs.create({zone,mode:'static',position:{left:'50%',top:'50%'},size,color:'#e4ddc9',restOpacity:1,fadeTime:80,threshold:0.1});
+  manager.on('move',(_,data)=>{if(!entered||ended||$('panel').open)return;const [dx,dy]=stickResponse(data.vector.x,-data.vector.y,look);if(look){turn=dx;tilt=dy}else{jx=dx;jy=dy}});
+  manager.on('end',()=>{if(look)turn=tilt=0;else jx=jy=0});managers.push(manager)
+ }
+}
+function syncSettings(){
+ for(const [key,input,out] of [['move','moveSensitivity','moveValue'],['look','lookSensitivity','lookValue'],['dead','deadZone','deadValue'],['opacity','stickOpacity','opacityValue']]){$(input).value=controlSettings[key];$(out).textContent=controlSettings[key]+'%'}
+ if(typeof document.documentElement!=='undefined')document.documentElement.style.setProperty('--stick-opacity',controlSettings.opacity/100)
+}
+for(const [key,id] of [['move','moveSensitivity'],['look','lookSensitivity'],['dead','deadZone'],['opacity','stickOpacity']])$(id).oninput=()=>{controlSettings[key]=Number($(id).value);syncSettings();try{localStorage.setItem('trop-controls',JSON.stringify(controlSettings))}catch{}};
+$('defaults').onclick=()=>{controlSettings={...defaultControls};syncSettings();try{localStorage.removeItem('trop-controls')}catch{}};
+c.onpointerdown=e=>{if(!entered||$('panel').open||e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(drag)};
+c.onpointermove=e=>{if(!entered||$('panel').open)return;if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*(zoom?.9:2.65)*controlSettings.look/100/innerWidth;if(Number.isFinite(lastY))horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(e.clientY-lastY)*H/innerHeight*controlSettings.look/100));lastY=e.clientY;lastX=e.clientX}};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=()=>drag=null;
+onresize=()=>{resize();resetSticks()};
+onkeydown=e=>{if(e.repeat||['INPUT','SELECT','TEXTAREA'].includes(e.target?.tagName))return;if(e.code==='Escape'){if($('panel').open){e.preventDefault?.();closePanel()}else if(entered&&!ended)pause();return}if(!entered||ended)return;if(e.code==='KeyB'){if(!$('panel').open)$('bag').onclick();else if(view==='inventory')closePanel();return}if(e.code==='KeyP'){if(!$('panel').open)pause();else closePanel();return}if($('panel').open)return;if(e.code==='KeyL'){toggleScope();return}if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(e.code==='KeyE')action()};
+onkeyup=e=>delete keys[e.code];document.onvisibilitychange=()=>{if(document.hidden){resetInputs();if(!duel&&entered&&!ended&&!$('panel').open)pause()}};
 document.addEventListener?.('touchmove',e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
 for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener?.(type,e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
-if(typeof joy!=='undefined')joy.onlostpointercapture=joy.onpointercancel;
+if(typeof window!=='undefined'){window.addEventListener('blur',resetInputs);window.addEventListener('focus',mountSticks)}
+syncSettings();showPanel('main');
 loadArt();let last=0;
-function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
+function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&entered&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
+

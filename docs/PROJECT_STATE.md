@@ -1,4 +1,14 @@
-# Leśny Trop 0.6.2 • 27 grudnia 2026
+# Leśny Trop 0.7.0 • 27 grudnia 2026
+
+## Aktualizacja 0.7.0
+- Wspólny pakiet: nowe menu startowe (solo, pojedynek, zaproszenie znajomego, turnieje), oddzielne panele sklepu, skupu, odpadów, plecaka i ustawień. X i Escape zamykają okna; wybór trybu przed wejściem na mapę.
+- NippleJS 0.10.2 (MIT), lokalna biblioteka; regulacja czułości ruchu i kamery, martwej strefy, przezroczystości. Domyślna czułość kamery 65%, martwa strefa 15%; zapis ustawień lokalny.
+- Oba auta na z=-4.5, za punktem startowym, nie zasłaniają stoisk. Dzik jedynym aktywnym zwierzęciem. Model Mint z animacjami Idle/Walk/Run/Attack wczytywany przed gotowością WebGL; obrót w stronę gracza i animacja ataku.
+- Modele dzika oraz handlarzy lokalne w dist/animals; importer waliduje je i kopiuje transcoder. LAN serwuje również GLB, manifest i WASM.
+- Testy npm test oraz tournament/client-test.cjs przeszły. Chromium: mobilny viewport 390×844, jednoczesne dwa dotyki, X, sklep, sprzedaż, WebGL i widok dzika z dwóch stron. Fizyczny iPhone i połączenie LTE nadal do sprawdzenia.
+- Publiczne wydanie GitHub Pages: https://dawidcieslik92-del.github.io/-lesny-trop/ . Osobny hosting PHP turniejów nadal niewdrożony; opcja w menu publicznej wersji informuje o tym. Wariant PHP zachowuje obsługę turniejów. Wersja ChatGPT Sites to odrębna starsza publikacja.
+
+---
 
 Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, gałąź main. Osobny projekt od Pogranicza i od.nowa. Przed zmianami porównaj ten dokument z ostatnimi commitami, zachowaj zmiany użytkownika, po testach aktualizuj dokument i zapisuj na GitHub. Kierunek zaakceptowany do pierwszych prób, Dawid chce teraz grać i zgłaszać poprawki. Oryginalna polska gra FPP o grzybobraniu, realizm lasu, bez kopiowania cudzej gry.
 
@@ -39,3 +49,4 @@ Wszystkie zwierzęta, nie tylko dzik, muszą otrzymać pełne modele 3D w trybie
 ## Kryteria importu gotowych bibliotek
 
 Gotowe darmowe biblioteki są podstawową metodą budowy całego świata. Każde zwierzę musi mieć animowany model 3D, naturalne proporcje, idle/walk/run oraz attack dla agresywnych gatunków. Statyczne modele nie są docelowe. Quaternius Ultimate Animated Animal Pack (https://poly.pizza/bundle/Animated-Animal-Pack-ILAPXeUYiS) potwierdzony CC0, glTF, lis i jeleń, ponad 12 animacji; rezerwowy ze względu na stylizację. Forest Boar Indie Forge ma tylko idle/head-turn, nie spełnia wymagań. Nie publikować zamienników bez testu wizualnego i animacji.
+

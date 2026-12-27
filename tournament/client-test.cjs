@@ -1,7 +1,7 @@
 const vm=require('node:vm'),fs=require('node:fs'),assert=require('node:assert/strict')
 const script=fs.readFileSync('build/turniej/index.html','utf8').split('<script>')[1].split('</script>')[0]
 const els={},ctx=new Proxy({},{get:()=>()=>ctx})
-function element(){return {style:{},append(){},insertBefore(){},addEventListener(){},insertAdjacentHTML(){},replaceChildren(){},close(){this.open=false},showModal(){this.open=true},getContext:()=>ctx}}
+function element(){return {style:{},append(){},insertBefore(){},addEventListener(){},setAttribute(){},insertAdjacentHTML(){},replaceChildren(){},close(){this.open=false;this.onclose?.()},showModal(){this.open=true},getContext:()=>ctx}}
 const document={head:element(),body:element(),createElement:element,getElementById:id=>els[id]??=element()}
 vm.runInNewContext(script+`
 voice=false;ready=true;els.join=els.host=els.room=null;
@@ -13,3 +13,4 @@ keys.KeyW=keys.ShiftLeft=true;step(.05);assert(stamina<100);forest=()=>()=>0;ren
 $('vitals').onclick();assert(panel.open);assert(consume(0));assert(!purchase(0));
 `,{drawAnimal2D(){},drawParking(){},Image:class {},assert,els,document,innerWidth:390,innerHeight:840,requestAnimationFrame(){}})
 console.log('Turniej UI OK')
+

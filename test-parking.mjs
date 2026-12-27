@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {parkedCar} from './src/parking.js';
 for(const x of [-3.8,-8.65]){
- const car=parkedCar({x,z:5},null);
+ const car=parkedCar({x,z:-4.5},null);
  const vertices=car.children[0].geometry.attributes.position;
  const contacts=new Set();
  for(let i=0;i<vertices.count;i++){
@@ -13,3 +13,4 @@ for(const x of [-3.8,-8.65]){
  assert.equal(car.children.length,6)
 }
 console.log('Parking OK')
+
