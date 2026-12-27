@@ -14,3 +14,13 @@ for(const [species,{slug,clips}] of Object.entries(candidates)){
 }
 await cp('node_modules/three/examples/jsm/libs/basis','dist/animals/basis',{recursive:true});
 await writeFile('dist/animals/manifest.json',JSON.stringify(manifest,null,2));
+
+const vendorURL='https://tevy.dev/models/casual-walker/v1/lod1.glb';
+const vendorResponse=await fetch(vendorURL,{signal:AbortSignal.timeout(60000)});
+if(!vendorResponse.ok)throw Error('Vendor HTTP '+vendorResponse.status);
+const vendor=Buffer.from(await vendorResponse.arrayBuffer());
+if(vendor.length<20||vendor.length>3000000||vendor.readUInt32LE(0)!==0x46546c67||vendor.readUInt32LE(8)!==vendor.length)throw Error('Invalid vendor GLB');
+const vendorDoc=JSON.parse(vendor.subarray(20,20+vendor.readUInt32LE(12)).toString());
+if(!vendorDoc.skins?.length||!vendorDoc.animations?.some(a=>/idle/i.test(a.name)&&a.channels?.length))throw Error('Vendor rig or idle missing');
+await writeFile('dist/animals/vendor.glb',vendor);
+console.log('Vendor validated',vendor.length,vendorDoc.animations.map(a=>a.name));
