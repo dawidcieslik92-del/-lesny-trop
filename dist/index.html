@@ -614,9 +614,9 @@ joy.onpointermove=e=>{if(stick!==e.pointerId)return;let r=joy.getBoundingClientR
 joy.onpointerup=joy.onpointercancel=()=>{stick=null;jx=jy=0;$('dot').style.transform='none'};
 onkeydown=e=>{if(e.repeat||e.target?.tagName==='INPUT')return;if(e.code==='KeyB'){if(!$('panel').open)$('bag').onclick();else if($('panel').className==='inventory')$('panel').close();return}if(e.code==='KeyP'){if(!$('panel').open)pause();else if(!ended)$('panel').close();return}if($('panel').open)return;if(e.code==='KeyL'){toggleScope();return}if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown'].includes(e.code))active=true;if(e.code==='KeyE')action()};
 onkeyup=e=>delete keys[e.code];document.onvisibilitychange=()=>{if(!duel&&document.hidden&&active&&!ended&&!$('panel').open)pause()};
-document.addEventListener('touchmove',e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
-for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener(type,e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
-joy.onlostpointercapture=joy.onpointercancel;
+document.addEventListener?.('touchmove',e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
+for(const type of ['gesturestart','gesturechange','gestureend'])document.addEventListener?.(type,e=>{if(!$('panel').open&&e.cancelable)e.preventDefault()},{passive:false});
+if(typeof joy!=='undefined')joy.onlostpointercapture=joy.onpointercancel;
 loadArt();let last=0;
 function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
