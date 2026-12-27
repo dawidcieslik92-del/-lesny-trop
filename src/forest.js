@@ -156,10 +156,10 @@ wildlifeLoader.loadAsync(new URL('vendor.glb',manifestURL).href).then(asset=>{
   root.scale.multiplyScalar(scale);
   root.position.set(-center.x*scale,.16-bounds.min.y*scale,-.25-center.z*scale);
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
-   const tint=m=>{const c=m.clone();if(c.color&&/shirt|cloth|top|jacket/i.test(m.name))c.color.multiply(new T.Color(type==='shop'?0x9ca77b:0xe4d2ad));return c};
+   const tint=m=>{const c=m.clone();const tint=new T.Color(type==='shop'?0x84945e:0xd9c5a0);c.onBeforeCompile=shader=>{shader.uniforms.vendorTint={value:tint};shader.fragmentShader='uniform vec3 vendorTint;\n'+shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float blueCloth=smoothstep(0.015,0.07,diffuseColor.b-diffuseColor.r)*smoothstep(0.005,0.04,diffuseColor.b-diffuseColor.g); diffuseColor.rgb=mix(diffuseColor.rgb, vendorTint * (0.35+0.65*length(diffuseColor.rgb)),blueCloth);');};return c};
    o.material=Array.isArray(o.material)?o.material.map(tint):tint(o.material);
   }});
-  anchor.add(root);const mixer=new T.AnimationMixer(root);mixer.clipAction(clip).play();vendorActors.push(mixer);
+  anchor.add(root);const mixer=new T.AnimationMixer(root),idle=mixer.clipAction(clip),look=mixer.clipAction(asset.animations.find(a=>a.name==='look_around')||clip),wave=mixer.clipAction(asset.animations.find(a=>a.name==='wave')||clip);idle.play();vendorActors.push({anchor,type,mixer,idle,look,wave,current:idle,near:false,elapsed:0,next:8+Math.random()*5,transaction:0,arm:root.getObjectByName('forearm_R'),hand:root.getObjectByName('hand_R')});
  }
 }).catch(e=>console.warn('Vendor unavailable',e));
 fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
@@ -189,8 +189,9 @@ function animatedAnimal(o,ground,dt){
  if(action!==actor.action){actor.action?.fadeOut(.15);action.reset().fadeIn(.15).play();actor.action=action}
  actor.mixer.update(dt);return true;
 }
+const vendorTransaction=e=>{for(const v of vendorActors)if(v.type===e.detail&&v.anchor.visible)v.transaction=1.6};window.addEventListener('vendor-transaction',vendorTransaction);
 function wildlife(x,z,time){
- const dt=lastWildTime===null?0:Math.max(0,Math.min(.1,time-lastWildTime));lastWildTime=time;for(const mixer of vendorActors)mixer.update(dt);
+ const dt=lastWildTime===null?0:Math.max(0,Math.min(.1,time-lastWildTime));lastWildTime=time;for(const v of vendorActors){if(!v.anchor.visible)continue;const distance=Math.hypot(x-v.anchor.position.x,z+v.anchor.position.z);if(distance>35){v.near=false;continue}const near=distance<3.5;v.elapsed+=dt;let action=v.current;if(v.transaction>0)action=v.idle;else if(near&&!v.near)action=v.wave;else if(v.current!==v.idle&&v.elapsed>=v.current.getClip().duration)action=v.idle;else if(v.current===v.idle&&v.elapsed>=v.next)action=v.look;if(action!==v.current){v.current.fadeOut(.2);action.reset().fadeIn(.2).play();v.current=action;v.elapsed=0;v.next=8+Math.random()*5}v.near=near;v.mixer.update(dt);if(v.transaction>0){v.transaction=Math.max(0,v.transaction-dt);const t=1.6-v.transaction,w=Math.sin(Math.PI*t/1.6);v.arm?.rotateX(w*.28);v.hand?.rotateX(w*(.18+Math.sin(t*19)*.10));}}
  for(const actor of animalActors.values())actor.root.visible=false;
  parts.count=wildShadows.count=0;
  for(const o of world){
@@ -241,7 +242,7 @@ const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
  return (X,Z)=>height(X,Z)-y
 }
 frame.dispose=()=>{
- wildlifeDisposed=true;for(const mixer of vendorActors)mixer.stopAllAction();ktx2.dispose();for(const actor of animalActors.values())actor.mixer.stopAllAction();
+ wildlifeDisposed=true;window.removeEventListener('vendor-transaction',vendorTransaction);for(const v of vendorActors)v.mixer.stopAllAction();ktx2.dispose();for(const actor of animalActors.values())actor.mixer.stopAllAction();
  scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
  for(const tex of [floor,fn,bark,bn,leaves,gravel])tex.dispose();
  sun.shadow.dispose();r.dispose()

@@ -87,7 +87,7 @@ const enough=id=>parts(id).every(([k,n])=>profile.salvage[k]>=n);
 const wasteCap=()=>owns('ruck')?20:10;
 function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||!atStore()||!unlocked(id)||!enough(id))return false;
  for(const [k,n] of parts(id))profile.salvage[k]-=n;
- profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;save();return true}
+ profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;save();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'store'}));return true}
 let bagTab='harvest',selectedSlot=0;
 const slots=[['hat','Czapka'],['ruck','Plecak'],['pants','Spodnie'],['boots','Buty'],['blade','Nóż'],['vessel','Pojemnik'],['guide','Lupa'],['spray','Repelent']];
 function showItems(){
@@ -354,7 +354,7 @@ function action(){
  if(!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
  if(t==='store'){$('wallet').onclick();return}
- if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=Math.round(n*knives[blade()][1]);points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];weights=[];save();if(n)ringSale();speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
+ if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=Math.round(n*knives[blade()][1]);points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];weights=[];save();if(n){ringSale();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'shop'}));}speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
  else if(t==='bin'){if(!duel)for(const k of trash)profile.salvage[k]++;points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(trash.length?(duel?'Las dziękuje!':'Odzyskano materiały × '+trash.length+' · sprawdź plecak'):'Już tu czysto.');trash=[]}
  else if(value[t]<0){if(['fly','pale'].includes(t))health=Math.max(0,health-15);let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.cut=true;target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
  else if(!value[t]&&trash.length>=wasteCap())speak('Worek na odpady pełny. Wróć do pojemnika.');
