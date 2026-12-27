@@ -255,6 +255,7 @@ const spriteIndex={cap:0,red:1,chan:2,bay:3,butter:4,saffron:5,fly:6,pale:7,bitt
 const avgMass={cap:165,red:120,gold:220,chan:37,bay:90,butter:65,saffron:76,fly:102,bitter:114,pale:65,false:33};
 const bodyScale=g=>Math.cbrt(g/110);
 function add(type,x,z,size=1,grams=0){
+ if(['deer','fox','hare','bee','mos'].includes(type))return;
  if(species[type]){
  const roll=Math.sin(x*71.12+z*13.9)*4729;
  grams=grams||Math.round(avgMass[type]*(.39+1.5*(roll-Math.floor(roll))));
@@ -314,7 +315,7 @@ function moveAnimal(o,dt){
  else{o.x+=dx;o.z+=dz}
  o.stride+=distance*(o.type==='deer'?2.9:4.7)
 }
-setPool(120,34);placeWildlife();
+setPool(120,34);
 function toggleScope(){
  if(!zoom&&(!owns('optics')||ended||gesture))return;
  zoom=!zoom;if(zoom&&mapMode)mapBtn.onclick();
@@ -438,7 +439,7 @@ function applyWorld(room){
  }
  for(let i=0;i<135;i++)add(pick(['web','poo','root','mos']),R()*140-70,R()*139+11);
  for(let i=0;i<17;i++)add(i%2?'boar':'bee',R()*136-68,R()*130+19);
- placeWildlife();plant.length=0;growPlants();revision++;mapStamp=-1;
+ plant.length=0;growPlants();revision++;mapStamp=-1;
  if(forest&&typeof window!=='undefined'){
  forest.dispose?.();forest=null;
  window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland).then(f=>forest=f).catch(()=>{$('graphics').textContent='Las 2,5D · tryb zgodności'})
