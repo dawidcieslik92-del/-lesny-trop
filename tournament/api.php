@@ -1,5 +1,6 @@
 <?php
 declare(strict_types=1);
+require_once __DIR__.'/world.php';
 // Short-lived rooms on one host. No data from the clinic.
 ini_set('display_errors','0');
 header('Content-Type: application/json; charset=utf-8');
@@ -12,7 +13,7 @@ if($_SERVER['REQUEST_METHOD']!=='POST'||($_SERVER['CONTENT_TYPE']??'')!=='applic
 $b=json_decode(file_get_contents('php://input',false,null,0,2048),true);
 if(!is_array($b))fail('Niepoprawne dane');
 $op=$b['op']??'';$now=microtime(true);
-$dir=getenv('TROP_DATA')?:sys_get_temp_dir().'/trop-'.substr(hash('sha256',__DIR__),0,20);
+$dir=getenv('TROP_DATA')?:sys_get_temp_dir().'/trop-v6-'.substr(hash('sha256',__DIR__),0,20);
 if(is_link($dir)||(!is_dir($dir)&&!@mkdir($dir,0700,true)&&!is_dir($dir)))fail('Brak katalogu do zapisu');
 $dir=realpath($dir);$root=realpath($_SERVER['DOCUMENT_ROOT']);
 if(!$dir||!$root||str_starts_with($dir.'/',$root.'/'))fail('Wymagany katalog danych poza stroną');
@@ -24,8 +25,8 @@ function writeRoom($file,$r){
 }
 function description($r){
  $extra=count($r['players'])-2;
- $base=['count'=>128,'price'=>116,'variety'=>110,'clean'=>100][$r['mode']];
- return ['mushrooms'=>$base+max(0,$extra)*8+($r['duration']===480?12:($r['duration']===240?6:0)),
+ $base=['count'=>128,'price'=>116,'variety'=>110,'clean'=>100,'weight'=>128][$r['mode']];
+ return ['biome'=>$r['biome'],'species'=>$r['species'],'goal'=>$r['goal'],'mushrooms'=>$base+max(0,$extra)*8+($r['duration']===480?12:($r['duration']===240?6:0)),
  'waste'=>$r['mode']==='clean'?42+max(0,$extra)*4:34,'id'=>$r['id'],'mode'=>$r['mode'],'limit'=>$r['limit'],'duration'=>$r['duration'],'count'=>count($r['players']),'owner'=>$r['players'][0]['name']];}
 if(in_array($op,['new','list'],true)){
  $list=[];$total=0;
@@ -38,9 +39,12 @@ if(in_array($op,['new','list'],true)){
  if($op==='list')reply(['rooms'=>$list]);
  if($total>=24)fail('Brak wolnych pokoi');
  $mode=$b['mode']??'';$limit=$b['limit']??0;$duration=$b['duration']??0;
- if(!in_array($mode,['count','variety','price','clean'],true)||!is_int($limit)||$limit<2||$limit>8||!in_array($duration,[120,240,480],true))fail('Złe ustawienia');
+ if(!in_array($mode,['count','variety','price','clean','weight'],true)||!is_int($limit)||$limit<2||$limit>8||!in_array($duration,[120,240,480],true))fail('Złe ustawienia');
+ $biome=$b['biome']??'random';$target=$mode==='weight'?($b['species']??null):'';$goal=$mode==='weight'?($b['goal']??null):0;
+ if(!is_string($biome)||!is_string($target)||!eligibleForests($biome,$target))fail('Ten gatunek nie występuje w wybranym lesie');
+ if($mode==='weight'&&(!in_array($target,['cap','red','chan','butter','bay','saffron'],true)||!in_array($goal,[250,500,1000,1500],true)))fail('Nieprawidłowy cel wagowy');
  do{$code=(string)random_int(100000,999999);$file=$dir.'/'.$code.'.json';}while(file_exists($file));
- $r=['id'=>bin2hex(random_bytes(6)),'mode'=>$mode,'limit'=>$limit,'duration'=>$duration,'public'=>!empty($b['public']),'players'=>[],'taken'=>[],'start'=>0,'expires'=>$now+600];
+ $r=['biome'=>$biome,'species'=>$target,'goal'=>$goal,'id'=>bin2hex(random_bytes(6)),'mode'=>$mode,'limit'=>$limit,'duration'=>$duration,'public'=>!empty($b['public']),'players'=>[],'taken'=>[],'start'=>0,'expires'=>$now+600];
 }else{
  $code=$b['code']??'';
  if($op==='join'&&!$code&&is_string($b['id']??null)){
@@ -61,40 +65,45 @@ if($created){
  if(!preg_match('/^[\pL0-9 _-]{1,16}$/uD',$name))fail('Wpisz nick do 16 znaków');
  if(in_array($name,array_column($r['players'],'name'),true))fail('Nick jest zajęty');
  $i=count($r['players']);$token=bin2hex(random_bytes(24));
- $r['players'][]=['token'=>$token,'name'=>$name,'x'=>0,'z'=>0,'pts'=>0,'bag'=>[],'seen'=>[],'money'=>0,'xp'=>0,'last'=>$now];
+ $r['players'][]=['token'=>$token,'name'=>$name,'x'=>0,'z'=>0,'pts'=>0,'bag'=>[],'weights'=>[],'seen'=>[],'money'=>0,'xp'=>0,'last'=>$now];
 }else{
  $i=array_search($b['token']??'',array_column($r['players'],'token'),true);
  if($i===false)fail('Sesja wygasła');
 }
 if($op==='start'){
  if($i!==0||$r['start']||count($r['players'])<2)fail('Start wymaga organizatora i co najmniej dwóch osób');
- $r['start']=$now+3;$r['expires']=$now+3+$r['duration']+180;
+ makeWorld($r,description($r));$r['start']=$now+3;$r['expires']=$now+3+$r['duration']+180;
 }
 if($op==='leave'&&$i>0&&!$r['start']){array_splice($r['players'],$i,1);writeRoom($file,$r);reply(['ok'=>true]);}
 if($op==='cancel'&&$i===0&&!$r['start']){unlink($file);reply(['ok'=>true]);}
-$p=&$r['players'][$i];$note='';$left=$r['start']+$r['duration']-$now;
+$p=&$r['players'][$i];$note='';$left=isset($r['winner'])?0:$r['start']+$r['duration']-$now;
 if($r['start']&&$r['start']<=$now&&$left>0){
  $x=(float)($b['x']??0);$z=(float)($b['z']??0);
- if(!is_finite($x)||!is_finite($z)||abs($x)>72||abs($z)>72)fail('Poza terenem');
+ if(!is_finite($x)||!is_finite($z)||abs($x)>72||$z< -7||$z>153||($z<8&&abs($x)>11))fail('Poza terenem');
  $distance=hypot($x-$p['x'],$z-$p['z']);
  if($distance<=7*($now-max($p['last'],$r['start']))+.45){
  $p['x']=$x;$p['z']=$z;$p['last']=$now;
  }else{$note='Zbyt szybki ruch';}
  if($op==='pick'){
- $map=json_decode(file_get_contents(__DIR__.'/map.json'),true);
+ $map=$r['map'];
  $id=$b['item']??-1;
  if(!is_int($id)||!isset($map[$id]))fail('Nieznany okaz');
- [$type,$X,$Z,$price,$rank]=$map[$id];
+ [$type,$X,$Z,$price,$rank,$grams]=$map[$id];
  if($rank>description($r)[$price===0?'waste':'mushrooms'])fail('Poza pulą turnieju');
  if(isset($r['taken'][$id]))$note='Ktoś był szybszy!';
  elseif(hypot($p['x']-$X,$p['z']-$Z)>2.7)$note='Podejdź bliżej';
+ elseif($price===0&&count(array_intersect($p['bag'],['can','bottle','tire']))>=10)$note='Pełny worek na odpady';
  elseif($price>0&&count(array_diff($p['bag'],['can','bottle','tire']))>=10)$note='Pełny worek. Wróć do skupu.';
  else{
  $r['taken'][$id]=$i;
  if($price<0){$p['money']=max(0,$p['money']-5);$p['xp']=max(0,$p['xp']-10);$note='Niejadalny! Kara do PD i monet rundy.';}
  elseif($price===0){$p['bag'][]=$type;$note='Zanieś odpad do pojemnika';}
  else{
- $p['bag'][]=$type;$p['seen'][$type]=true;$note='Zebrano!';
+ $p['weights'][]=$grams;$p['bag'][]=$type;$p['seen'][$type]=true;$note='Zebrano!';
+ if($r['mode']==='weight'&&$type===$r['species']){
+  $p['pts']+=$grams;
+  if($p['pts']>=$r['goal']){$r['winner']=$i;$left=0;$r['expires']=$now+180;}
+ }
  if($r['mode']==='count')$p['pts']++;
  if($r['mode']==='variety')$p['pts']=count($p['seen']);
  }}}
@@ -106,11 +115,12 @@ if($r['start']&&$r['start']<=$now&&$left>0){
  $price=$prices[$type]??0;
  if(($price===0)===$bin)$gain+=$bin?1:$price;else $keep[]=$type;
  }
- $p['bag']=$keep;if(!$bin){$p['money']+=$gain;$p['xp']+=$gain;}
+ $p['bag']=$keep;if(!$bin){$p['weights']=[];$p['money']+=$gain;$p['xp']+=$gain;}
  if($r['mode']===($bin?'clean':'price'))$p['pts']+=$gain;
  $note=($bin?'Oddane odpady: ':'Utarg: ').$gain;
  }}
 }
 writeRoom($file,$r);
 $players=array_map(fn($v)=>[$v['name'],round($v['x'],2),round($v['z'],2),$v['pts']],$r['players']);
-reply(description($r)+['me'=>$i,'players'=>$players,'bag'=>$p['bag'],'taken'=>array_keys($r['taken']),'money'=>$p['money'],'xp'=>$p['xp'],'note'=>$note,'left'=>$r['start']?max(0,$left):null]+($created?['code'=>$code,'token'=>$token]:[]));
+$world=isset($r['seed'])&&($b['seed']??null)!==$r['seed']?['map'=>$r['map'],'seed'=>$r['seed']]:[];
+reply($world+description($r)+['me'=>$i,'players'=>$players,'bag'=>$p['bag'],'weights'=>$p['weights'],'taken'=>array_keys($r['taken']),'money'=>$p['money'],'xp'=>$p['xp'],'note'=>$note,'left'=>$r['start']?max(0,$left):null]+($created?['code'=>$code,'token'=>$token]:[]));

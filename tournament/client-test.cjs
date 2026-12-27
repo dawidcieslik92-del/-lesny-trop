@@ -11,5 +11,5 @@ updateRoom({mushrooms:128,waste:34,players:[['Jan',0,0,0],['Ola',1,5,1]],mode:'c
 assert.equal(cap(),10);assert.equal(things.filter(o=>species[o.type]&&!o.gone).length,127);assert(duel&&things[2].gone);assert.equal(profile.stock[0],1);assert(!radar.hidden);
 keys.KeyW=keys.ShiftLeft=true;step(.05);assert(stamina<100);forest=()=>()=>0;render();
 $('vitals').onclick();assert(panel.open);assert(consume(0));assert(!purchase(0));
-`,{Image:class {},assert,els,document,innerWidth:390,innerHeight:840,requestAnimationFrame(){}})
+`,{drawAnimal2D(){},drawParking(){},Image:class {},assert,els,document,innerWidth:390,innerHeight:840,requestAnimationFrame(){}})
 console.log('Turniej UI OK')

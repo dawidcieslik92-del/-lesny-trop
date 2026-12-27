@@ -1,7 +1,7 @@
 <!doctype html><html lang="pl"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover"><title>Leśny Trop • Grzybobranie</title>
-<link rel="stylesheet" href="assets.css"><link rel="stylesheet" href="hud.css">
+<link rel="stylesheet" href="assets.css"><link rel="stylesheet" href="hud.css"><link rel="stylesheet" href="game-icons.css"><link rel="stylesheet" href="inventory.css">
 <canvas id="gl"></canvas><canvas id="scene"></canvas>
-<header>
+<div id="lens" hidden></div><button hidden id="scope" class="ic-optics" aria-label="Lornetka" aria-pressed="false">3×</button><header>
  <div id="stats"><span class="ic-clock" id="score"></span><span class="ic-trophy" id="points"></span></div>
  <button id="wallet" aria-label="Sklep i saldo"><span class="ic-coins" id="money"></span><span id="level"></span></button>
  <button id="info" class="ic-menu-2" aria-label="Menu · 1 na 1" title="Menu · 1 na 1"></button>
@@ -9,7 +9,7 @@
 </header>
 <div id="compass"><div id="dial"><b>N</b><i>S</i><div id="needle"></div></div></div>
 <div class="glass" id="home"></div><div class="glass" id="goal"></div><div class="glass" id="say" aria-live="polite"></div>
-<button id="vitals" aria-label="Kondycja i prowiant"><i class="ic-bolt" title="Kondycja"></i><progress aria-label="Kondycja" id="energy" max="100" value="100"></progress><i class="ic-bread" title="Sytość"></i><progress aria-label="Sytość" id="meal" max="100" value="100"></progress><i class="ic-droplet" title="Nawodnienie"></i><progress aria-label="Nawodnienie" id="drink" max="100" value="100"></progress><span id="boost"></span></button>
+<button id="vitals" aria-label="Zdrowie, kondycja i prowiant"><i class="ic-life" title="Zdrowie"></i><progress id="hp" aria-label="Zdrowie" max="100" value="100"></progress><i class="ic-stamina" title="Kondycja"></i><progress aria-label="Kondycja" id="energy" max="100" value="100"></progress><i class="ic-food" title="Sytość"></i><progress aria-label="Sytość" id="meal" max="100" value="100"></progress><i class="ic-aqua" title="Nawodnienie"></i><progress aria-label="Nawodnienie" id="drink" max="100" value="100"></progress><span id="boost"></span></button>
 <button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><div id="nearby" class="glass"></div><footer><div id="joy"><i id="dot" class="ic-arrows-move"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run" class="ic-run" aria-pressed="false">Bieg</button><button id="action" class="ic-mushroom" aria-describedby="nearby">Ścinaj</button></div><div id="aim"><i id="nub" class="ic-eye"></i></div></footer>
 <dialog id="panel" aria-labelledby="title"><button class="ic-x" id="closeBag" aria-label="Zamknij plecak"></button><h1 id="title"></h1><section id="inventory"></section><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
 <details id="provisions"><summary>Prowiant</summary><p id="statusFood"></p><div id="pack"></div><p>Głód i pragnienie przyspieszają zmęczenie i spowalniają odpoczynek. Po wyczerpaniu wrócisz do biegu przy 25% kondycji.</p></details>
@@ -18,13 +18,13 @@
 <p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza. Graj ze znajomymi.</p>
 <button id="host">Utwórz pokój</button> <input id="code" placeholder="Kod pokoju" maxlength="6" aria-label="Kod pokoju"> <button id="join">Dołącz</button><p id="room"></p></details>
 <details><summary>Atlas i ceny</summary><p>Umowne gatunki i wygląd wyłącznie na potrzeby gry. Nie używaj tego atlasu do oceny prawdziwych grzybów.</p><div id="atlas"></div></details>
-<details><summary>Jak grać</summary><p>Plecak otworzysz ikoną przy kompasie lub klawiszem B. W solo zaczynasz z workiem na 10 okazów. Podejdź do drewnianego sklepiku obok skupu i wybierz Sklepik lub dotknij salda. Poza sklepem możesz oglądać ceny. Przeciągnij myszą w dół, naciśnij Page Down lub wychyl prawy drążek w dół, żeby zobaczyć buty.</p><p>Dotknij GPS lub naciśnij M, żeby wyjąć lub schować telefon. Czas wyprawy biegnie dalej. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę nad przyciskiem. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small></details>
+<details><summary>Jak grać</summary><p>Plecak otworzysz ikoną przy kompasie lub klawiszem B. Na parkingu znajdziesz skup, sklep i pojemnik na odpady. Oddaj puszki, opony i butelki, żeby zdobyć materiały. Ulepszenia ubioru zakładają się automatycznie. Nóż wybierzesz w plecaku. Gdy spada zdrowie, szybciej się męczysz. Kanapka przywraca 25 zdrowia. Po zakupie lornetki użyj ikony 3× lub klawisza L. W solo zaczynasz z workiem na 10 okazów. Podejdź do drewnianego sklepiku obok skupu i wybierz Sklepik lub dotknij salda. Poza sklepem możesz oglądać ceny. Przeciągnij myszą w dół, naciśnij Page Down lub wychyl prawy drążek w dół, żeby zobaczyć buty.</p><p>Dotknij GPS lub naciśnij M, żeby wyjąć lub schować telefon. Czas wyprawy biegnie dalej. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę nad przyciskiem. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small><p>Ikony Game-icons.net na licencji CC BY 3.0 · Delapouite, Lorc, Skoll, Guard13007, sbed. <a href="NOTICE.txt" target="_blank">Licencje</a></p></details>
 <button id="sfx">Kasa wł.</button> <button id="sound">Głos</button> <button id="reset">Nowa runda</button></dialog>
-<script src="forest.js"></script><script src="hiker.js"></script><script src="peer.js"></script>
+<script src="forest.js"></script><script src="wildlife.js"></script><script src="trail.js"></script><script src="hiker.js"></script><script src="peer.js"></script>
 <script>
 const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),{sin,cos,PI,hypot,atan2}=Math;
-let W,H,F,horizon,seed=376,R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(R()*a.length)];
-function resize(){let q=Math.min(1.6,1550/innerWidth);W=c.width=innerWidth*q;H=c.height=innerHeight*q;F=Math.min(H*.89,W*1.12);horizon=H*.34}
+let zoom=false,baseF,woodland='mixed',worldSeed=47,W,H,F,horizon,seed=376,R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(R()*a.length)];
+function resize(){let q=Math.min(1.6,1550/innerWidth);W=c.width=innerWidth*q;H=c.height=innerHeight*q;baseF=Math.min(H*.89,W*1.12);F=baseF*(zoom?3:1);horizon=H*.34}
 resize();onresize=resize;
 function oval(ctx,x,y,a,b,color,r=0){ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(x,y,a,b,r,0,PI*2);ctx.fill()}
 function line(ctx,x,y,a,b,color,width){ctx.strokeStyle=color;ctx.lineWidth=width;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(a,b);ctx.stroke()}
@@ -34,28 +34,29 @@ const species={
  fly:['Muchomor czerwony',-1,0xda2114,1.24,.085],bitter:['Goryczak żółciowy',-1,0xa67a47,1.16,.093],pale:['Muchomor zielonawy',-1,0x9ca050,1.05,.08],false:['Lisówka pomarańczowa',-1,0xd66a20,.78,.05]};
 const things=[],names={bottle:'Butelka',tire:'Opona',can:'Puszka'},value={};
 for(let [id,[name,price]] of Object.entries(species)){names[id]=name;value[id]=price}
-const fresh=()=>({money:0,xp:0,gear:[],best:0,stock:[1,2,1]}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>duel?10:owns('big')?46:owns('basket')?28:owns('tote')?18:10;
+const fresh=()=>({money:0,xp:0,gear:[],salvage:{can:0,bottle:0,tire:0},best:0,stock:[1,2,1]}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>duel?10:owns('big')?46:owns('basket')?28:owns('tote')?18:10;
 const bagName=()=>({10:'Worek',18:'Torba',28:'Kosz',46:'Kosz XL'})[cap()];
 const atStore=()=>!duel&&hypot(x-2.8,z+3.6)<=3;
 const upgrades=['tote','basket','big'];
 function unlocked(id){let i=upgrades.indexOf(id);return i<0||cap()===[10,18,28][i]}
 let stride=0,pace=0,gesture=null;
-function animateUse(kind,item){if(mapMode)mapBtn.onclick();gesture={kind,item,elapsed:0,length:kind==='pick'?1.25:1.55}}
+function animateUse(kind,item){if(zoom)toggleScope();if(mapMode)mapBtn.onclick();gesture={kind,item,knife:blade(),elapsed:0,length:kind==='pick'?1.25:1.55}}
 
 let profile=fresh(),revision=0,forest=null,turn=0,tilt=0,duel=false,peer,link,host=false,deadline=0,other=0,lastSent=0,finished=false;
 try{let data=JSON.parse(localStorage.getItem('trop3'));if(data&&Array.isArray(data.gear)&&Number.isFinite(data.money)&&Number.isFinite(data.xp))profile=data}catch{}
+profile.salvage??=fresh().salvage;
 profile.stock??=fresh().stock;
-let stamina=100,food=100,water=100,resting=false,boostUntil=0;
-const provisionsList=[['Kanapka',6,'+55 sytości i +20 kondycji'],['Woda',3,'+60 nawodnienia'],['Izotonik',12,'+30 wody i kondycji · 12 s biegu bez zmęczenia']];
+let health=100,stamina=100,food=100,water=100,resting=false,boostUntil=0;
+const provisionsList=[['Kanapka',6,'+55 sytości, +20 kondycji, +25 zdrowia'],['Woda',3,'+60 nawodnienia'],['Izotonik',12,'+30 wody i kondycji · 12 s biegu bez zmęczenia']];
 function purchase(i){
  const cost=provisionsList[i][1];
  if(!atStore()||profile.money<cost)return false;
  profile.money-=cost;profile.stock[i]++;save();return true
 }
-function usable(i){return active&&!ended&&profile.stock[i]>0&&[food<100||stamina<100,water<100,time>=boostUntil][i]}
+function usable(i){return active&&!ended&&profile.stock[i]>0&&[food<100||stamina<100||health<100,water<100,time>=boostUntil][i]}
 function consume(i){
  if(!usable(i))return false;
- profile.stock[i]--;animateUse('use',i);
+ profile.stock[i]--;if(i===0)health=Math.min(100,health+25);animateUse('use',i);
  food=Math.min(100,food+[55,0,0][i]);water=Math.min(100,water+[0,60,30][i]);
  stamina=Math.min(100,stamina+[20,0,30][i]);if(i===2)boostUntil=time+12;
  save();return true
@@ -64,39 +65,80 @@ function exert(dt,wants){
  if(!active)return false;
  if(stamina>=25)resting=false;
  const run=!!wants&&!resting;
- const strain=1+(100-food)*.004+(100-water)*.006;
- food=Math.max(0,food-dt*(run?.65:.32));water=Math.max(0,water-dt*(run?.95:.45));
+ const strain=1+(100-health)*.005+(100-food)*.004+(100-water)*.006;
+ food=Math.max(0,food-dt*(run?.65:.32));water=Math.max(0,water-dt*(run?.95:.45)*(owns('hat')?.75:1));
  stamina=Math.max(0,Math.min(100,stamina+dt*(run?(time<boostUntil?0:-9*strain):7/strain)));
  if(stamina===0)resting=true;
- $('energy').value=stamina;$('meal').value=food;$('drink').value=water;
+ $('hp').value=health;$('energy').value=stamina;$('meal').value=food;$('drink').value=water;
  $('boost').textContent=time<boostUntil?'Izotonik · '+Math.ceil(boostUntil-time)+' s':resting?'Złap oddech':water<25?'Napij się':food<25?'Zjedz coś' :'';
  return run
 }
 function save(){if(!duel)try{localStorage.setItem('trop3',JSON.stringify(profile))}catch{}}
 const gear=[['tote','Torba płócienna · 18 miejsc',12,1],['basket','Kosz wiklinowy · 28 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 46 miejsc',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2],['spray','Repelent · krótsze drapanie',120,4]];
-function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||!atStore()||!unlocked(id))return false;
- profile.money-=row[2];profile.gear.push(id);save();return true}
+gear.push(['optics','Lornetka · przybliżenie 3×',35,1],['hat','Czapka · wolniejsza utrata wody',18,1],['pants','Spodnie terenowe · zachowujesz zbiory po potknięciu',28,1],['ruck','Plecak trekkingowy · +10 miejsc na odpady',25,1],['ranger','Nóż leśnika · +40% do ceny grzybów',55,1]);
+const knives={basic:['Scyzoryk',1],knife:['Nożyk grzybiarza',1.25],ranger:['Nóż leśnika',1.4]};
+const blade=()=>profile.blade==='basic'?'basic':profile.blade&&knives[profile.blade]&&owns(profile.blade)?profile.blade:owns('ranger')?'ranger':owns('knife')?'knife':'basic';
+function equip(id){if(!Object.hasOwn(knives,id)||id!=='basic'&&!owns(id)||duel)return false;profile.blade=id;save();return true}
+const needs={hat:{bottle:1},pants:{tire:1},ruck:{bottle:1,can:1},ranger:{can:2,bottle:1,tire:1}};
+const material={can:'Metal',bottle:'Tworzywo',tire:'Guma'};
+const parts=id=>Object.entries(needs[id]||{});
+const enough=id=>parts(id).every(([k,n])=>profile.salvage[k]>=n);
+const wasteCap=()=>owns('ruck')?20:10;
+function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||!atStore()||!unlocked(id)||!enough(id))return false;
+ for(const [k,n] of parts(id))profile.salvage[k]-=n;
+ profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;save();return true}
+let bagTab='harvest',selectedSlot=0;
+const slots=[['hat','Czapka'],['ruck','Plecak'],['pants','Spodnie'],['boots','Buty'],['blade','Nóż'],['vessel','Pojemnik'],['guide','Lupa'],['spray','Repelent']];
 function showItems(){
- const grouped=items=>Array.from(new Set(items),key=>[key,items.filter(t=>t===key).length]);
- const row=(icon,name,n)=>'<div class="item ic-'+icon+'"><span>'+name+'</span><b>× '+n+'</b></div>';
- const picked=grouped(goods).map(([k,n])=>row('mushroom',names[k],n)).join('');
- const waste=grouped(trash).map(([k,n])=>row('trash',names[k],n)).join('');
- const icons={knife:'knife',guide:'zoom',boots:'shoe',spray:'spray'};
- const kit=gear.filter(([k])=>icons[k]).map(([k,name])=>'<div class="kit ic-'+icons[k]+(owns(k)?' equipped':' empty')+'"><span>'+name.split(' · ')[0]+'<small>'+(owns(k)?'Założono':'Brak')+'</small></span></div>').join('');
- $('inventory').innerHTML='<div class="capacity"><strong>'+bagName()+'</strong><b>'+goods.length+' / '+cap()+'</b></div><progress max="'+cap()+'" value="'+goods.length+'" aria-label="Zajęte miejsca"></progress>'+
- (picked||'<p>Brak grzybów w pojemniku.</p>')+(waste?'<h2>Do wyrzucenia</h2>'+waste:'')+
- '<h2>Wyposażenie</h2><div class="kitList">'+kit+'</div>';
+ const equipped=([id,name])=>{
+ const icon=id==='blade'?blade():id==='vessel'?(cap()>=28?'basket':'sack'):id;
+ const have=id==='vessel'||id==='blade'||owns(id);
+ const title=id==='blade'?knives[blade()][0]:id==='vessel'?bagName():name;
+ const hint=id==='vessel'?bagName()+' · '+cap()+' miejsc':id==='blade'?title:gear.find(g=>g[0]===id)[1];
+ return '<button class="wear ic-'+icon+(have?' worn':' vacant')+'" data-slot="'+id+'" title="'+hint+'" aria-label="'+title+(have?' · na wyposażeniu':' · brak')+'"><small>'+name+'</small></button>'
+ };
+ const waste=bagTab==='waste',items=waste?trash:goods,max=waste?wasteCap():cap();
+ const cells=Array.from({length:max},(_,i)=>{
+ const k=items[i];if(!k)return '<span class="space"></span>';
+ const icon=spriteIndex[k],style='--sx:'+(icon%4*100/3)+'%;--sy:'+(Math.floor(icon/4)*50)+'%';
+ return '<button data-cell="'+i+'" class="space used '+(i===selectedSlot?'selected':'')+'" aria-label="'+names[k]+'">'+(waste?'<i class="ic-'+k+'"></i>':'<i class="crop" style="'+style+'"></i><small>'+weights[i]+' g</small>')+'</button>'
+ }).join('');
+ const total=weights.reduce((a,b)=>a+b,0);
+ const current=items[selectedSlot];
+ const details=current?names[current]+(waste?' · '+material[current]: ' · '+weights[selectedSlot]+' g · '+Math.round(value[current]*knives[blade()][1])+' monet'):(waste?'Oddaj odpady do pojemnika przy skupie.':'Wybierz okaz, żeby sprawdzić gatunek i wartość.');
+ const knivesUI=Object.entries(knives).map(([k,[name,factor]])=>{
+ const have=k==='basic'||owns(k),on=k===blade();
+ return '<button data-blade="'+k+'" class="ic-'+k+(on?' selected':'')+'" '+(have&&!on&&!duel?'':'disabled')+'><span>'+name+'<small>'+(on?'Założono':have?'Załóż':'W sklepie')+' · +'+Math.round((factor-1)*100)+'%</small></span></button>'
+ }).join('');
+ const tabs=[['harvest','Zbiory',goods.length,cap()],['waste','Odpady',trash.length,wasteCap()]].map(([k,label,n,c])=>'<button data-tab="'+k+'" aria-pressed="'+(k===bagTab)+'">'+label+' <b>'+n+'/'+c+'</b></button>').join('');
+ $('inventory').innerHTML='<div class="outfit"><div class="sectionLabel">Wyposażenie <b>POZ. '+level()+'</b></div><div class="doll">'+slots.map(equipped).join('')+'</div><div id="gearHint">'+knives[blade()][0]+' · '+bagName()+(owns('optics')?' · Lornetka 3×':'')+'</div></div>'+
+ '<div class="cargo"><nav>'+tabs+'</nav><div class="sectionLabel">'+(waste?'Worek na odpady':bagName())+'<b>'+(waste?trash.length+' szt.':(total/1000).toFixed(3).replace('.',',')+' kg')+'</b></div><div class="tiles">'+cells+'</div><div class="inspect">'+details+'</div>'+
+ (duel?'<div class="inspect">Wspólny start · sprzęt podstawowy</div>':'<div class="sectionLabel">Odzysk</div><div class="resources">'+Object.entries(material).map(([k,n])=>'<span class="ic-'+k+'">'+n+' <b>'+profile.salvage[k]+'</b></span>').join('')+'</div>')+'</div>'+
+ '<div class="armory"><div class="sectionLabel">Noże <b>Premia w skupie</b></div><div id="knives">'+knivesUI+'</div></div>';
 }
+$('inventory').onclick=e=>{
+ const b=e.target.closest('button');if(!b)return;
+ const d=b.dataset;
+ if(d.tab){bagTab=d.tab;selectedSlot=0}
+ if(d.cell!==undefined)selectedSlot=Number(d.cell);
+ if(d.blade)equip(d.blade);
+ if(d.slot){
+ $('gearHint').textContent=b.title+(b.classList.contains('vacant')?' · kup w sklepiku':'');
+ if(d.slot==='blade')$('knives').scrollIntoView({block:'nearest'});
+ return
+ }
+ showItems()
+};
 function summary(){
  if(ended)$('panel').className='';
- showItems();
+ if($('panel').className==='inventory')showItems();
  $('summary').textContent='Poziom '+level()+' · '+profile.xp%100+'/100 PD · '+profile.money+' monet · '+points+' pkt · Rekord '+profile.best+' · '+bagName()+' '+goods.length+'/'+cap()+' · Śmieci '+trash.length;
  $('sound').textContent='Głos '+(voice?'wł.':'wył.');
- $('notice').textContent=duel?'W rywalizacji każdy ma worek na 10 sztuk.':atStore()?'Zakupy zostają na kolejne wyprawy. Pojemniki kupujesz po kolei.':'Podejdź do sklepiku obok skupu · '+Math.ceil(hypot(x-2.8,z+3.6))+' m. Tu możesz przejrzeć ceny.';
+ $('notice').textContent=duel?'W rywalizacji każdy ma worek na 10 sztuk.':atStore()?'Zakupy zostają na kolejne wyprawy. Oddaj odpady do pojemnika przy skupie, żeby odzyskać materiały.':'Podejdź do sklepiku obok skupu · '+Math.ceil(hypot(x-2.8,z+3.6))+' m. Tu możesz przejrzeć ceny.';
  $('wares').replaceChildren();for(let [id,name,cost,lvl] of gear){
  let b=document.createElement('button'),have=owns(id)||upgrades.includes(id)&&cap()>=[18,28,46][upgrades.indexOf(id)];
- b.textContent=name+' · '+(have?'✓':cost+' monet'+(level()<lvl?' · poz. '+lvl:''));if(!have&&!unlocked(id))b.textContent+=' · kup poprzedni pojemnik';b.disabled=!atStore()||!unlocked(id)||have||profile.money<cost||level()<lvl;b.onclick=()=>{buy(id);summary()};$('wares').append(b)}
- $('statusFood').textContent='Kondycja '+Math.ceil(stamina)+'% · Sytość '+Math.ceil(food)+'% · Woda '+Math.ceil(water)+'%';
+ b.className='ic-'+(upgrades.includes(id)?'basket':id);b.textContent=name+' · '+(have?'✓':cost+' monet'+(level()<lvl?' · poz. '+lvl:''));if(!have&&!unlocked(id))b.textContent+=' · kup poprzedni pojemnik';if(!have&&needs[id])b.textContent+=' · '+parts(id).map(([k,n])=>material[k]+' '+profile.salvage[k]+'/'+n).join(' · ');b.disabled=!atStore()||!enough(id)||!unlocked(id)||have||profile.money<cost||level()<lvl;b.onclick=()=>{buy(id);summary()};$('wares').append(b)}
+ $('statusFood').textContent='Zdrowie '+health+'% · Kondycja '+Math.ceil(stamina)+'% · Sytość '+Math.ceil(food)+'% · Woda '+Math.ceil(water)+'%';
  $('pack').replaceChildren();
  provisionsList.forEach(([name,cost,effect],i)=>{
  for(const shop of [false,true]){
@@ -112,7 +154,7 @@ function summary(){
  if(active&&!duel&&$('room'))$('room').textContent='Zacznij nową rundę, aby rozegrać pojedynek.'
 }
 function beginDuel(){
- if(active||duel)return;duel=active=true;profile=fresh();deadline=Date.now()+240000;keys={};$('panel').close()
+ if(active||duel)return;if(zoom)toggleScope();duel=active=true;profile=fresh();deadline=Date.now()+240000;keys={};$('panel').close()
 }
 function result(){
  $('versus').textContent=(finished&&ended?(points===other?'Remis':points>other?'Wygrana':'Przegrana'):'Ty i rywal')+' · '+points+' : '+other
@@ -175,26 +217,39 @@ function connect(isHost){
 }
 $('host').onclick=()=>connect(true);$('join').onclick=()=>connect(false);
 $('panel').onclose=()=>{if($('panel').className==='inventory')$('provisions').open=false;$('panel').className='';if(peer&&!duel){const old=peer;peer=null;link=null;old.destroy();$('room').textContent=''}};
-let x=0,z=0,a=0,time=0,goods=[],trash=[],points=0,clock=240,active=false,blocked=0,web=0,alertTime=0,rain=false,vx=0,vz=0,target=null,fast=false,voice=true,ended=false,keys={},jx=0,jy=0;
-function add(type,x,z,size=1){revision++;things.push({type,x,z,size,i:Math.floor(R()*9),cool:0})}
+let x=0,z=0,a=0,time=0,goods=[],weights=[],trash=[],points=0,clock=240,active=false,blocked=0,web=0,alertTime=0,rain=false,vx=0,vz=0,target=null,fast=false,voice=true,ended=false,keys={},jx=0,jy=0;
+const forestEdge=8;
+const spriteIndex={cap:0,red:1,chan:2,bay:3,butter:4,saffron:5,fly:6,pale:7,bitter:8,false:9,gold:10};
+const avgMass={cap:165,red:120,gold:220,chan:37,bay:90,butter:65,saffron:76,fly:102,bitter:114,pale:65,false:33};
+const bodyScale=g=>Math.cbrt(g/110);
+function add(type,x,z,size=1,grams=0){
+ if(species[type]){
+ const roll=Math.sin(x*71.12+z*13.9)*4729;
+ grams=grams||Math.round(avgMass[type]*(.39+1.5*(roll-Math.floor(roll))));
+ size=bodyScale(grams);
+ }
+ revision++;things.push({type,x,z,size,grams,i:Math.floor(R()*9),cool:0})
+}
 add('shop',0,-4,3);add('bin',-2.6,-3,1.2);
-add('cap',-1,6);add('bottle',-4,5);add('boar',-8,16);add('bee',9,17);
+add('cap',-.85,13);add('bottle',-3,11);add('can',3,12);add('tire',6,18);add('boar',-8,16);add('bee',9,17);
 for(let j=0;j<1800;j++){
- let X=R()*174-87,Z=R()*174-87;
- if(hypot(X,Z)<5||Math.abs(X-2*sin(Z*.18))<2.6)continue;
+ let X=R()*174-87,Z=R()*174-14;
+ if((Z<forestEdge&&Math.abs(X)<13)||Math.abs(X-2*sin(Z*.18))<2.6)continue;
  add('tree',X,Z,6+R()*6)}
 const spawnKinds=['cap','red','butter','chan','bay','saffron','bitter','pale','false','fly','bay','cap','chan','red','butter'];
 for(let j=0,n=1;j<30000&&n<188;j++){
- const X=R()*142-71,Z=R()*142-71;
- if(hypot(X,Z)<8||things.some(o=>hypot(X-o.x,Z-o.z)<(species[o.type]?8:1)))continue;
+ const X=R()*142-71,Z=R()*142+10;
+ if(Z<10||things.some(o=>hypot(X-o.x,Z-o.z)<(species[o.type]?8:1)))continue;
  add(n%41===19?'gold':spawnKinds[n%spawnKinds.length],X,Z);n++
 }
-for(let j=0;j<190;j++){
- let X=R()*142-71,Z=R()*142-71;
+for(let j=0;j<236;j++){
+ let X=R()*142-71,Z=R()*142+10;
  if(hypot(X,Z)>8&&!things.some(o=>hypot(X-o.x,Z-o.z)<1))add(['bottle','tire','can','web','poo','root','mos'][j%7],X,Z)
 }
-for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,cos(b)*r)}
+for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,75+cos(b)*r)}
 add('store',2.8,-3.6,1);
+add('car',-3.44,6.45,4.25);add('car',-8,5.8,4.25);add('parking',-1.44,5.4,1);add('trail',1.67,6.9,2.1);
+for(const side of [-1,1])for(let n=0;n<6;n++)add('post',side*(1.16+1.85*n),7.65,.21);
 function setPool(limit,trashLimit){
  let count=0,waste=0;
  for(const o of things){
@@ -203,7 +258,38 @@ function setPool(limit,trashLimit){
  }
  revision++;
 }
-setPool(120,34);
+const animals=['deer','fox','hare'];
+function placeWildlife(){
+ for(let i=0;i<39;i++){
+ const t=animals[i%3];
+ let X=i===0?1.1:i===1?-6:i===2?3:R()*134-67,Z=i===0?22:i===1?32:i===2?18:R()*126+15;
+ add(t,X,Z);Object.assign(things.at(-1),{animal:true,heading:R()*6.28,stride:0,runUntil:0})
+ }
+}
+function moveAnimal(o,dt){
+ let X=o.x-x,Z=o.z-z,d=hypot(X,Z);
+ for(const [,px,pz] of rivals){let r=hypot(o.x-px,o.z-pz);if(r<d){X=o.x-px;Z=o.z-pz;d=r}}
+ if(d<(o.type==='hare'?5:o.type==='deer'?10:8)){
+ o.runUntil=time+2.35;
+ o.heading=atan2(X,Z)+.28*sin(o.i+time);
+ }
+ o.running=time<o.runUntil;
+ const distance=dt*(o.running?(o.type==='deer'?6.9:o.type==='fox'?5.8:5):.23*Math.max(0,sin(time*.5+o.i)));
+ if(o.x>68&&sin(o.heading)>0||o.x< -68&&sin(o.heading)<0)o.heading=-o.heading;
+ if(o.z>149&&cos(o.heading)>0||o.z<12&&cos(o.heading)<0)o.heading=PI-o.heading;
+ const dx=sin(o.heading)*distance,dz=cos(o.heading)*distance;
+ if(d<30&&things.some(q=>q.type==='tree'&&(q.x-o.x-dx)**2+(q.z-o.z-dz)**2<.24)){o.heading+=1.15;o.x+=cos(o.heading)*distance;o.z-=sin(o.heading)*distance}
+ else{o.x+=dx;o.z+=dz}
+ o.stride+=distance*(o.type==='deer'?2.9:4.7)
+}
+setPool(120,34);placeWildlife();
+function toggleScope(){
+ if(!zoom&&(!owns('optics')||ended||gesture))return;
+ zoom=!zoom;if(zoom&&mapMode)mapBtn.onclick();
+ horizon=H*.5+(horizon-H*.5)*(zoom?3:1/3);
+ F=baseF*(zoom?3:1);$('lens').hidden=!zoom;$('scope').ariaPressed=String(zoom)
+}
+$('scope').onclick=toggleScope;
 function speak(s,d=3){$('say').textContent=s;alertTime=time+d;if(active&&voice&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s.replace('k*rwa','kurwa'));u.lang='pl-PL';speechSynthesis.speak(u)}}
 function dist(o){return hypot(o.x-x,o.z-z)}
 let till=null,effects=true;
@@ -228,7 +314,7 @@ function pause(){if(ended)return;turn=tilt=0;keys={};jx=jy=0;$('dot').style.tran
  $('title').textContent=packView?'Plecak':'Twoja wyprawa';summary();$('panel').showModal();$('panel').scrollTop=0}
 $('vitals').onclick=()=>{$('provisions').open=true;pause()};
 $('wallet').onclick=()=>{$('shopTab').open=true;pause()};
-$('bag').onclick=()=>{if(ended)return;$('panel').className='inventory';$('provisions').open=true;pause()};
+$('bag').onclick=()=>{if(ended)return;bagTab='harvest';selectedSlot=0;$('panel').className='inventory';$('provisions').open=true;pause()};
 $('closeBag').onclick=()=>$('panel').close();
 $('info').onclick=pause;$('resume').onclick=()=>$('panel').close();$('reset').onclick=()=>location.reload();$('sound').onclick=()=>{voice=!voice;summary();if(!voice)window.speechSynthesis?.cancel()};
 $('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast);$('run').setAttribute('aria-pressed',String(fast))};
@@ -236,11 +322,12 @@ function action(){
  if(!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
  if(t==='store'){$('wallet').onclick();return}
- if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=owns('knife')?Math.round(n*1.25):n;points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];save();if(n)ringSale();speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
- else if(t==='bin'){points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(trash.length?'Las dziękuje!':'Już tu czysto.');trash=[]}
- else if(value[t]<0){let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
+ if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=Math.round(n*knives[blade()][1]);points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];weights=[];save();if(n)ringSale();speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
+ else if(t==='bin'){if(!duel)for(const k of trash)profile.salvage[k]++;points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(trash.length?(duel?'Las dziękuje!':'Odzyskano materiały × '+trash.length+' · sprawdź plecak'):'Już tu czysto.');trash=[]}
+ else if(value[t]<0){if(['fly','pale'].includes(t))health=Math.max(0,health-15);let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.cut=true;target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
+ else if(!value[t]&&trash.length>=wasteCap())speak('Worek na odpady pełny. Wróć do pojemnika.');
  else if(value[t]&&goods.length>=cap())speak('Brak miejsca! Wracam do skupu.');
- else{if(value[t])animateUse('pick',t);(value[t]?goods:trash).push(t);target.gone=true;speak(t==='gold'?'Złoty borowik! Pięćdziesiąt punktów za okaz!':value[t]?pick(['Ale okaz!','Biorę cię ze sobą!','Tu się schowałeś!']):names[t]+'! Znowu ktoś pomylił las z wysypiskiem.')}
+ else{if(value[t]){target.cut=true;weights.push(target.grams);animateUse('pick',t);gesture.size=target.size}(value[t]?goods:trash).push(t);target.gone=true;speak(t==='gold'?'Złoty borowik! Pięćdziesiąt punktów za okaz!':value[t]?pick(['Ale okaz!','Biorę cię ze sobą!','Tu się schowałeś!']):names[t]+'! Znowu ktoś pomylił las z wysypiskiem.')}
  revision++;target=null}
 $('action').onclick=action;
 function step(dt){
@@ -248,21 +335,23 @@ function step(dt){
  if(clock<=0){ended=true;if(duel){sync(true);if(link||finished)result()}$('title').textContent='Koniec wyprawy';summary();$('resume').hidden=true;$('reset').textContent='Zagraj ponownie';if(!$('panel').open)$('panel').showModal();return}
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
- let down=k=>keys[k]?1:0;
- a+=turn*dt*2.35;horizon=Math.max(-H*.4,Math.min(H*.58,horizon-(tilt+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*2;
+ $('scope').hidden=!owns('optics');let down=k=>keys[k]?1:0;
+ a+=turn*dt*(zoom?.7:2.35);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
  let f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-jy,s=down('KeyD')-down('KeyA')+jx;
  let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));
  let speed=(sprint?(owns('boots')?7:6):3.3)/Math.max(1,hypot(f,s))*(rain&&!owns('boots')?.8:1),mix=1-Math.exp(-dt*(rain&&!owns('boots')?2.3:19));
  vx+=((sin(a)*f+cos(a)*s)*speed-vx)*mix;vz+=((cos(a)*f-sin(a)*s)*speed-vz)*mix;
  const oldX=x,oldZ=z;
- if(blocked<=time){x=Math.max(-72,Math.min(72,x+dt*vx));z=Math.max(-72,Math.min(72,z+dt*vz))}
+ if(blocked<=time){x=Math.max(-72,Math.min(72,x+dt*vx));z=Math.max(-7,Math.min(153,z+dt*vz));if(z<forestEdge)x=Math.max(-11,Math.min(11,x))}
  const walked=hypot(x-oldX,z-oldZ);
  stride+=walked*3.1;pace+=((Math.min(1,walked/Math.max(.001,dt)/3))-pace)*(1-Math.exp(-dt*12));
  if(gesture&&(gesture.elapsed+=dt)>=gesture.length)gesture=null;
  target=null;let best=1e6,danger='';
  for(let o of things){
+ if(o.animal){if(active)moveAnimal(o,dt);continue}
  if(o.gone||Math.abs(o.x-x)>12||Math.abs(o.z-z)>12)continue;let d=dist(o),t=o.type;
- if(t==='tree'){if(d<.32&&d){x+=(x-o.x)*(.32-d)/d;z+=(z-o.z)*(.32-d)/d}continue}
+ if(t==='car'&&Math.abs(x-o.x)<2.06&&Math.abs(z-o.z)<.92){if(2.06-Math.abs(x-o.x)<.92-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*2.06;else z=o.z+Math.sign(z-o.z||1)*.92;continue}
+ if(t==='tree'||t==='post'||t==='trail'||t==='parking'){if(d<.32&&d){x+=(x-o.x)*(.32-d)/d;z+=(z-o.z)*(.32-d)/d}continue}
  if(t==='store'&&duel)continue;
  if(names[t]||t==='shop'||t==='bin'||t==='store'){
  let angle=Math.abs(Math.atan2(sin(atan2(o.x-x,o.z-z)-a),cos(atan2(o.x-x,o.z-z)-a)));
@@ -274,42 +363,70 @@ function step(dt){
  if(!o.until)continue;
  if(d>10||time>o.until){o.until=0;o.cool=time+12;continue}
  danger=t==='boar'?'Uciekaj przed dzikiem!':'Uciekaj przed rojem!';
- if(d<1){if(duel)points=Math.max(0,points-(t==='boar'?8:5));else clock-=t==='boar'?8:5;speak(duel?'Złapany! Tracisz punkty.':t==='boar'?'To ja już sobie pójdę… −8 s':'Au! Miodu nie będzie. −5 s');o.until=0;o.cool=time+14}
+ if(d<1){health=Math.max(0,health-(t==='boar'?18:8));if(duel)points=Math.max(0,points-(t==='boar'?8:5));else clock-=t==='boar'?8:5;speak(duel?'Złapany! Tracisz punkty.':t==='boar'?'To ja już sobie pójdę… −8 s':'Au! Miodu nie będzie. −5 s');o.until=0;o.cool=time+14}
  else{o.x+=(x-o.x)/d*dt*3.65;o.z+=(z-o.z)/d*dt*3.65}
  }else if(d<(t==='mos'?1.7:.8)){
  o.cool=time+18;
  if(t==='web'){web=time+4;speak('Pająk mnie złapał!')}
  if(t==='poo')speak('nosz k*rwa mać');
  if(t==='mos'){blocked=time+(owns('spray')?.55:3);speak(owns('spray')?'Dobrze, że mam spray!':'Komary! Drapię się… 3 s')}
- if(t==='root'){blocked=time+.65;let n=goods.length&&R()<.75?Math.ceil(goods.length/3):0;speak(n?'O korzeń! Wypadło grzybów: '+n:'O mało co!');for(let i=0;i<n;i++)add(goods.pop(),x+sin(a+i*.33-.3)*2,z+cos(a+i*.33-.3)*2)}
+ if(t==='root'){blocked=time+.65;let n=goods.length&&!owns('pants')&&R()<.75?Math.ceil(goods.length/3):0;speak(n?'O korzeń! Wypadło grzybów: '+n:'O mało co!');for(let i=0;i<n;i++)add(goods.pop(),x+sin(a+i*.33-.3)*2,Math.max(9,z+cos(a+i*.33-.3)*2),1,weights.pop())}
  }}
  let diff=atan2(-x,-4-z)-a,arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(diff*4/PI)%8+8)%8];
  $('home').textContent=arrow+' Skup · '+Math.round(hypot(x,z+4))+' m'+(rain?' · 🌧 Ślisko':'');
  $('load').textContent=goods.length+'/'+cap();$('points').textContent=points+' pkt';
  $('score').textContent=Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');
- $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':Math.max(Math.abs(x),Math.abs(z))>71?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
+ $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':z<forestEdge?'Parking · wejdź na szlak':Math.abs(x)>71||z>152?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
  $('action').disabled=!target||blocked>time;
  const focus=target?.type;
  const actionIcon='ic-'+({shop:'coins',store:'shopping-cart',bin:'trash'}[focus]||(names[focus]&&!species[focus]?'hand-grab':'mushroom'));
- $('nearby').textContent=names[focus]?(owns('guide')&&value[focus]<0?'⚠ ':'')+names[focus]:'';
+ $('nearby').textContent=names[focus]?(owns('guide')&&value[focus]<0?'⚠ ':'')+names[focus]+(target.grams?' · '+target.grams+' g':''):'';
  if($('action').className!==actionIcon)$('action').className=actionIcon;
  $('action').textContent=({store:'Sklepik',shop:'Sprzedaj',bin:'Wyrzuć'}[focus]||(names[focus]&&!species[focus]?'Podnieś':'Ścinaj'))
 
 }
 const art={}, plant=[],boxes=[[4,0,118,121],[132,0,229,121],[243,0,357,119],[368,0,469,122],[0,122,120,240],[121,122,238,241],[239,120,357,241],[358,130,480,235],[0,263,120,340],[121,265,241,340],[253,247,350,354],[378,237,461,361],[0,361,120,480],[121,386,238,463],[240,372,359,473],[360,361,480,480]].map(row=>row.map(n=>n/480)),scale={cap:.32,red:.31,gold:.37,boar:1.33,bottle:.37,can:.22,tire:.86,bin:1.02,root:1.46,web:1.4,poo:.31,shop:1.26,fern:1,grass:.55,fir:1.65,rock:.68};
-let ready=false,pattern;
-function loadArt(){
- $('goal').textContent='Wczytywanie lasu…';
- Promise.all(['soil','forest','trees','objects'].map(key=>new Promise((resolve,reject)=>{
- const im=art[key]=new Image();im.onload=resolve;im.onerror=reject;im.src=key+'.webp'
- }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
-}
-for(let j=0;j<9800;j++){
- let X=R()*164-82,Z=R()*164-82;
- if(hypot(X,Z)<4.5||Math.abs(X-2*sin(Z*.18))<1.6)continue;
- plant.push({type:pick(['fern','grass','grass','fern','fir','rock']),x:X,z:Z,size:.48+R()*.87,i:j})
+let ready=false,pattern,gravel;
+function applyWorld(room){
+ worldSeed=seed=room.seed;woodland=room.biome;
+ const fixtures=things.filter(o=>['parking','car','store','trail','post'].includes(o.type));
+ things.length=2;
+ for(const [id,[type,X,Z,,,grams]] of Object.entries(room.map)){
+ if(things.length!==+id)throw Error('Niespójna numeracja znalezisk');
+ add(type,X,Z,1,grams)
+ }
+ const finds=things.slice(2);
+ things.push(...fixtures);
+ const trail=X=>2*sin(X*.18);
+ for(let i=0;i<1800;i++){
+ const X=R()*174-87,Z=R()*174-14;
+ if((Z<8&&Math.abs(X)<13)||Math.abs(X-trail(Z))<2.6||finds.some(o=>(o.x-X)**2+(o.z-Z)**2<1))continue;
+ add('tree',X,Z,6+R()*6)
+ }
+ for(let i=0;i<135;i++)add(pick(['web','poo','root','mos']),R()*140-70,R()*139+11);
+ for(let i=0;i<17;i++)add(i%2?'boar':'bee',R()*136-68,R()*130+19);
+ placeWildlife();plant.length=0;growPlants();revision++;mapStamp=-1;
+ if(forest&&typeof window!=='undefined'){
+ forest.dispose?.();forest=null;
+ window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland).then(f=>forest=f).catch(()=>{$('graphics').textContent='Las 2,5D · tryb zgodności'})
+ }
 }
 
+function loadArt(){
+ $('goal').textContent='Wczytywanie lasu…';
+ Promise.all(['soil','forest','trees','objects','car','fungi','canopy'].map(key=>new Promise((resolve,reject)=>{
+ const im=art[key]=new Image();im.onload=resolve;im.onerror=reject;im.src=key+'.webp'
+ }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');art.gravel=gravelTexture();gravel=g.createPattern(art.gravel,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
+}
+function growPlants(){
+for(let j=0;j<9800;j++){
+ let X=R()*164-82,Z=R()*170-10;
+ if((Z<forestEdge&&Math.abs(X)<13)||Math.abs(X-2*sin(Z*.18))<1.6)continue;
+ plant.push({type:pick(['fern','grass','grass','fern',woodland==='leaf'?'fern':'fir','rock']),x:X,z:Z,size:.48+R()*.87,i:j})
+}
+
+}
+growPlants();
 function backdrop(cam,S,C){
  const sky=art.forest,bw=F*PI/2,bh=Math.max(bw/2,horizon*1.38),base=horizon+F*.18;
  let offset=((a/(PI/2))%4+4)%4;
@@ -330,7 +447,22 @@ function backdrop(cam,S,C){
  mat.e=W*.5-k*(C*x-S*z);mat.f=y-k*(S*x+C*z+depth);
  pattern.setTransform(mat);
  g.globalAlpha=Math.min(1,(y-top)/(F*.105));
- g.fillRect(0,y,W,dy);y+=dy
+ g.fillStyle=pattern;g.fillRect(0,y,W,dy);
+ if(z<23){
+ const X=x+S*depth,Z=z+C*depth;
+ let lo=-W/2,hi=W/2;
+ function crop(mid,dir,min,max){
+ if(Math.abs(dir)<.00001){if(mid<min||mid>max)hi=lo;return}
+ const a=(min-mid)*k/dir,b=(max-mid)*k/dir;
+ lo=Math.max(lo,Math.min(a,b));hi=Math.min(hi,Math.max(a,b))
+ }
+ crop(X,C,-11.7,11.7);crop(Z,-S,-8,7.6);
+ if(hi>lo){gravel.setTransform(mat);g.fillStyle=gravel;g.fillRect(W/2+lo,y,hi-lo,dy);
+ if(Math.abs(C)>.02)for(const edge of [-6.1,-1.47,1.47,6.1]){
+ let a=(edge-X)*k/C;if(a>=lo&&a<=hi&&Z-a*S/k>1.3){g.fillStyle='#d5ceb39c';g.fillRect(W/2+a,y,.075*k/Math.abs(C),dy)}
+ }}
+ }
+ y+=dy
  }
  g.globalAlpha=1;
  let shade=g.createLinearGradient(0,top,0,H);
@@ -345,11 +477,11 @@ function render(){
  let C=cos(a),S=sin(a),cam=1.38+.021*sin(stride*2)*pace-(gesture?.kind==='pick'?.34*sin(PI*Math.min(1,gesture.elapsed/.87)):0),list=[];
  g.clearRect(0,0,W,H);
  let offset=()=>0;
- if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
+ if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision,time})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
  for(let o of forest?things:things.concat(plant)){
- if(forest&&(o.type==='tree'||species[o.type]))continue;
- if(o.gone||Math.abs(o.x-x)>36||Math.abs(o.z-z)>36)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
- if(d<.23||d>19)continue;
+ if(forest&&(o.type==='tree'||species[o.type]||o.animal))continue;
+ if(o.gone&&(!o.cut||forest)||Math.abs(o.x-x)>36||Math.abs(o.z-z)>36)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
+ if(d<.23||d>(o.animal?36:19))continue;
  let u=W/2+F*(X*C-Z*S)/d,k=F/d;
  if(Math.abs(u-W/2)>W/2+k*Math.max(o.size*.5,scale[o.type]||1))continue;
  list.push([d,u,k,o])}
@@ -357,14 +489,17 @@ function render(){
  for(let [d,u,k,o] of list){
  let t=o.type,v=horizon+k*(cam-offset(o.x,o.z));
  g.globalAlpha=Math.min(1,(19-d)/11)*(rain?.89:1);
+ if(o.animal){g.globalAlpha=Math.min(1,(36-d)/17);drawAnimal2D(g,o,u,v,k,a,time);continue}
+ if(['car','parking','trail','post'].includes(t)){drawParking(g,t,u,v,k,o,art.car);continue}
  if(t==='store'){if(!duel)kiosk(g,u,v,k);continue}
  if(t==='tree'){
- const w=k*o.size*.147,h=Math.max(w*3.1,v*1.08),im=art.trees;
+ const w=k*o.size,h=w,im=art.canopy;
  oval(g,u,v,k*.73,k*.109,'#10160973');
- g.drawImage(im,im.width*(o.i%3+.01)/3,0,im.width*.325,im.height,u-w*.5,v-h,w,h);continue
+ g.drawImage(im,im.width*(woodland==='pine'||woodland==='mixed'&&o.i%2?.5:0),0,im.width*.5,im.height,u-w*.5,v-h,w,h);continue
  }
  if(v>H+k*1.7)continue;
  let w=k*(scale[t]||.32)*o.size;
+ if(o.cut){g.fillStyle='#aa936e';g.fillRect(u-w*.085,v-w*.105,w*.17,w*.105);oval(g,u,v-w*.105,w*.086,w*.039,'#edddb6');continue}
  if(t==='bee'||t==='mos'){
  for(let j=0;j<21;j++){
  let dx=u+k*.65*sin(j*44+time*3),dy=v-k*(1+sin(j*3+time*4)*.36),r=k*(t==='bee'?.024:.009);
@@ -374,7 +509,8 @@ function render(){
  if(t==='boar'&&o.until)v-=k*.06*Math.abs(sin(time*12));
  if(t!=='grass')oval(g,u,v,w*.41,w*.066,'#100e0670');
  if(t==='gold'){g.shadowColor='#ffda47';g.shadowBlur=14}
- if(species[t]&&!scale[t]){g.filter='hue-rotate('+({chan:27,butter:16,bitter:19,fly:340,pale:65,false:18,bay:3,saffron:12}[t]||0)+'deg)';sprite(1,u,v,w);g.filter='none';continue}
+ if(species[t]){const n=spriteIndex[t],im=art.fungi,sw=im.width/4,sh=im.height/3;w=k*.36*o.size;
+ g.drawImage(im,n%4*sw,Math.floor(n/4)*sh,sw,sh,u-w/2,v-w*.93,w,w);g.shadowBlur=0;continue}
  sprite(['cap','red','gold','boar','fern','grass','fir','rock','bottle','tire','can','bin','web','poo','root','shop'].indexOf(t),u,v+w*.036,w);
  g.shadowBlur=0
  }
@@ -389,7 +525,7 @@ function render(){
 const radar=$('radar'),mapBtn=$('mapBtn');
 let mapStamp=-1,mapAngle=null,mapMode=0,rivals=[],phoneLift=0;
 mapBtn.onclick=()=>{
- mapMode=1-mapMode;mapBtn.className=mapMode?'on':'';
+ if(zoom)toggleScope();mapMode=1-mapMode;mapBtn.className=mapMode?'on':'';
  mapBtn.ariaLabel=mapMode?'Schowaj telefon':'Wyjmij telefon z GPS';mapBtn.ariaPressed=String(!!mapMode)
 };
 function drawMap(){
@@ -401,17 +537,17 @@ function drawMap(){
  m.save();m.translate(180,180);m.scale(phoneLift?1.25:1,phoneLift?1.25:1);m.translate(-180,-180);
  m.fillStyle='#ffdc96';m.font='bold 27px system-ui';m.textAlign='center';m.fillText('N',180,65);
  m.strokeStyle='#fffa';m.lineWidth=2;m.strokeRect(72,72,216,216);
- for(let o of things)if(o.type==='tree'&&Math.max(Math.abs(o.x),Math.abs(o.z))<=72)oval(m,180+1.5*o.x,180-1.5*o.z,2,2,'#62836280');
- m.fillStyle='#ffd377';m.fillRect(174,186,12,12);if(!duel){m.fillStyle='#ffae76';m.fillRect(189,187,9,9)}
+ for(let o of things)if(o.type==='tree'&&Math.abs(o.x)<=72&&o.z>=8&&o.z<=153)oval(m,180+1.5*o.x,278-1.34*o.z,2,2,'#62836280');
+ m.fillStyle='#ffd377';m.fillRect(174,279,12,12);if(!duel){m.fillStyle='#ffae76';m.fillRect(189,280,9,9)}
  for(const [name,X,Z] of rivals){
- const u=180+1.5*X,v=180-1.5*Z;
+ const u=180+1.5*X,v=278-1.34*Z;
  oval(m,u,v,10,10,'#ff9348');
  if(phoneLift){m.fillStyle='#fff';m.font='bold 13px system-ui';m.fillText(name.slice(0,9),u,v-14)}
  }
- line(m,180,180,180,144,'white',4);
- m.fillStyle='#fff';m.fillRect(180,144,26,15);m.font='bold 21px system-ui';if(phoneLift)m.fillText('START',180,135);
- if(phoneLift){m.fillStyle='#ffdc96';m.font='bold 14px system-ui';m.fillText(duel?'SKUP':'SKUP · SKLEP',180,218);m.fillText('Do startu · '+Math.round(hypot(x,z))+' m',180,315)}
- m.save();m.translate(180+1.5*x,180-1.5*z);m.rotate(a);
+ line(m,180,278,180,249,'white',4);
+ m.fillStyle='#fff';m.fillRect(180,249,26,15);m.font='bold 21px system-ui';if(phoneLift)m.fillText('PARKING',180,240);
+ if(phoneLift){m.fillStyle='#ffdc96';m.font='bold 14px system-ui';m.fillText(duel?'SKUP':'SKUP · SKLEP',180,302);m.fillText('Do startu · '+Math.round(hypot(x,z))+' m',180,320)}
+ m.save();m.translate(180+1.5*x,278-1.34*z);m.rotate(a);
  m.beginPath();m.moveTo(0,-19);m.lineTo(13,13);m.lineTo(0,8);m.lineTo(-13,13);m.closePath();m.strokeStyle='#0a322a';m.lineWidth=4;m.stroke();m.fillStyle='#58ffce';m.fill();m.restore();m.restore()
 }
 let cameraStick=null;const aim=$('aim');
@@ -420,15 +556,15 @@ aim.onpointermove=e=>{if(e.pointerId!==cameraStick)return;let r=aim.getBoundingC
 aim.onlostpointercapture=aim.onpointerup=aim.onpointercancel=e=>{if(cameraStick!==e.pointerId)return;cameraStick=null;turn=tilt=0;$('nub').style.transform='none'};
 let drag=null,lastX,lastY;
 c.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(drag)};
-c.onpointermove=e=>{if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*2.65/innerWidth;if(Number.isFinite(lastY))horizon=Math.max(-H*.4,Math.min(H*.58,horizon-(e.clientY-lastY)*H/innerHeight));lastY=e.clientY;lastX=e.clientX}};
+c.onpointermove=e=>{if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*(zoom?.9:2.65)/innerWidth;if(Number.isFinite(lastY))horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(e.clientY-lastY)*H/innerHeight));lastY=e.clientY;lastX=e.clientX}};
 c.onpointerup=c.onpointercancel=()=>drag=null;
 const joy=$('joy');let stick;
 joy.onpointerdown=e=>{stick=e.pointerId;joy.setPointerCapture(stick);active=true;joy.onpointermove(e)};
 joy.onpointermove=e=>{if(stick!==e.pointerId)return;let r=joy.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,m=Math.max(34,hypot(dx,dy));jx=dx/m;jy=dy/m;$('dot').style.transform='translate('+jx*32+'px,'+jy*32+'px)'};
 joy.onpointerup=joy.onpointercancel=()=>{stick=null;jx=jy=0;$('dot').style.transform='none'};
-onkeydown=e=>{if(e.repeat||e.target?.tagName==='INPUT')return;if(e.code==='KeyB'){if(!$('panel').open)$('bag').onclick();else if($('panel').className==='inventory')$('panel').close();return}if(e.code==='KeyP'){if(!$('panel').open)pause();else if(!ended)$('panel').close();return}if($('panel').open)return;if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown'].includes(e.code))active=true;if(e.code==='KeyE')action()};
+onkeydown=e=>{if(e.repeat||e.target?.tagName==='INPUT')return;if(e.code==='KeyB'){if(!$('panel').open)$('bag').onclick();else if($('panel').className==='inventory')$('panel').close();return}if(e.code==='KeyP'){if(!$('panel').open)pause();else if(!ended)$('panel').close();return}if($('panel').open)return;if(e.code==='KeyL'){toggleScope();return}if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown'].includes(e.code))active=true;if(e.code==='KeyE')action()};
 onkeyup=e=>delete keys[e.code];document.onvisibilitychange=()=>{if(!duel&&document.hidden&&active&&!ended&&!$('panel').open)pause()};
 loadArt();let last=0;
-function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:owns('knife')})}requestAnimationFrame(frame)}
+function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>

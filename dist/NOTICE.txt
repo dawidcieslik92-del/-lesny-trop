@@ -286,3 +286,26 @@ INCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL
 DAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING
 FROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM
 OTHER DEALINGS IN THE FONT SOFTWARE.
+
+Game-icons.net, CC BY 3.0 https://creativecommons.org/licenses/by/3.0/
+SVG silhouettes, backgrounds removed and colors adapted. Original files and authors
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/winter-hat.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/trousers.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/backpack.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/walking-boot.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/swiss-army-knife.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/curvy-knife.svg
+skoll — https://github.com/game-icons/icons/blob/master/skoll/bowie-knife.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/heart-beats.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/muscle-up.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/tyre.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/water-bottle.svg
+guard13007 — https://github.com/game-icons/icons/blob/master/guard13007/soda-can.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/knapsack.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/basket.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/trash-can.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/magnifying-glass.svg
+lorc — https://github.com/game-icons/icons/blob/master/lorc/spray.svg
+delapouite — https://github.com/game-icons/icons/blob/master/delapouite/meal.svg
+sbed — https://github.com/game-icons/icons/blob/master/sbed/water-drop.svg
+Delapouite — https://github.com/game-icons/icons/blob/master/delapouite/binoculars.svg

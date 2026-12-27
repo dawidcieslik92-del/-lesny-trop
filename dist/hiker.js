@@ -111,6 +111,17 @@ function snack(i){
  box(-26,-47,52,44,4,i===1?'#1a5573':'#8c361a');c.fillStyle='#fff7e2';c.textAlign='center';c.font='bold 11px system-ui';c.fillText(i===1?'WODA':'IZO',0,-21);
  box(-19,-64,5,95,2,'#ffffff44')
 }
+function fieldKnife(kind){
+ const ranger=kind==='ranger',hook=kind==='knife';
+ const path=ranger?'M0 -3 L-58 -5 L-84 -12 L-121 -4 Q-106 15 -67 18 L0 17Z':
+ hook?'M0 -2 Q-75 -25 -104 31 Q-68 5 -10 14 L0 13Z':'M0 0 L-77 0 Q-66 15 -35 14 L0 13Z';
+ shape(path,shade(0,-6,0,20,ranger?'#222b2c':'#5f6967','#d4e0df','#7f898c','#f9ffff'));
+ stroke(ranger?'M-110 3 Q-92 20 -8 15':hook?'M-97 24 Q-67 3 -8 13':'M-70 5 Q-59 16 -7 12','#f6f9ed',1.6);
+ box(-4,-5,74,24,7,shade(0,-6,0,27,...(ranger?['#172b27','#516852','#142320']:hook?['#714121','#efa944','#713614']:['#541c15','#d54e33','#6c1914'])));
+ box(-5,-6,6,26,2,ranger?'#deb76d':'#afb2aa');
+ for(const i of [6,58])egg(i,6,2.4,2.4,'#e1cf9e');
+ if(ranger)for(let i=10;i<58;i+=6)stroke('M'+i+' -3 l-5 18','#0e201c99',2)
+}
 window.drawHiker=(ctx,{W,H,horizon,stride,pace,gesture,goods,capacity,species,boots,knife,phoneLift,radar})=>{
  c=ctx;const unit=Math.min(W/390,H/565),sway=sin(stride)*pace,down=ease((.16-horizon/H)/.49);
  pose(W*.5,H*.51,0,unit,()=>{
@@ -119,19 +130,21 @@ window.drawHiker=(ctx,{W,H,horizon,stride,pace,gesture,goods,capacity,species,bo
  });
  if(gesture?.kind==='pick'){
  const t=gesture.elapsed/gesture.length,reach=ease(t/.3),carry=ease((t-.34)/.44),away=ease((t-.81)/.19);
- const X=195*(1-reach)+47-130*carry+230*away,Y=320*(1-reach)+19+46*carry-118*sin(PI*carry)+300*away;
+ const X=108-76*reach-119*carry-120*away,Y=220-201*reach+39*carry-112*sin(PI*carry)+208*away;
  const by=128+210*(1-ease(t/.44)+away);
- pose(-86,by,-.08,1,()=>container(capacity,t<.8?goods.slice(0,-1):goods,species,t>.71&&t<.84?()=>pose(2,-65+95*ease((t-.71)/.13),.26,1,()=>fungus(species[gesture.item])):null));
- if(t<.34){
- pose(3,13,0,1,()=>fungus(species[gesture.item]));
- const cut=ease((t-.17)/.15);
- pose(X+54-45*cut,Y+4,-.11+.28*cut,1,()=>{
- shape('M0 0 L-110 0 Q-89 16 -48 14 L0 14Z',shade(0,0,0,14,'#53605e','#fbfff8','#8e9894'));
- box(-8,-2,52,18,4,knife?'#b57c3b':'#533926')
- })
+ pose(-86,by,-.08,1,()=>container(capacity,t<.8?goods.slice(0,-1):goods,species,t>.71&&t<.84?()=>pose(2,-65+95*ease((t-.71)/.13),.26,1,()=>fungus(species[gesture.item],gesture.size||1)):null));
+ const cut=ease((t-.15)/.17),withdraw=ease((t-.35)/.24);
+ const kx=137-86*reach+66*withdraw+37*away,ky=106-83*reach+35*withdraw+32*away;
+ if(t<.34)pose(3,13,0,1,()=>fungus(species[gesture.item],gesture.size||1));
+ sleeve(kx+30,ky+24,273,263);
+ pose(kx,ky,-.29+.44*cut+.31*withdraw,.93,()=>{
+ glove(18,13,0,()=>pose(-31,-12,0,1,()=>fieldKnife(gesture.knife||knife)))
+ });
+ if(t>.2&&t<.98){
+ const hx=X-25-176*(1-ease((t-.2)/.14));
+ sleeve(hx-14,Y+18,-239,244);
+ pose(hx,Y,-.25,1,()=>{c.scale(-1,1);glove(0,0,.2,()=>{if(t>=.34&&t<=.71)pose(-19,-18,.16,1,()=>fungus(species[gesture.item],gesture.size||1))})})
  }
- sleeve(X+8,Y+28,307,292);
- glove(X,Y,-.45+.49*carry,()=>{if(t>=.34&&t<=.71)pose(-33,-7,-.24,1,()=>fungus(species[gesture.item]))})
  }else if(gesture){
  const t=gesture.elapsed/gesture.length,k=ease(t/.34)*(1-ease((t-.7)/.3)),x=198-(gesture.item?113:154)*k,y=337-380*k;
  sleeve(x,y,264,297);glove(x,y,.23-k*(gesture.item?1.94:.1)+.055*sin(t*34),()=>snack(gesture.item))

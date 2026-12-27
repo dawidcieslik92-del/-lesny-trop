@@ -1,4 +1,4 @@
-# Leśny Trop 0.5.0
+# Leśny Trop 0.6.0
 
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
@@ -6,12 +6,14 @@ Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech
 
 - Na komputerze rozpakuj cały ZIP. Plik dist/index.html działa bez instalacji w trybie 2,5D. Zachowaj wszystkie pliki w folderze dist.
 - Dla pełnej grafiki i gry na telefonach uruchom na komputerze z Node.js 22 lub nowszym plik Gra-WiFi.cmd (Windows) albo polecenie node lan.cjs w katalogu projektu. Otwórz adres wyświetlony w terminalu na obu urządzeniach. Korzystaj z zaufanej sieci domowej. Serwer nasłuchuje na porcie 8080, używa HTTP i działa do zamknięcia okna. Nie przekierowuj portu na internet.
-- Podgląd prywatny właściciela działa też bez instalacji pod adresem https://lesny-trop-grzybobranie.awareember128.chatgpt.site
+- Gra dla każdego z linkiem działa też bez instalacji pod adresem https://lesny-trop-grzybobranie.awareember128.chatgpt.site
 - Telefon obsługuje dwa drążki. Lewy porusza postacią, prawy obraca kamerę i pozwala spojrzeć pod nogi. Dotknięcie lasu nie steruje kamerą. Na komputerze użyj WASD, strzałek w lewo i prawo lub przeciągania myszą, E do akcji, Shift do biegu i P do menu. Menu zatrzymuje tylko rundę solo.
 
 Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać zajęte miejsca. W środku są zbiory według gatunku, znalezione odpady, stan wyposażenia i prowiant. Przycisk z trzema kreskami otwiera menu gry.
 
 ## Rozwój
+
+Zaczynasz na parkingu. Grzyby rosną wyłącznie w lesie. Wielkość zależy od masy, a cena od gatunku i noża. Odpady odkładaj do osobnego worka. Po wyrzuceniu ich do kosza odzyskane materiały pozwalają kupić nóż leśnika. Ostrze wybierzesz w plecaku. Lornetka (L) przybliża obraz trzykrotnie. Zwierzęta reagują lokalnie na graczy.
 
 Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, lupa ostrzega przed niejadalnymi okazami, a repelent skraca drapanie. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
 
@@ -22,7 +24,7 @@ Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki 
 Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Pierwszy gracz tworzy pokój i podaje drugiemu sześciocyfrowy kod. Drugi wpisuje go i wybiera Dołącz. Obaj używają tej samej wersji i trybu połączenia. Wynik widać na żywo. Każdy ma identyczną mapę, osobne zbiory i podstawowy sprzęt. Zamiast czasu dzik i pszczoły odbierają punkty. Po meczu wróć do solo przez Nową rundę.
 
 - Serwer domowy łączy graczy przez Wi-Fi bez zewnętrznej sygnalizacji. Adres z terminala działa w tej samej sieci. Sieci gościnne mogą blokować połączenia między urządzeniami.
-- Poza serwerem domowym gra oferuje eksperymentalne WebRTC przez PeerJS Cloud i STUN. Połączenie jest nawiązywane dopiero po utworzeniu pokoju lub dołączeniu. Udostępniaj kod wyłącznie znajomemu. Obie osoby muszą mieć dostęp do gry, np. własną rozpakowaną kopię. Prywatny link właściciela nie udostępnia gry innym kontom. Brak własnego TURN, więc część sieci może blokować zestawienie połączenia.
+- Poza serwerem domowym gra oferuje eksperymentalne WebRTC przez PeerJS Cloud i STUN. Połączenie jest nawiązywane dopiero po utworzeniu pokoju lub dołączeniu. Udostępniaj kod wyłącznie znajomemu. Obie osoby otwierają ten sam link. Brak własnego TURN, więc część sieci może blokować zestawienie połączenia.
 - Pojedynek opiera się na wynikach podawanych przez klientów. Nie jest przeznaczony do publicznego rankingu. Nie synchronizuje awatarów ani podnoszenia wspólnych obiektów.
 
 ## Grafika i źródła
@@ -36,11 +38,11 @@ Tryb WebGL 2 zawiera teren proceduralny, pnie i grzyby przestrzenne, światło k
 
 Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego i PeerJS użyj npm ci i npm run build. Kod aplikacji jest w dist/index.html, dist/hiker.js oraz src/forest.js.
 
-## Wyprawy i turnieje w 0.5
+## Wyprawy i turnieje w 0.6
 
 Dotknij minimapy pod kompasem lub wciśnij M, aby wyjąć telefon z GPS. Powtórz gest, żeby go schować. Telefon pokazuje położenie w grze, bez geolokalizacji urządzenia. Animacje postaci działają w warstwie Canvas 2D na pierwszym planie. Spójrz w dół prawym drążkiem, przeciągając mysz lub klawiszem Page Down. Dzwonek kasy po udanej sprzedaży możesz wyciszyć w menu niezależnie od głosu.
 
-W turnieju serwer wylicza pulę z liczby graczy obecnych na starcie, czasu i konkurencji. Przy dwóch graczach i dwóch minutach tryb liczbowy ma 128 grzybów, utarg 116, różnorodność 110, a sprzątanie 100. Każda kolejna osoba zwiększa pulę o 8. Gra na 4 minuty dodaje 6, na 8 minut dodaje 12. Czysty las ma też 42–66 odpadów. Wszystkie tryby zawierają każdy gatunek. W zawodach wszyscy korzystają z worka na 10 okazów.
+W turnieju serwer wylicza pulę z liczby graczy obecnych na starcie, czasu i konkurencji. Przy dwóch graczach i dwóch minutach tryb liczbowy ma 128 grzybów, utarg 116, różnorodność 110, a sprzątanie 100. Każda kolejna osoba zwiększa pulę o 8. Gra na 4 minuty dodaje 6, na 8 minut dodaje 12. Czysty las ma też 42–66 odpadów. Na starcie serwer losuje mapę. Skład gatunków zależy od lasu i celu. W wyścigu wagowym pierwszy gracz, który zbierze ustaloną masę wybranego gatunku, wygrywa. W zawodach wszyscy korzystają z worka na 10 okazów.
 
  Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. Solo i pojedynek mają 120 grzybów w stałym układzie, minimum 8 m między okazami na starcie. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę i izotonik. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
 
