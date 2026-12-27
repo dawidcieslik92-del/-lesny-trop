@@ -1,5 +1,7 @@
 import {parkedCar,parkingProps} from './parking.js';
 import * as T from 'three';
+import {KTX2Loader} from 'three/addons/loaders/KTX2Loader.js';
+import {MeshoptDecoder} from 'three/addons/libs/meshopt_decoder.module.js';
 import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
 import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {createNoise2D} from 'simplex-noise';
@@ -140,11 +142,13 @@ const up=new T.Vector3(0,1,0),dir=new T.Vector3(),tone=new T.Color();
 const animalModels=new Map(), animalActors=new Map();
 let wildlifeDisposed=false, lastWildTime=null;
 const manifestURL=new URL('animals/manifest.json',document.baseURI);
+const ktx2=new KTX2Loader().setTranscoderPath(new URL('basis/',manifestURL).href).detectSupport(r);
+const wildlifeLoader=new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
 fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
  for(const [species,entry] of Object.entries(manifest)){
   if(!entry.file||!entry.clips?.idle||!entry.clips?.walk||!entry.clips?.run)continue;
   try{
-   const asset=await new GLTFLoader().loadAsync(new URL(entry.file,manifestURL).href);
+   const asset=await wildlifeLoader.loadAsync(new URL(entry.file,manifestURL).href);
    if(wildlifeDisposed)break;
    if(!['idle','walk','run',...(species==='boar'?['attack']:[])].every(k=>asset.animations.some(a=>a.name===entry.clips[k])))continue;
    animalModels.set(species,{asset,entry});
@@ -219,7 +223,7 @@ const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
  return (X,Z)=>height(X,Z)-y
 }
 frame.dispose=()=>{
- wildlifeDisposed=true;for(const actor of animalActors.values())actor.mixer.stopAllAction();
+ wildlifeDisposed=true;ktx2.dispose();for(const actor of animalActors.values())actor.mixer.stopAllAction();
  scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
  for(const tex of [floor,fn,bark,bn,leaves,gravel])tex.dispose();
  sun.shadow.dispose();r.dispose()
