@@ -1,4 +1,4 @@
-# Leśny Trop 0.3.0
+# Leśny Trop 0.4.0
 
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
@@ -32,3 +32,20 @@ Tryb WebGL 2 zawiera teren proceduralny, pnie i grzyby przestrzenne, światło k
 - Panorama, atlas i tekstury z wersji 0.2 powstały na potrzeby projektu z użyciem generatora obrazów.
 
 Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego i PeerJS użyj npm ci i npm run build. Kod aplikacji jest w dist/index.html oraz src/forest.js.
+
+## Zmiany w 0.4
+
+Dotknij minimapy lub wciśnij M, aby przełączyć widok. Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. 48 grzybów w stałym układzie, minimum 8 m między okazami na starcie. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę i izotonik. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
+
+Statyczny wariant dist zachowuje pojedynek. Aby zbudować wersję PHP ze wspólnymi turniejami, uruchom `node tournament/build.cjs`. Powstanie katalog build/turniej. Instrukcje są w [tournament/INSTALACJA.txt](tournament/INSTALACJA.txt).
+
+Testy lokalne obejmują `npm test` oraz po zbudowaniu `node tournament/client-test.cjs`. Do testu serwera uruchom w katalogu repozytorium na Linuksie poniższe polecenia. Test zmienia zegary pokoi, więc korzysta wyłącznie z osobnego katalogu tymczasowego.
+
+```sh
+export TROP_DATA=$(mktemp -d /tmp/trop-test-XXXXXX)
+PHP_CLI_SERVER_WORKERS=4 setsid php -S 127.0.0.1:8898 -t build/turniej &
+pid=$!
+sleep 1
+node tournament/test.cjs
+kill -- -$pid
+```

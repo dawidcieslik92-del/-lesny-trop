@@ -3,7 +3,20 @@ const script=require('fs').readFileSync('dist/index.html','utf8').split('<script
 let ctx=new Proxy({},{get:()=>()=>ctx}),els={};
 vm.runInNewContext(script+`
 aim.onpointerdown({pointerId:1,clientX:80,clientY:50});assert(turn>0);aim.onpointermove({pointerId:1,clientX:10,clientY:50});assert(turn<0);aim.onpointerup({pointerId:1});assert.equal(turn,0);c.onpointerdown({pointerType:"touch",pointerId:2});c.onpointermove({pointerType:"touch",pointerId:2,clientX:100});assert.equal(a,0);
+drawMap();mapBtn.onclick();assert.equal(mapMode,1);drawMap();mapBtn.onclick();assert.equal(mapMode,2);mapBtn.onclick();assert.equal(mapMode,0);
+const mushrooms=things.filter(o=>species[o.type]);
+assert.equal(mushrooms.length,48);
+for(let m of mushrooms)for(let n of mushrooms)if(m!==n)assert(hypot(m.x-n.x,m.z-n.z)>=8);
 voice=false;active=true;things.length=0;
+assert(!exert(1,false));assert.equal(stamina,100);
+for(let i=0;i<240&&!resting;i++)exert(.05,true);
+assert(resting);assert.equal(stamina,0);assert(!exert(1,true));
+const recovery=stamina;food=water=0;exert(1,false);assert(stamina<2*recovery);
+assert(consume(0));assert.equal(food,55);assert(consume(1));assert.equal(water,60);
+assert(consume(2));const boosted=stamina;assert(exert(1,true));assert.equal(stamina,boosted);
+time=12;exert(1,true);assert(stamina<boosted);
+assert(!purchase(1));profile.money=3;assert(purchase(1));assert.equal(profile.stock[1],2);
+duel=true;assert(!purchase(0));duel=false;time=0;profile=fresh();food=water=stamina=100;boostUntil=0;
 function near(t){things.length=0;add(t,0,.4);step(.01)}
 near('gold');action();assert.equal(goods.length,1);near('shop');action();assert.equal(points,50);
 for(let t of ['bottle','can','tire']){near(t);action()}
