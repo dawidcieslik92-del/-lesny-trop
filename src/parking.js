@@ -106,7 +106,7 @@ function timberStall(anchor,t){
 
 // Use the same depth buffer as the cars so posts and stalls cannot show through doors.
 export function parkingProps(world,scene,cut,shadowTex){
- const boards=[];
+ const boards=[],vendors=[];
  let store;
  for(const o of world){
   const t=o.type;
@@ -120,6 +120,7 @@ export function parkingProps(world,scene,cut,shadowTex){
    }
   }else if(t==='shop'||t==='store'){
    timberStall(anchor,t);
+   vendors.push({anchor,type:t});
    if(t==='store')store=anchor;
   }else{
    let map;
@@ -139,5 +140,6 @@ export function parkingProps(world,scene,cut,shadowTex){
   const shade=new T.Mesh(new T.PlaneGeometry(Math.max(.58,w),Math.max(.4,w*.36)).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false}));
   shade.position.y=.006;anchor.add(shade)
  }
- return (a,duel)=>{for(const board of boards)board.rotation.y=-a;if(store)store.visible=!duel}
+ const update=(a,duel)=>{for(const board of boards)board.rotation.y=-a;if(store)store.visible=!duel};
+ update.vendors=vendors;return update
 }
