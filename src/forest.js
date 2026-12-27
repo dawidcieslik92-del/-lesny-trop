@@ -1,5 +1,7 @@
 import {parkedCar,parkingProps} from './parking.js';
 import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {clone as cloneSkeleton} from 'three/addons/utils/SkeletonUtils.js';
 import {createNoise2D} from 'simplex-noise';
 window.makeForest=async function(canvas,world,plants,art,boxes,types,worldSeed=47,biome="mixed"){
 const r=new T.WebGLRenderer({canvas,alpha:true,antialias:false,powerPreference:'high-performance'});
@@ -134,13 +136,47 @@ const dark=footprints(),wildShadows=footprints();
 const stubs=instances(new T.CylinderGeometry(.032,.048,.07,12),new T.MeshStandardMaterial({color:0xe6d6ad,roughness:.98}),256);
 const parts=instances(new T.SphereGeometry(1,12,8),new T.MeshStandardMaterial({roughness:.89}),1800);
 const up=new T.Vector3(0,1,0),dir=new T.Vector3(),tone=new T.Color();
+// Optional locally bundled animated assets; retain the existing rig until verified.
+const animalModels=new Map(), animalActors=new Map();
+let wildlifeDisposed=false, lastWildTime=null;
+const manifestURL=new URL('animals/manifest.json',document.baseURI);
+fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
+ for(const [species,entry] of Object.entries(manifest)){
+  if(!entry.file||!entry.clips?.idle||!entry.clips?.walk||!entry.clips?.run)continue;
+  try{
+   const asset=await new GLTFLoader().loadAsync(new URL(entry.file,manifestURL).href);
+   if(wildlifeDisposed)break;
+   if(!['idle','walk','run',...(species==='boar'?['attack']:[])].every(k=>asset.animations.some(a=>a.name===entry.clips[k])))continue;
+   animalModels.set(species,{asset,entry});
+  }catch(e){console.warn('Wildlife asset unavailable:',species,e)}
+ }
+}).catch(()=>{});
+function animatedAnimal(o,ground,dt){
+ const model=animalModels.get(o.type);if(!model)return false;
+ let actor=animalActors.get(o);
+ if(!actor){
+  const root=cloneSkeleton(model.asset.scene), mixer=new T.AnimationMixer(root);
+  root.scale.setScalar(model.entry.scale||1);
+  scene.add(root);actor={root,mixer,action:null};animalActors.set(o,actor);
+ }
+ actor.root.visible=true;actor.root.position.set(o.x,ground,-o.z);
+ actor.root.rotation.y=-o.heading+(model.entry.yaw||0);
+ const state=o.running?'run':o.walking?'walk':'idle';
+ const clip=model.asset.animations.find(a=>a.name===model.entry.clips[state]);
+ const action=actor.mixer.clipAction(clip);
+ if(action!==actor.action){actor.action?.fadeOut(.15);action.reset().fadeIn(.15).play();actor.action=action}
+ actor.mixer.update(dt);return true;
+}
 function wildlife(x,z,time){
+ const dt=lastWildTime===null?0:Math.max(0,Math.min(.1,time-lastWildTime));lastWildTime=time;
+ for(const actor of animalActors.values())actor.root.visible=false;
  parts.count=wildShadows.count=0;
  for(const o of world){
  if(!o.animal||Math.hypot(x-o.x,z-o.z)>40)continue;
  const sn=Math.sin(o.heading),cs=Math.cos(o.heading),ground=height(o.x,o.z);
  temp.position.set(o.x,ground+.019,-o.z);temp.rotation.set(0,0,0);temp.scale.setScalar(o.type==='deer'?1.5:1);temp.updateMatrix();
  wildShadows.setMatrixAt(wildShadows.count++,temp.matrix);
+ if(animatedAnimal(o,ground,dt))continue;
  window.animalRig(o,time,([ax,ay,az],[bx,by,bz],radius,color)=>{
  const f=(ax+bx)/2,l=(az+bz)/2;
  temp.position.set(o.x+f*sn+l*cs,ground+(ay+by)/2,-o.z-f*cs+l*sn);
@@ -183,6 +219,7 @@ const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
  return (X,Z)=>height(X,Z)-y
 }
 frame.dispose=()=>{
+ wildlifeDisposed=true;for(const actor of animalActors.values())actor.mixer.stopAllAction();
  scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
  for(const tex of [floor,fn,bark,bn,leaves,gravel])tex.dispose();
  sun.shadow.dispose();r.dispose()
