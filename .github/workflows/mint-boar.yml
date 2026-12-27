@@ -1,0 +1,34 @@
+name: Mint boar import
+on:
+  push:
+    paths:
+      - '.github/workflows/mint-boar.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Download official free animated variant
+        run: |
+          mkdir -p wildlife
+          curl --fail --location --max-time 60 --max-filesize 30000000 'https://mint.gg/api/moving-packs/free/wild-boar' -o wildlife/wild-boar.glb
+          python - <<'PY'
+          import json, struct, pathlib
+          p=pathlib.Path('wildlife/wild-boar.glb')
+          b=p.read_bytes()
+          assert b[:4]==b'glTF', 'Not a GLB'
+          assert struct.unpack_from('<I',b,4)[0]==2
+          assert struct.unpack_from('<I',b,8)[0]==len(b)
+          n=struct.unpack_from('<I',b,12)[0]
+          d=json.loads(b[20:20+n])
+          assert d.get('skins') and d.get('animations'), 'Missing rig or animation'
+          print('Animations:', [a.get('name') for a in d['animations']])
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mint-animated-boar
+          path: wildlife/wild-boar.glb
+          retention-days: 30
