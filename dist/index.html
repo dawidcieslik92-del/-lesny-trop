@@ -169,7 +169,7 @@ function moveBot(now){
   if(!b.target){
    const distance=o=>hypot(o.x-b.x,o.z-b.z);
    b.pool.sort((a,c)=>distance(a)-distance(c));
-   const next=b.pool[0],home={x:0,z:-4};
+   const next=b.pool[0],home={x:-3.5,z:7.5};
    if(b.bag.length>=10||!next||240-b.elapsed<distance(home)/speed+16){
     if(!b.bag.length){b.elapsed=now;break}
     b.target=home
