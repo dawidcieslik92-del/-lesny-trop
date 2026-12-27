@@ -35,3 +35,7 @@ Wszystkie zwierzęta, nie tylko dzik, muszą otrzymać pełne modele 3D w trybie
 
 - Dzik: https://3dassets.dev/assets/fps-survival-forest-outpost-creature-boar-2eae041a — GLB https://cdn.3dassets.dev/assets/32710/v1/model.glb, 166 KB, idle/head-turn, brak animacji biegu.
 - Lis Red Fox, sarna Roe Deer, zając European Brown Hare: https://mint.gg/free-3d-models/collection/forest-and-woodland-animals/realistic — statyczne GLB CC0, odpowiednio 1.7/1.9/2.6 MB. Nie kupować animacji. Weryfikacja wizualna, pobranie i rigowanie nadal wymagane. Preferować gotowe darmowe animowane alternatywy przed własnym rigowaniem. Wszystkie modele lokalnie w dist po imporcie, bez zależności od CDN w wydaniu.
+
+## Kryteria importu gotowych bibliotek
+
+Gotowe darmowe biblioteki są podstawową metodą budowy całego świata. Każde zwierzę musi mieć animowany model 3D, naturalne proporcje, idle/walk/run oraz attack dla agresywnych gatunków. Statyczne modele nie są docelowe. Quaternius Ultimate Animated Animal Pack (https://poly.pizza/bundle/Animated-Animal-Pack-ILAPXeUYiS) potwierdzony CC0, glTF, lis i jeleń, ponad 12 animacji; rezerwowy ze względu na stylizację. Forest Boar Indie Forge ma tylko idle/head-turn, nie spełnia wymagań. Nie publikować zamienników bez testu wizualnego i animacji.
