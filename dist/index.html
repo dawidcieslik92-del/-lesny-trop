@@ -9,13 +9,13 @@ dialog{max-height:90dvh;overflow-y:auto}dialog,dialog *{touch-action:pan-y}#home
 #aim,#joy{border:1px solid #fff9;border-radius:50%;background:#10241b66;display:grid;place-items:center;pointer-events:auto;position:relative;width:clamp(74px,22vw,110px);height:clamp(74px,22vw,110px);flex:none}
 #aim:after,#joy:after{position:absolute;top:-23px;content:"KAMERA";font:bold 10px system-ui;letter-spacing:1px;text-shadow:0 1px 4px #000}
 #joy:after{content:"RUCH"}#nub,#dot{width:37%;height:37%;background:#fff5da;border-radius:50%}
-footer{justify-content:space-between}#side{margin:0 auto;width:min(180px,41vw)}#action{min-width:0}#keys{position:absolute;left:135px}#home{top:82px}#goal{top:82px}#say{bottom:max(148px,23%)}#wallet{color:#ffe0a6}
+footer{justify-content:space-between}#side{margin:0 4px 0 auto;width:clamp(78px,21vw,98px);flex:none;gap:8px}#side button{height:48px;padding:4px 5px;border-radius:22px;line-height:1.13}#run.on{background:#386449;border-color:#a6e5ad}#nearby{position:fixed;right:max(3%,env(safe-area-inset-right));bottom:calc(max(18px,env(safe-area-inset-bottom)) + 132px);padding:7px 12px;color:#ffe4ae;max-width:min(47vw,240px);font-size:13px;text-align:center;pointer-events:none}#nearby:empty{display:none}footer{left:max(3%,env(safe-area-inset-left));right:max(3%,env(safe-area-inset-right))}#action{min-width:0}#keys{position:absolute;left:135px}#home{top:82px}#goal{top:82px}#say{bottom:max(148px,23%)}#wallet{color:#ffe0a6}
 dialog{padding:21px;width:min(480px,95vw);max-height:88dvh;overscroll-behavior:contain}
 dialog h1{font-size:30px}dialog button{padding:9px 13px;font-size:14px}dialog p{margin:10px 0;font-size:14px}dialog details{border-top:1px solid #fff3;padding:11px 0}summary{cursor:pointer;color:#ffdd9b;font-weight:600}dialog input{width:112px;font:16px system-ui;padding:9px;border-radius:10px;user-select:text}#room{user-select:text;color:#ffe7b6}#notice{color:#ffc983;font-size:13px}#wares button{display:block;width:100%;margin:7px 0;text-align:left}#wares button:disabled{opacity:.63}#resume{margin-top:12px}#versus{font-weight:bold;font-size:13px;color:#ffe1a3}
 @media(max-width:980px){#keys,#brand{display:none}header{font-size:12px;gap:4px}header>*{padding:8px 10px!important}#home{top:91px}#goal{top:129px;left:50%;transform:translateX(-50%);max-width:95vw;white-space:nowrap}#action{padding:11px 5px}#info{margin-left:0}}
-@media(max-height:500px){#home{top:57px;left:2%;transform:none}#goal{top:65px;right:2%;left:auto;transform:none}#say{bottom:38%}#joy,#aim{width:77px;height:77px}#compass{width:67px;height:67px;transform:scale(.69);transform-origin:top right}#side{gap:4px}#side button{padding:8px}}
+@media(max-height:500px){#home{top:57px;left:2%;transform:none}#goal{top:65px;right:2%;left:auto;transform:none}#say{bottom:38%}#joy,#aim{width:77px;height:77px}#compass{width:67px;height:67px;transform:scale(.69);transform-origin:top right}#side{gap:6px;width:86px}#side button{padding:3px;height:46px}#nearby{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 116px);max-width:185px}}
 #vitals{position:fixed;left:2%;bottom:148px;display:grid;grid-template-columns:auto 62px;align-items:center;gap:4px 7px;font-size:11px;padding:10px;border-radius:14px;text-align:left}#vitals progress{width:62px;height:9px;accent-color:#8ce4a0}#meal{accent-color:#ffca73!important}#drink{accent-color:#76ccff!important}#pack button{width:100%;margin:3px 0;text-align:left}#pack button:disabled{opacity:.55}#boost{grid-column:span 2;color:#ffdd9b}#boost:empty{display:none}
-@media(max-width:680px) and (min-height:501px){#say{bottom:274px;font-size:13px}}@media(max-height:500px){#vitals{bottom:106px}#say{max-width:48%;font-size:12px}}
+@media(max-width:680px) and (min-height:501px){#say{bottom:274px;font-size:13px}}@media(max-height:500px){#vitals{bottom:calc(max(18px,env(safe-area-inset-bottom)) + 113px);left:max(2%,env(safe-area-inset-left));padding:6px;gap:2px 6px}#say{max-width:48%;font-size:12px}}
 #mapBtn{position:fixed;top:89px;right:9px;padding:3px;width:110px;aspect-ratio:1;border:2px solid #c39b60;background:linear-gradient(145deg,#886b42,#262119 52%,#ad854f);border-radius:50%;box-shadow:0 3px 14px #0008,inset 0 0 0 1px #fff5}
 #mapBtn.on{border-color:#8debc4}#mapBtn:after{content:'GPS';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#21281d;border:1px solid #ad8d5a;border-radius:10px;padding:1px 8px;color:#ffe0a6;font:700 10px system-ui;letter-spacing:1px}
 #mapBtn.on:after{content:'Schowaj'}#radar{position:static;display:block;border-radius:50%;border:1px solid #ebcd92}
@@ -26,7 +26,7 @@ dialog h1{font-size:30px}dialog button{padding:9px 13px;font-size:14px}dialog p{
 <div id="compass"><div id="dial"><b>N</b><i>S</i><div id="needle"></div></div></div>
 <div class="glass" id="home"></div><div class="glass" id="goal"></div><div class="glass" id="say" aria-live="polite"></div>
 <button id="vitals" aria-label="Kondycja i prowiant">Kondycja<progress id="energy" max="100" value="100"></progress>Sytość<progress id="meal" max="100" value="100"></progress>Woda<progress id="drink" max="100" value="100"></progress><span id="boost"></span></button>
-<button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><footer><div id="joy"><i id="dot"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run">Bieg</button><button id="action">Zbierz</button></div><div id="aim"><i id="nub"></i></div></footer>
+<button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><div id="nearby" class="glass"></div><footer><div id="joy"><i id="dot"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run" aria-pressed="false">Bieg</button><button id="action" aria-describedby="nearby">Ścinaj</button></div><div id="aim"><i id="nub"></i></div></footer>
 <dialog id="panel"><b>LEŚNY TROP　 /　05</b><h1 id="title"></h1><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
 <details id="provisions"><summary>Prowiant</summary><p id="statusFood"></p><div id="pack"></div><p>Głód i pragnienie przyspieszają zmęczenie i spowalniają odpoczynek. Po wyczerpaniu wrócisz do biegu przy 25% kondycji.</p></details>
 <details id="shopTab"><summary>Sklep i wyposażenie</summary><p id="notice"></p><div id="wares"></div></details>
@@ -230,7 +230,7 @@ function pause(){if(ended)return;turn=tilt=0;keys={};jx=jy=0;$('dot').style.tran
 $('vitals').onclick=()=>{$('provisions').open=true;pause()};
 $('wallet').onclick=()=>{$('shopTab').open=true;pause()};
 $('bag').onclick=$('info').onclick=pause;$('resume').onclick=()=>$('panel').close();$('reset').onclick=()=>location.reload();$('sound').onclick=()=>{voice=!voice;summary();if(!voice)window.speechSynthesis?.cancel()};
-$('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast)};
+$('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast);$('run').setAttribute('aria-pressed',String(fast))};
 function action(){
  if(!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
@@ -288,7 +288,10 @@ function step(dt){
  $('score').textContent=points+' pkt · '+Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');
  $('dial').style.transform='rotate('+(-a)+'rad)';$('wallet').textContent='Poz. '+level()+' · '+profile.money+' monet';$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':Math.max(Math.abs(x),Math.abs(z))>71?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz się, by rozpocząć · 4 min':rain?'Deszcz · śliski szlak':'Zbieraj i sprzedawaj grzyby');
  $('action').disabled=!target||blocked>time;
- $('action').textContent=target?({store:'Sklepik',shop:'Sprzedaj',bin:'Wyrzuć śmieci'}[target.type]||(owns('guide')&&value[target.type]<0?'⚠ ':'+ ')+names[target.type]):'Podejdź bliżej'
+ const focus=target?.type;
+ $('nearby').textContent=names[focus]?(owns('guide')&&value[focus]<0?'⚠ ':'')+names[focus]:'';
+ $('action').textContent=({store:'Sklepik',shop:'Sprzedaj',bin:'Wyrzuć'}[focus]||(names[focus]&&!species[focus]?'Podnieś':'Ścinaj'))
+
 }
 const art={}, plant=[],boxes=[[4,0,118,121],[132,0,229,121],[243,0,357,119],[368,0,469,122],[0,122,120,240],[121,122,238,241],[239,120,357,241],[358,130,480,235],[0,263,120,340],[121,265,241,340],[253,247,350,354],[378,237,461,361],[0,361,120,480],[121,386,238,463],[240,372,359,473],[360,361,480,480]].map(row=>row.map(n=>n/480)),scale={cap:.32,red:.31,gold:.37,boar:1.33,bottle:.37,can:.22,tire:.86,bin:1.02,root:1.46,web:1.4,poo:.31,shop:1.26,fern:1,grass:.55,fir:1.65,rock:.68};
 let ready=false,pattern;
