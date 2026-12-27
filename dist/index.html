@@ -382,7 +382,7 @@ function step(dt){
  for(let o of things){
  if(o.animal){if(active)moveAnimal(o,dt);continue}
  if(o.gone||Math.abs(o.x-x)>12||Math.abs(o.z-z)>12)continue;let d=dist(o),t=o.type;
- if((t==='shop'||t==='store')&&Math.abs(x-o.x)<(t==='shop'?2.05:1.35)&&Math.abs(z-o.z)<(t==='shop'?1.38:1.08)){const hw=t==='shop'?2.05:1.35,hd=t==='shop'?1.38:1.08;if(hw-Math.abs(x-o.x)<hd-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*hw;else z=o.z+Math.sign(z-o.z||1)*hd;continue}
+ if((t==='shop'||(t==='store'&&!duel))&&Math.abs(x-o.x)<(t==='shop'?2.05:1.35)&&Math.abs(z-o.z)<(t==='shop'?1.38:1.08)){const hw=t==='shop'?2.05:1.35,hd=t==='shop'?1.38:1.08;if(hw-Math.abs(x-o.x)<hd-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*hw;else z=o.z+Math.sign(z-o.z||1)*hd;d=dist(o)}
  if(t==='car'&&Math.abs(x-o.x)<2.24&&Math.abs(z-o.z)<1.12){if(2.24-Math.abs(x-o.x)<1.12-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*2.24;else z=o.z+Math.sign(z-o.z||1)*1.12;continue}
  if(t==='tree'||t==='post'||t==='trail'||t==='parking'){if(d<.32&&d){x+=(x-o.x)*(.32-d)/d;z+=(z-o.z)*(.32-d)/d}continue}
  if(t==='store'&&duel)continue;
