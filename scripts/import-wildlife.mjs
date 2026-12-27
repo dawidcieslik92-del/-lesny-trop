@@ -1,5 +1,5 @@
 import {mkdir,writeFile,cp} from 'node:fs/promises';
-const candidates={deer:{slug:'roe-deer',clips:{idle:'idle',walk:'walk',run:'trot'}},hare:{slug:'mountain-hare',clips:{idle:'idle',walk:'hop',run:'hop'}}};
+const candidates={fox:{slug:'red-fox',clips:{idle:'idle',walk:'walk',run:'trot'}},deer:{slug:'roe-deer',clips:{idle:'idle',walk:'walk',run:'trot'}},hare:{slug:'mountain-hare',clips:{idle:'idle',walk:'hop',run:'hop'}}};
 const manifest={};await mkdir('dist/animals',{recursive:true});
 for(const [species,{slug,clips}] of Object.entries(candidates)){
  const url='https://tevy.dev/models/'+slug+'/v1/lod1.glb';
