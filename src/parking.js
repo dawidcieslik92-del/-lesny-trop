@@ -72,6 +72,33 @@ export function parkedCar(o,shadowTex){
  group.position.set(o.x,0,-o.z);return group
 }
 
+// Fixed, open-front timber stalls. The opening faces local +Z.
+function timberStall(anchor,t){
+ const w=t==='shop'?3.5:2.1,d=t==='shop'?2.15:1.55,h=t==='shop'?2.55:2.3;
+ const wood=new T.MeshStandardMaterial({color:0x79543b,roughness:.92});
+ const dark=new T.MeshStandardMaterial({color:0x493729,roughness:.95});
+ const roof=new T.MeshStandardMaterial({color:0x414b40,roughness:.92});
+ function box(x,y,z,a,b,c,mat,rx=0){
+  const m=new T.Mesh(new T.BoxGeometry(a,b,c),mat);
+  m.position.set(x,y,z);m.rotation.x=rx;m.castShadow=m.receiveShadow=true;anchor.add(m);
+ }
+ box(0,.08,0,w,.16,d, dark);
+ for(const x of [-w/2+.08,w/2-.08])for(const z of [-d/2+.08,d/2-.08])box(x,h/2,z,.16,h,.16,dark);
+ for(let i=0;i<Math.ceil(w/.19);i++){
+  const n=Math.ceil(w/.19);box(-w/2+(i+.5)*w/n,h/2,-d/2,w/n-.008,h,.09,wood);
+ }
+ for(const x of [-w/2,w/2])box(x,h/2,-d*.15,.1,h,d*.7,wood);
+ box(0,.5,d/2-.12,w-.25,1,.13,wood);
+ box(0,1.04,d/2-.12,w-.1,.13,.48,dark);
+ const pitch=.29,half=d/2+.24;
+ for(const s of [-1,1])box(0,h+.16+half*Math.tan(pitch)/2,s*half/2,w+.42,.12,half/Math.cos(pitch),roof,s*pitch);
+ const tile=document.createElement('canvas');tile.width=512;tile.height=128;
+ const ctx=tile.getContext('2d');ctx.fillStyle='#493729';ctx.fillRect(0,0,512,128);ctx.fillStyle='#f0e2c4';ctx.font='bold 54px sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';ctx.fillText(t==='shop'?'SKUP GRZYBÓW':'SKLEPIK',256,64);
+ const map=new T.CanvasTexture(tile);map.colorSpace=T.SRGBColorSpace;
+ const sign=new T.Mesh(new T.PlaneGeometry(w-.35,.38),new T.MeshBasicMaterial({map}));
+ sign.position.set(0,h-.23,d/2+.095);anchor.add(sign);
+}
+
 // Use the same depth buffer as the cars so posts and stalls cannot show through doors.
 export function parkingProps(world,scene,cut,shadowTex){
  const boards=[];
@@ -86,6 +113,9 @@ export function parkingProps(world,scene,cut,shadowTex){
     const part=new T.Mesh(new T.CylinderGeometry(.076,.076,height,12),new T.MeshStandardMaterial({color:col}));
     part.position.y=y;part.castShadow=true;anchor.add(part)
    }
+  }else if(t==='shop'||t==='store'){
+   timberStall(anchor,t);
+   if(t==='store')store=anchor;
   }else{
    let map;
    if(t==='bin'||t==='shop')map=cut(t==='bin'?11:15);
