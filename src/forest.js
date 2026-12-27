@@ -144,6 +144,24 @@ let wildlifeDisposed=false, lastWildTime=null;
 const manifestURL=new URL('animals/manifest.json',document.baseURI);
 const ktx2=new KTX2Loader().setTranscoderPath(new URL('basis/',manifestURL).href).detectSupport(r);
 const wildlifeLoader=new GLTFLoader().setKTX2Loader(ktx2).setMeshoptDecoder(MeshoptDecoder);
+const vendorActors=[];
+wildlifeLoader.loadAsync(new URL('vendor.glb',manifestURL).href).then(asset=>{
+ if(wildlifeDisposed)return;
+ const clip=asset.animations.find(a=>/idle/i.test(a.name));if(!clip)return;
+ for(const {anchor,type} of faceBoards.vendors){
+  const root=cloneSkeleton(asset.scene);
+  const bounds=new T.Box3().setFromObject(root),size=bounds.getSize(new T.Vector3());
+  if(size.y<=0)return;
+  const scale=1.73/size.y,center=bounds.getCenter(new T.Vector3());
+  root.scale.multiplyScalar(scale);
+  root.position.set(-center.x*scale,.16-bounds.min.y*scale,-.25-center.z*scale);
+  root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
+   const tint=m=>{const c=m.clone();if(c.color&&/shirt|cloth|top|jacket/i.test(m.name))c.color.multiply(new T.Color(type==='shop'?0x9ca77b:0xe4d2ad));return c};
+   o.material=Array.isArray(o.material)?o.material.map(tint):tint(o.material);
+  }});
+  anchor.add(root);const mixer=new T.AnimationMixer(root);mixer.clipAction(clip).play();vendorActors.push(mixer);
+ }
+}).catch(e=>console.warn('Vendor unavailable',e));
 fetch(manifestURL).then(r=>r.ok?r.json():{}).then(async manifest=>{
  for(const [species,entry] of Object.entries(manifest)){
   if(!entry.file||!entry.clips?.idle||!entry.clips?.walk||!entry.clips?.run)continue;
@@ -172,7 +190,7 @@ function animatedAnimal(o,ground,dt){
  actor.mixer.update(dt);return true;
 }
 function wildlife(x,z,time){
- const dt=lastWildTime===null?0:Math.max(0,Math.min(.1,time-lastWildTime));lastWildTime=time;
+ const dt=lastWildTime===null?0:Math.max(0,Math.min(.1,time-lastWildTime));lastWildTime=time;for(const mixer of vendorActors)mixer.update(dt);
  for(const actor of animalActors.values())actor.root.visible=false;
  parts.count=wildShadows.count=0;
  for(const o of world){
@@ -223,7 +241,7 @@ const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
  return (X,Z)=>height(X,Z)-y
 }
 frame.dispose=()=>{
- wildlifeDisposed=true;ktx2.dispose();for(const actor of animalActors.values())actor.mixer.stopAllAction();
+ wildlifeDisposed=true;for(const mixer of vendorActors)mixer.stopAllAction();ktx2.dispose();for(const actor of animalActors.values())actor.mixer.stopAllAction();
  scene.traverse(o=>{o.geometry?.dispose();o.material?.map?.dispose();o.material?.dispose();if(o.isInstancedMesh)o.dispose()});
  for(const tex of [floor,fn,bark,bn,leaves,gravel])tex.dispose();
  sun.shadow.dispose();r.dispose()
