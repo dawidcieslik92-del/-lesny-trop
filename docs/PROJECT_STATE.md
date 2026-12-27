@@ -22,3 +22,7 @@ Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, ga
 1. Zebrać uwagi Dawida po rozgrywce, sprawdzić płynność i sterowanie na fizycznym iPhonie oraz zestawienie pokoju Wi-Fi ↔ LTE. Priorytetem jest naturalne światło, skala i spójność lasu, grzybów i postaci.
 2. Przetestować pełny turniej na osobnym adresie HTTPS po ustaleniu hostingu. Dążyć do jednej wersji z wyborem trybu i wspólną mapą dla ludzi. Sprawdzić synchronizację pozycji, widoczność rywali i rozłączenia.
 3. Po testach dostroić trudność bota, uwzględnić przeszkody, zmęczenie i błędy rozpoznawania. Nie zmieniać prywatności GitHub ani nie kupować domeny.
+
+## Prace po 0.6.2 — nieopublikowane
+
+Commit 4291a03c2e99e0a27369a5d7938b22eb2f5ea7f4 dodaje przestrzenne drewniane stanowiska skupu i sklepiku w src/parking.js. Przed wydaniem sprawdzić orientację wejścia, dachy, kolizje i wydajność, przebudować dist/forest.js i uruchomić testy. Nie wykonano jeszcze budowy ani testów wizualnych. Następnie model dzika 3D.
