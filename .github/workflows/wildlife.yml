@@ -4,6 +4,7 @@ on:
   push:
     paths:
       - '.github/workflows/wildlife.yml'
+      - 'scripts/import-wildlife.mjs'
 permissions:
   contents: read
 jobs:
@@ -21,6 +22,6 @@ jobs:
       - run: npm test
       - uses: actions/upload-artifact@v4
         with:
-          name: wildlife-preview
+          name: wildlife-preview-deer-hare-fox
           path: dist/
           retention-days: 7
