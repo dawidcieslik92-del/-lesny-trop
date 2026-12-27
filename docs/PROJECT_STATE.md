@@ -26,3 +26,7 @@ Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, ga
 ## Prace po 0.6.2 — nieopublikowane
 
 Commit 4291a03c2e99e0a27369a5d7938b22eb2f5ea7f4 dodaje przestrzenne drewniane stanowiska skupu i sklepiku w src/parking.js. Przed wydaniem sprawdzić orientację wejścia, dachy, kolizje i wydajność, przebudować dist/forest.js i uruchomić testy. Nie wykonano jeszcze budowy ani testów wizualnych. Następnie model dzika 3D.
+
+## Obowiązkowy kierunek grafiki — decyzja użytkownika
+
+Wszystkie zwierzęta, nie tylko dzik, muszą otrzymać pełne modele 3D w trybie WebGL. Dotyczy każdego obecnego i przyszłego gatunku. Płaskie billboardy nie są akceptowane jako docelowe modele. Zachować naturalne proporcje, animacje, zachowania i wydajność mobilną. Przed wydaniem zinwentaryzować wszystkie gatunki, sprawdzić modele z różnych stron i przebudować klienta. Tryb awaryjny Canvas pozostaje osobnym trybem zgodności.
