@@ -1,9 +1,9 @@
-Leśny Trop 0.4 • turnieje testowe dla znajomych
+Leśny Trop 0.5 • turnieje testowe dla znajomych
 
 1. Przygotuj osobny katalog strony z HTTPS na jednym serwerze PHP 8.1 lub nowszym. Użyj osobnej subdomeny i ogranicz dostęp do grupy testerów. Zachowaj osobne pliki i uprawnienia względem WordPressa.
 2. Przenieś zawartość katalogu turniej do katalogu tej subdomeny. PHP musi wykonywać api.php oraz mieć dostęp do zapisu, flock i rename w prywatnym katalogu tymczasowym poza stroną. Można wskazać osobny pusty katalog zmienną środowiskową TROP_DATA. Nie współdziel go z innym programem. Wyłącz cache odpowiedzi api.php.
 3. Na pierwszym urządzeniu przed ruchem wybierz Turnieje. Podaj nick, wybierz konkurencję, limit osób oraz czas. Utwórz turniej. Zaznaczenie widoczności na liście pozwoli dołączyć bez kodu.
-4. Na drugim urządzeniu otwórz tę samą stronę, wpisz nick oraz sześciocyfrowy kod albo wybierz turniej z listy. Gospodarz uruchamia rundę. Turkusowa strzałka oznacza Ciebie, pomarańczowe punkty oznaczają rywali, kwadrat oznacza skup, flaga oznacza start.
+4. Na drugim urządzeniu otwórz tę samą stronę, wpisz nick oraz sześciocyfrowy kod albo wybierz turniej z listy. Gospodarz uruchamia rundę. Dotknij minimapy pod kompasem, żeby sprawdzić GPS na telefonie postaci. Turkusowa strzałka oznacza Ciebie, pomarańczowe punkty oznaczają rywali, kwadrat oznacza skup, flaga oznacza start.
 5. Najpierw przetestuj dwie osoby. Sprawdź limity żądań w hostingu przed zwiększeniem liczby graczy. Każdy klient wysyła do około pięciu żądań na sekundę. Stan pokoi wygasa i jest sprzątany przy tworzeniu lub pobieraniu listy. Po odświeżeniu strony nie ma powrotu do trwającej rundy.
 
 To wersja do zamkniętych prób. Serwer przydziela zbiory i punkty. Kondycja i zagrożenia działają po stronie urządzenia. Brakuje pełnej ochrony przed oszukiwaniem oraz ograniczenia prób wpisywania kodu. Nie używaj prawdziwych danych w nickach.

@@ -1,4 +1,4 @@
-# Leśny Trop 0.4.0
+# Leśny Trop 0.5.0
 
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
@@ -11,7 +11,7 @@ Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech
 
 ## Rozwój
 
-Sklep otwiera się po dotknięciu poziomu i salda. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Kosze mają 8, 14 i 24 miejsca. Buty pomagają w deszczu, lupa ostrzega przed niejadalnymi okazami, a repelent skraca drapanie. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
+Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, lupa ostrzega przed niejadalnymi okazami, a repelent skraca drapanie. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
 
 Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki karane. Zebranie niejadalnego okazu odbiera maksymalnie 10 PD, 5 monet i 5 pkt. Salda nie spadają poniżej zera. Śmieci dają po 3 pkt przy wyrzuceniu. To fikcyjna gra z uproszczonymi modelami. Nie oceniaj na jej podstawie bezpieczeństwa prawdziwych grzybów.
 
@@ -31,11 +31,15 @@ Tryb WebGL 2 zawiera teren proceduralny, pnie i grzyby przestrzenne, światło k
 - Poly Haven, CC0, tekstury zmniejszone do WebP z 1K JPG. https://polyhaven.com/a/forest_ground_05 i https://polyhaven.com/a/pine_bark (kolor i normalne OpenGL) oraz https://polyhaven.com/a/forest_leaves_03 (kolor). https://polyhaven.com/license
 - Panorama, atlas i tekstury z wersji 0.2 powstały na potrzeby projektu z użyciem generatora obrazów.
 
-Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego i PeerJS użyj npm ci i npm run build. Kod aplikacji jest w dist/index.html oraz src/forest.js.
+Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia pakietu graficznego i PeerJS użyj npm ci i npm run build. Kod aplikacji jest w dist/index.html, dist/hiker.js oraz src/forest.js.
 
-## Zmiany w 0.4
+## Wyprawy i turnieje w 0.5
 
-Dotknij minimapy lub wciśnij M, aby przełączyć widok. Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. 48 grzybów w stałym układzie, minimum 8 m między okazami na starcie. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę i izotonik. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
+Dotknij minimapy pod kompasem lub wciśnij M, aby wyjąć telefon z GPS. Powtórz gest, żeby go schować. Telefon pokazuje położenie w grze, bez geolokalizacji urządzenia. Animacje postaci działają w warstwie Canvas 2D na pierwszym planie. Spójrz w dół prawym drążkiem, przeciągając mysz lub klawiszem Page Down. Dzwonek kasy po udanej sprzedaży możesz wyciszyć w menu niezależnie od głosu.
+
+W turnieju serwer wylicza pulę z liczby graczy obecnych na starcie, czasu i konkurencji. Przy dwóch graczach i dwóch minutach tryb liczbowy ma 128 grzybów, utarg 116, różnorodność 110, a sprzątanie 100. Każda kolejna osoba zwiększa pulę o 8. Gra na 4 minuty dodaje 6, na 8 minut dodaje 12. Czysty las ma też 42–66 odpadów. Wszystkie tryby zawierają każdy gatunek. W zawodach wszyscy korzystają z worka na 10 okazów.
+
+ Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. Solo i pojedynek mają 120 grzybów w stałym układzie, minimum 8 m między okazami na starcie. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę i izotonik. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
 
 Statyczny wariant dist zachowuje pojedynek. Aby zbudować wersję PHP ze wspólnymi turniejami, uruchom `node tournament/build.cjs`. Powstanie katalog build/turniej. Instrukcje są w [tournament/INSTALACJA.txt](tournament/INSTALACJA.txt).
 

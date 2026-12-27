@@ -22,7 +22,11 @@ function writeRoom($file,$r){
  $temp=$file.'.tmp';
  if(!file_put_contents($temp,json_encode($r,JSON_THROW_ON_ERROR))||!rename($temp,$file))fail('Błąd zapisu stanu');
 }
-function description($r){return ['id'=>$r['id'],'mode'=>$r['mode'],'limit'=>$r['limit'],'duration'=>$r['duration'],'count'=>count($r['players']),'owner'=>$r['players'][0]['name']];}
+function description($r){
+ $extra=count($r['players'])-2;
+ $base=['count'=>128,'price'=>116,'variety'=>110,'clean'=>100][$r['mode']];
+ return ['mushrooms'=>$base+max(0,$extra)*8+($r['duration']===480?12:($r['duration']===240?6:0)),
+ 'waste'=>$r['mode']==='clean'?42+max(0,$extra)*4:34,'id'=>$r['id'],'mode'=>$r['mode'],'limit'=>$r['limit'],'duration'=>$r['duration'],'count'=>count($r['players']),'owner'=>$r['players'][0]['name']];}
 if(in_array($op,['new','list'],true)){
  $list=[];$total=0;
  foreach(glob($dir.'/*.json') as $path){
@@ -71,7 +75,7 @@ if($op==='cancel'&&$i===0&&!$r['start']){unlink($file);reply(['ok'=>true]);}
 $p=&$r['players'][$i];$note='';$left=$r['start']+$r['duration']-$now;
 if($r['start']&&$r['start']<=$now&&$left>0){
  $x=(float)($b['x']??0);$z=(float)($b['z']??0);
- if(!is_finite($x)||!is_finite($z)||abs($x)>37||abs($z)>37)fail('Poza terenem');
+ if(!is_finite($x)||!is_finite($z)||abs($x)>72||abs($z)>72)fail('Poza terenem');
  $distance=hypot($x-$p['x'],$z-$p['z']);
  if($distance<=7*($now-max($p['last'],$r['start']))+.45){
  $p['x']=$x;$p['z']=$z;$p['last']=$now;
@@ -80,10 +84,11 @@ if($r['start']&&$r['start']<=$now&&$left>0){
  $map=json_decode(file_get_contents(__DIR__.'/map.json'),true);
  $id=$b['item']??-1;
  if(!is_int($id)||!isset($map[$id]))fail('Nieznany okaz');
- [$type,$X,$Z,$price]=$map[$id];
+ [$type,$X,$Z,$price,$rank]=$map[$id];
+ if($rank>description($r)[$price===0?'waste':'mushrooms'])fail('Poza pulą turnieju');
  if(isset($r['taken'][$id]))$note='Ktoś był szybszy!';
  elseif(hypot($p['x']-$X,$p['z']-$Z)>2.7)$note='Podejdź bliżej';
- elseif($price>0&&count(array_diff($p['bag'],['can','bottle','tire']))>=8)$note='Pełny kosz. Wróć do skupu.';
+ elseif($price>0&&count(array_diff($p['bag'],['can','bottle','tire']))>=10)$note='Pełny worek. Wróć do skupu.';
  else{
  $r['taken'][$id]=$i;
  if($price<0){$p['money']=max(0,$p['money']-5);$p['xp']=max(0,$p['xp']-10);$note='Niejadalny! Kara do PD i monet rundy.';}

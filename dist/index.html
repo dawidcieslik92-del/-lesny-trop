@@ -16,24 +16,27 @@ dialog h1{font-size:30px}dialog button{padding:9px 13px;font-size:14px}dialog p{
 @media(max-height:500px){#home{top:57px;left:2%;transform:none}#goal{top:65px;right:2%;left:auto;transform:none}#say{bottom:38%}#joy,#aim{width:77px;height:77px}#compass{width:67px;height:67px;transform:scale(.69);transform-origin:top right}#side{gap:4px}#side button{padding:8px}}
 #vitals{position:fixed;left:2%;bottom:148px;display:grid;grid-template-columns:auto 62px;align-items:center;gap:4px 7px;font-size:11px;padding:10px;border-radius:14px;text-align:left}#vitals progress{width:62px;height:9px;accent-color:#8ce4a0}#meal{accent-color:#ffca73!important}#drink{accent-color:#76ccff!important}#pack button{width:100%;margin:3px 0;text-align:left}#pack button:disabled{opacity:.55}#boost{grid-column:span 2;color:#ffdd9b}#boost:empty{display:none}
 @media(max-width:680px) and (min-height:501px){#say{bottom:274px;font-size:13px}}@media(max-height:500px){#vitals{bottom:106px}#say{max-width:48%;font-size:12px}}
-#mapBtn{position:fixed;bottom:150px;right:2%;padding:0;width:120px;height:120px;overflow:hidden;border-radius:50%;background:#10261ee8;border:1px solid #ffd999aa}#radar{position:absolute}#mapBtn.large{width:min(86vw,68dvh,430px);height:min(86vw,68dvh,430px);bottom:50%;right:50%;transform:translate(50%,50%);z-index:5}#mapBtn.small{width:auto;height:auto;border-radius:24px;padding:10px 15px;font-size:12px}#mapBtn.small canvas{display:none}#mapBtn.small:after{content:'Mapa'}
-@media(max-height:500px){#mapBtn{bottom:108px;width:92px;height:92px}}
+#mapBtn{position:fixed;top:89px;right:9px;padding:3px;width:110px;aspect-ratio:1;border:2px solid #c39b60;background:linear-gradient(145deg,#886b42,#262119 52%,#ad854f);border-radius:50%;box-shadow:0 3px 14px #0008,inset 0 0 0 1px #fff5}
+#mapBtn.on{border-color:#8debc4}#mapBtn:after{content:'GPS';position:absolute;bottom:-8px;left:50%;transform:translateX(-50%);background:#21281d;border:1px solid #ad8d5a;border-radius:10px;padding:1px 8px;color:#ffe0a6;font:700 10px system-ui;letter-spacing:1px}
+#mapBtn.on:after{content:'Schowaj'}#radar{position:static;display:block;border-radius:50%;border:1px solid #ebcd92}
+@media(max-width:980px){#mapBtn{width:80px;right:7px;top:86px}#home,#goal{left:calc(50% - 38px);max-width:calc(100vw - 96px);overflow:hidden;text-overflow:ellipsis}}
+@media(max-height:500px){#mapBtn{width:69px;top:64px}#home{left:2%}#goal{right:90px;left:auto;max-width:48vw}}
 </style>
-<canvas id="gl"></canvas><canvas id="scene"></canvas><header><span id="brand" class="glass">Leśny Trop</span><button id="bag">Koszyk</button><span class="glass" id="score"></span><button id="wallet">Sklep</button><button id="info">Menu · 1 na 1</button></header>
+<canvas id="gl"></canvas><canvas id="scene"></canvas><header><span id="brand" class="glass">Leśny Trop</span><button id="bag">Worek</button><span class="glass" id="score"></span><button id="wallet">Sklep</button><button id="info">Menu · 1 na 1</button></header>
 <div id="compass"><div id="dial"><b>N</b><i>S</i><div id="needle"></div></div></div>
 <div class="glass" id="home"></div><div class="glass" id="goal"></div><div class="glass" id="say" aria-live="polite"></div>
 <button id="vitals" aria-label="Kondycja i prowiant">Kondycja<progress id="energy" max="100" value="100"></progress>Sytość<progress id="meal" max="100" value="100"></progress>Woda<progress id="drink" max="100" value="100"></progress><span id="boost"></span></button>
-<button id="mapBtn" aria-label="Powiększ mapę"><canvas id="radar" width="360" height="360"></canvas></button><footer><div id="joy"><i id="dot"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run">Bieg</button><button id="action">Zbierz</button></div><div id="aim"><i id="nub"></i></div></footer>
-<dialog id="panel"><b>LEŚNY TROP　 /　04</b><h1 id="title"></h1><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
+<button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><footer><div id="joy"><i id="dot"></i></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run">Bieg</button><button id="action">Zbierz</button></div><div id="aim"><i id="nub"></i></div></footer>
+<dialog id="panel"><b>LEŚNY TROP　 /　05</b><h1 id="title"></h1><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
 <details id="provisions"><summary>Prowiant</summary><p id="statusFood"></p><div id="pack"></div><p>Głód i pragnienie przyspieszają zmęczenie i spowalniają odpoczynek. Po wyczerpaniu wrócisz do biegu przy 25% kondycji.</p></details>
 <details id="shopTab"><summary>Sklep i wyposażenie</summary><p id="notice"></p><div id="wares"></div></details>
 <details id="match"><summary>Pojedynek 1 na 1</summary><p>Przed pierwszym krokiem załóż pokój lub wpisz kod znajomego. Start po połączeniu. Każdy ma własne zbiory na tej samej mapie, 4 minuty i sprzęt podstawowy. Liczy się wynik. Menu nie zatrzymuje pojedynku.</p>
 <p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza. Graj ze znajomymi.</p>
 <button id="host">Utwórz pokój</button> <input id="code" placeholder="Kod pokoju" maxlength="6" aria-label="Kod pokoju"> <button id="join">Dołącz</button><p id="room"></p></details>
 <details><summary>Atlas i ceny</summary><p>Umowne gatunki i wygląd wyłącznie na potrzeby gry. Nie używaj tego atlasu do oceny prawdziwych grzybów.</p><div id="atlas"></div></details>
-<details><summary>Jak grać</summary><p>Dotknij mapy lub naciśnij M, aby ją powiększyć, zwinąć albo przywrócić. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę na przycisku. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small></details>
-<button id="sound">Głos</button> <button id="reset">Nowa runda</button></dialog>
-<script src="forest.js"></script><script src="peer.js"></script>
+<details><summary>Jak grać</summary><p>W solo zaczynasz z workiem na 10 okazy. Podejdź do drewnianego sklepiku obok skupu i wybierz Sklepik lub dotknij salda. Poza sklepem możesz oglądać ceny. Przeciągnij myszą w dół, naciśnij Page Down lub wychyl prawy drążek w dół, żeby zobaczyć buty.</p><p>Dotknij GPS lub naciśnij M, żeby wyjąć lub schować telefon. Czas wyprawy biegnie dalej. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę na przycisku. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small></details>
+<button id="sfx">Kasa wł.</button> <button id="sound">Głos</button> <button id="reset">Nowa runda</button></dialog>
+<script src="forest.js"></script><script src="hiker.js"></script><script src="peer.js"></script>
 <script>
 const $=id=>document.getElementById(id),c=$('scene'),g=c.getContext('2d'),{sin,cos,PI,hypot,atan2}=Math;
 let W,H,F,horizon,seed=376,R=()=>((seed=Math.imul(seed,1664525)+1013904223>>>0)/4294967296),pick=a=>a[Math.floor(R()*a.length)];
@@ -47,7 +50,14 @@ const species={
  fly:['Muchomor czerwony',-1,0xda2114,1.24,.085],bitter:['Goryczak żółciowy',-1,0xa67a47,1.16,.093],pale:['Muchomor zielonawy',-1,0x9ca050,1.05,.08],false:['Lisówka pomarańczowa',-1,0xd66a20,.78,.05]};
 const things=[],names={bottle:'Butelka',tire:'Opona',can:'Puszka'},value={};
 for(let [id,[name,price]] of Object.entries(species)){names[id]=name;value[id]=price}
-const fresh=()=>({money:0,xp:0,gear:[],best:0,stock:[1,2,1]}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>owns('big')?24:owns('basket')?14:8;
+const fresh=()=>({money:0,xp:0,gear:[],best:0,stock:[1,2,1]}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>duel?10:owns('big')?46:owns('basket')?28:owns('tote')?18:10;
+const bagName=()=>({10:'Worek',18:'Torba',28:'Kosz',46:'Kosz XL'})[cap()];
+const atStore=()=>!duel&&hypot(x-2.8,z+3.6)<=3;
+const upgrades=['tote','basket','big'];
+function unlocked(id){let i=upgrades.indexOf(id);return i<0||cap()===[10,18,28][i]}
+let stride=0,pace=0,gesture=null;
+function animateUse(kind,item){if(mapMode)mapBtn.onclick();gesture={kind,item,elapsed:0,length:kind==='pick'?1.25:1.55}}
+
 let profile=fresh(),revision=0,forest=null,turn=0,tilt=0,duel=false,peer,link,host=false,deadline=0,other=0,lastSent=0,finished=false;
 try{let data=JSON.parse(localStorage.getItem('trop3'));if(data&&Array.isArray(data.gear)&&Number.isFinite(data.money)&&Number.isFinite(data.xp))profile=data}catch{}
 profile.stock??=fresh().stock;
@@ -55,13 +65,13 @@ let stamina=100,food=100,water=100,resting=false,boostUntil=0;
 const provisionsList=[['Kanapka',6,'+55 sytości i +20 kondycji'],['Woda',3,'+60 nawodnienia'],['Izotonik',12,'+30 wody i kondycji · 12 s biegu bez zmęczenia']];
 function purchase(i){
  const cost=provisionsList[i][1];
- if(duel||profile.money<cost)return false;
+ if(!atStore()||profile.money<cost)return false;
  profile.money-=cost;profile.stock[i]++;save();return true
 }
 function usable(i){return active&&!ended&&profile.stock[i]>0&&[food<100||stamina<100,water<100,time>=boostUntil][i]}
 function consume(i){
  if(!usable(i))return false;
- profile.stock[i]--;
+ profile.stock[i]--;animateUse('use',i);
  food=Math.min(100,food+[55,0,0][i]);water=Math.min(100,water+[0,60,30][i]);
  stamina=Math.min(100,stamina+[20,0,30][i]);if(i===2)boostUntil=time+12;
  save();return true
@@ -79,27 +89,27 @@ function exert(dt,wants){
  return run
 }
 function save(){if(!duel)try{localStorage.setItem('trop3',JSON.stringify(profile))}catch{}}
-const gear=[['basket','Kosz wiklinowy · 14 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 24 miejsca',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2],['spray','Repelent · krótsze drapanie',120,4]];
-function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||(id==='basket'&&owns('big')))return false;
+const gear=[['tote','Torba płócienna · 18 miejsc',12,1],['basket','Kosz wiklinowy · 28 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 46 miejsca',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2],['spray','Repelent · krótsze drapanie',120,4]];
+function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||!atStore()||!unlocked(id))return false;
  profile.money-=row[2];profile.gear.push(id);save();return true}
 function summary(){
- $('summary').textContent='Poziom '+level()+' · '+profile.xp%100+'/100 PD · '+profile.money+' monet · '+points+' pkt · Rekord '+profile.best+' · Koszyk '+goods.length+'/'+cap()+' · '+(goods.map(k=>names[k]).join(', ')||'pusto')+' · Śmieci '+trash.length;
+ $('summary').textContent='Poziom '+level()+' · '+profile.xp%100+'/100 PD · '+profile.money+' monet · '+points+' pkt · Rekord '+profile.best+' · '+bagName()+' '+goods.length+'/'+cap()+' · '+(goods.map(k=>names[k]).join(', ')||'pusto')+' · Śmieci '+trash.length;
  $('sound').textContent='Głos '+(voice?'wł.':'wył.');
- $('notice').textContent=duel?'Sklep wyłączony w pojedynku':'Zakupy zostają na kolejne wyprawy.';
+ $('notice').textContent=duel?'W rywalizacji każdy ma worek na 10 sztuk.':atStore()?'Zakupy zostają na kolejne wyprawy. Pojemniki kupujesz po kolei.':'Podejdź do sklepiku obok skupu · '+Math.ceil(hypot(x-2.8,z+3.6))+' m. Tu możesz przejrzeć ceny.';
  $('wares').replaceChildren();for(let [id,name,cost,lvl] of gear){
- let b=document.createElement('button'),have=owns(id)||id==='basket'&&owns('big');
- b.textContent=name+' · '+(have?'✓':cost+' monet'+(level()<lvl?' · poz. '+lvl:''));b.disabled=duel||have||profile.money<cost||level()<lvl;b.onclick=()=>{buy(id);summary()};$('wares').append(b)}
+ let b=document.createElement('button'),have=owns(id)||upgrades.includes(id)&&cap()>=[18,28,46][upgrades.indexOf(id)];
+ b.textContent=name+' · '+(have?'✓':cost+' monet'+(level()<lvl?' · poz. '+lvl:''));if(!have&&!unlocked(id))b.textContent+=' · kup poprzedni pojemnik';b.disabled=!atStore()||!unlocked(id)||have||profile.money<cost||level()<lvl;b.onclick=()=>{buy(id);summary()};$('wares').append(b)}
  $('statusFood').textContent='Kondycja '+Math.ceil(stamina)+'% · Sytość '+Math.ceil(food)+'% · Woda '+Math.ceil(water)+'%';
  $('pack').replaceChildren();
  provisionsList.forEach(([name,cost,effect],i)=>{
  for(const shop of [false,true]){
  let b=document.createElement('button');
  b.textContent=(shop?'Kup · '+cost+' monet · ':'')+name+' × '+profile.stock[i]+' · '+effect;
- b.disabled=shop?duel||profile.money<cost:!usable(i);
- b.onclick=()=>{if(shop)purchase(i);else consume(i);summary()};
+ b.disabled=shop?!atStore()||profile.money<cost:!usable(i);
+ b.onclick=()=>{if(shop)purchase(i);else if(consume(i))$('panel').close();summary()};
  $(shop?'wares':'pack').append(b)
  }});
- $('atlas').innerHTML=Object.values(species).map(([name,v])=>'<p>'+name+' · '+(v>0?v+' monet':'niejadalny w grze')+'</p>').join('');
+ $('atlas').innerHTML=Object.values(species).map(([name,v])=>'<p>'+name+' · '+(v>0?v+' monet':['fly','pale'].includes(Object.keys(species).find(t=>names[t]===name))?'trujący w grze':'niejadalny w grze')+'</p>').join('');
  if($('join'))$('join').disabled=$('host').disabled=active||!!peer||!ready;
  if(active&&!duel&&$('room'))$('room').textContent='Zacznij nową rundę, aby rozegrać pojedynek.'
 }
@@ -171,23 +181,51 @@ let x=0,z=0,a=0,time=0,goods=[],trash=[],points=0,clock=240,active=false,blocked
 function add(type,x,z,size=1){revision++;things.push({type,x,z,size,i:Math.floor(R()*9),cool:0})}
 add('shop',0,-4,3);add('bin',-2.6,-3,1.2);
 add('cap',-1,6);add('bottle',-4,5);add('boar',-8,16);add('bee',9,17);
-for(let j=0;j<660;j++){
- let X=R()*100-50,Z=R()*100-50;
+for(let j=0;j<1800;j++){
+ let X=R()*174-87,Z=R()*174-87;
  if(hypot(X,Z)<5||Math.abs(X-2*sin(Z*.18))<2.6)continue;
  add('tree',X,Z,6+R()*6)}
 const spawnKinds=['cap','red','butter','chan','bay','saffron','bitter','pale','false','fly','bay','cap','chan','red','butter'];
-for(let j=0,n=1;j<20000&&n<48;j++){
- const X=R()*70-35,Z=R()*70-35;
+for(let j=0,n=1;j<30000&&n<188;j++){
+ const X=R()*142-71,Z=R()*142-71;
  if(hypot(X,Z)<8||things.some(o=>hypot(X-o.x,Z-o.z)<(species[o.type]?8:1)))continue;
- add(n===19||n===37?'gold':spawnKinds[n%spawnKinds.length],X,Z);n++
+ add(n%41===19?'gold':spawnKinds[n%spawnKinds.length],X,Z);n++
 }
-for(let j=0;j<60;j++){
- let X=R()*70-35,Z=R()*70-35;
+for(let j=0;j<190;j++){
+ let X=R()*142-71,Z=R()*142-71;
  if(hypot(X,Z)>8&&!things.some(o=>hypot(X-o.x,Z-o.z)<1))add(['bottle','tire','can','web','poo','root','mos'][j%7],X,Z)
 }
-for(let i=0;i<6;i++){let b=i*2.4,r=19+R()*15;add(i%2?'boar':'bee',sin(b)*r,cos(b)*r)}
+for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,cos(b)*r)}
+add('store',2.8,-3.6,1);
+function setPool(limit,trashLimit){
+ let count=0,waste=0;
+ for(const o of things){
+ if(species[o.type]){o.rank=++count;o.gone=count>limit}
+ else if(names[o.type]){o.rank=++waste;o.gone=waste>trashLimit}
+ }
+ revision++;
+}
+setPool(120,34);
 function speak(s,d=3){$('say').textContent=s;alertTime=time+d;if(active&&voice&&window.speechSynthesis){speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(s.replace('k*rwa','kurwa'));u.lang='pl-PL';speechSynthesis.speak(u)}}
 function dist(o){return hypot(o.x-x,o.z-z)}
+let till=null,effects=true;
+function unlockSound(){
+ if(!effects||typeof window==='undefined')return;
+ try{till??=new (window.AudioContext||window.webkitAudioContext)();if(till.state==='suspended')till.resume().catch(()=>{})}catch{}
+}
+document.addEventListener?.('pointerdown',unlockSound);document.addEventListener?.('keydown',unlockSound);
+$('sfx').onclick=()=>{effects=!effects;$('sfx').textContent='Kasa '+(effects?'wł.':'wył.');if(effects)unlockSound()};
+function ringSale(){
+ if(!effects||!till)return;
+ const t=till.currentTime;
+ // Drawer latch and an inharmonic brass bell.
+ for(const [hz,delay,peak,tail] of [[175,0,.09,.055],[93,.07,.07,.08],[1840,.095,.092,.77],[2880,.096,.041,.44],[4132,.096,.018,.2],[1850,.098,.032,.58]]){
+ const o=till.createOscillator(),v=till.createGain(),start=t+delay;
+ o.type=hz<200?'triangle':'sine';o.frequency.value=hz;
+ v.gain.setValueAtTime(.0001,start);v.gain.linearRampToValueAtTime(peak,start+.003);v.gain.exponentialRampToValueAtTime(.0001,start+tail);
+ o.connect(v);v.connect(till.destination);o.start(start);o.stop(start+tail+.01)
+ }
+}
 function pause(){if(ended)return;turn=tilt=0;keys={};jx=jy=0;$('dot').style.transform='none';$('title').textContent='Twoja wyprawa';summary();$('panel').showModal()}
 $('vitals').onclick=()=>{$('provisions').open=true;pause()};
 $('wallet').onclick=()=>{$('shopTab').open=true;pause()};
@@ -196,11 +234,12 @@ $('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast)};
 function action(){
  if(!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
- if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=owns('knife')?Math.round(n*1.25):n;points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];save();speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusty koszyk, pełne ambicje.')}
+ if(t==='store'){$('wallet').onclick();return}
+ if(t==='shop'){let n=goods.reduce((v,k)=>v+value[k],0);let cash=owns('knife')?Math.round(n*1.25):n;points+=n;profile.money+=cash;profile.xp+=n;profile.best=Math.max(profile.best,points);goods=[];save();if(n)ringSale();speak(n?'Sprzedane! +'+cash+' monet, +'+n+' PD.':'Pusto, ale ambicje są!')}
  else if(t==='bin'){points+=trash.length*3;profile.best=Math.max(points,profile.best);save();speak(trash.length?'Las dziękuje!':'Już tu czysto.');trash=[]}
  else if(value[t]<0){let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
- else if(value[t]&&goods.length>=cap())speak('Koszyk pełny! Wracam do skupu.');
- else{(value[t]?goods:trash).push(t);target.gone=true;speak(t==='gold'?'Złoty borowik! Pięćdziesiąt punktów w koszyku!':value[t]?pick(['Ale okaz!','No, chodź do koszyka!','Tu się schowałeś!']):names[t]+'! Znowu ktoś pomylił las z wysypiskiem.')}
+ else if(value[t]&&goods.length>=cap())speak('Brak miejsca! Wracam do skupu.');
+ else{if(value[t])animateUse('pick',t);(value[t]?goods:trash).push(t);target.gone=true;speak(t==='gold'?'Złoty borowik! Pięćdziesiąt punktów za okaz!':value[t]?pick(['Ale okaz!','Biorę cię ze sobą!','Tu się schowałeś!']):names[t]+'! Znowu ktoś pomylił las z wysypiskiem.')}
  revision++;target=null}
 $('action').onclick=action;
 function step(dt){
@@ -209,19 +248,24 @@ function step(dt){
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
  let down=k=>keys[k]?1:0;
- a+=turn*dt*2.35;horizon=Math.max(-H*.4,Math.min(H*.58,horizon-tilt*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*2;
+ a+=turn*dt*2.35;horizon=Math.max(-H*.4,Math.min(H*.58,horizon-(tilt+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*2;
  let f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-jy,s=down('KeyD')-down('KeyA')+jx;
  let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));
  let speed=(sprint?(owns('boots')?7:6):3.3)/Math.max(1,hypot(f,s))*(rain&&!owns('boots')?.8:1),mix=1-Math.exp(-dt*(rain&&!owns('boots')?2.3:19));
  vx+=((sin(a)*f+cos(a)*s)*speed-vx)*mix;vz+=((cos(a)*f-sin(a)*s)*speed-vz)*mix;
- if(blocked<=time){x=Math.max(-36,Math.min(36,x+dt*vx));z=Math.max(-36,Math.min(36,z+dt*vz))}
+ const oldX=x,oldZ=z;
+ if(blocked<=time){x=Math.max(-72,Math.min(72,x+dt*vx));z=Math.max(-72,Math.min(72,z+dt*vz))}
+ const walked=hypot(x-oldX,z-oldZ);
+ stride+=walked*3.1;pace+=((Math.min(1,walked/Math.max(.001,dt)/3))-pace)*(1-Math.exp(-dt*12));
+ if(gesture&&(gesture.elapsed+=dt)>=gesture.length)gesture=null;
  target=null;let best=1e6,danger='';
  for(let o of things){
- if(o.gone)continue;let d=dist(o),t=o.type;
+ if(o.gone||Math.abs(o.x-x)>12||Math.abs(o.z-z)>12)continue;let d=dist(o),t=o.type;
  if(t==='tree'){if(d<.32&&d){x+=(x-o.x)*(.32-d)/d;z+=(z-o.z)*(.32-d)/d}continue}
- if(names[t]||t==='shop'||t==='bin'){
+ if(t==='store'&&duel)continue;
+ if(names[t]||t==='shop'||t==='bin'||t==='store'){
  let angle=Math.abs(Math.atan2(sin(atan2(o.x-x,o.z-z)-a),cos(atan2(o.x-x,o.z-z)-a)));
- if(d<(t==='shop'?3.2:2.55)&&(angle<.86||d<1.6||t==='shop'||t==='bin')&&d+(t==='bin'||t==='shop'?0:angle*.5)<best){best=d+(t==='bin'||t==='shop'?0:angle*.5);target=o}
+ if(d<(t==='shop'?3.2:t==='store'?3:2.55)&&(angle<.86||d<1.6||t==='shop'||t==='bin'||t==='store')&&d+(t==='bin'||t==='shop'||t==='store'?0:angle*.5)<best){best=d+(t==='bin'||t==='shop'||t==='store'?0:angle*.5);target=o}
  continue}
  if(!active||o.cool>time)continue;
  if(t==='boar'||t==='bee'){
@@ -240,11 +284,11 @@ function step(dt){
  }}
  let diff=atan2(-x,-4-z)-a,arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(diff*4/PI)%8+8)%8];
  $('home').textContent=arrow+' Skup · '+Math.round(hypot(x,z+4))+' m'+(rain?' · 🌧 Ślisko':'');
- $('bag').textContent='Koszyk '+goods.length+'/'+cap()+' · ♻ '+trash.length;
+ $('bag').textContent=bagName()+' '+goods.length+'/'+cap()+' · ♻ '+trash.length;
  $('score').textContent=points+' pkt · '+Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');
- $('dial').style.transform='rotate('+(-a)+'rad)';$('wallet').textContent='Poz. '+level()+' · '+profile.money+' monet';$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':Math.max(Math.abs(x),Math.abs(z))>35?'Skraj lasu · zawróć':goods.length===cap()?'Pełny koszyk · wróć do skupu':!active?'Rusz się, by rozpocząć · 4 min':rain?'Deszcz · śliski szlak':'Zbieraj i sprzedawaj grzyby');
+ $('dial').style.transform='rotate('+(-a)+'rad)';$('wallet').textContent='Poz. '+level()+' · '+profile.money+' monet';$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':Math.max(Math.abs(x),Math.abs(z))>71?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz się, by rozpocząć · 4 min':rain?'Deszcz · śliski szlak':'Zbieraj i sprzedawaj grzyby');
  $('action').disabled=!target||blocked>time;
- $('action').textContent=target?({shop:'Sprzedaj',bin:'Wyrzuć śmieci'}[target.type]||(owns('guide')&&value[target.type]<0?'⚠ ':'+ ')+names[target.type]):'Podejdź bliżej'
+ $('action').textContent=target?({store:'Sklepik',shop:'Sprzedaj',bin:'Wyrzuć śmieci'}[target.type]||(owns('guide')&&value[target.type]<0?'⚠ ':'+ ')+names[target.type]):'Podejdź bliżej'
 }
 const art={}, plant=[],boxes=[[4,0,118,121],[132,0,229,121],[243,0,357,119],[368,0,469,122],[0,122,120,240],[121,122,238,241],[239,120,357,241],[358,130,480,235],[0,263,120,340],[121,265,241,340],[253,247,350,354],[378,237,461,361],[0,361,120,480],[121,386,238,463],[240,372,359,473],[360,361,480,480]].map(row=>row.map(n=>n/480)),scale={cap:.32,red:.31,gold:.37,boar:1.33,bottle:.37,can:.22,tire:.86,bin:1.02,root:1.46,web:1.4,poo:.31,shop:1.26,fern:1,grass:.55,fir:1.65,rock:.68};
 let ready=false,pattern;
@@ -254,8 +298,8 @@ function loadArt(){
  const im=art[key]=new Image();im.onload=resolve;im.onerror=reject;im.src=key+'.webp'
  }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
 }
-for(let j=0;j<3900;j++){
- let X=R()*90-45,Z=R()*90-45;
+for(let j=0;j<9800;j++){
+ let X=R()*164-82,Z=R()*164-82;
  if(hypot(X,Z)<4.5||Math.abs(X-2*sin(Z*.18))<1.6)continue;
  plant.push({type:pick(['fern','grass','grass','fern','fir','rock']),x:X,z:Z,size:.48+R()*.87,i:j})
 }
@@ -292,13 +336,13 @@ function sprite(i,u,v,w){
  g.drawImage(im,l*im.width,t*im.height,(r-l)*im.width,(b-t)*im.height,u-w/2,v-hh,w,hh)
 }
 function render(){
- let C=cos(a),S=sin(a),cam=1.38+.026*sin(time*10)*Math.min(1,hypot(vx,vz)),list=[];
+ let C=cos(a),S=sin(a),cam=1.38+.021*sin(stride*2)*pace-(gesture?.kind==='pick'?.34*sin(PI*Math.min(1,gesture.elapsed/.87)):0),list=[];
  g.clearRect(0,0,W,H);
  let offset=()=>0;
  if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
  for(let o of forest?things:things.concat(plant)){
  if(forest&&(o.type==='tree'||species[o.type]))continue;
- if(o.gone)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
+ if(o.gone||Math.abs(o.x-x)>36||Math.abs(o.z-z)>36)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
  if(d<.23||d>19)continue;
  let u=W/2+F*(X*C-Z*S)/d,k=F/d;
  if(Math.abs(u-W/2)>W/2+k*Math.max(o.size*.5,scale[o.type]||1))continue;
@@ -307,6 +351,7 @@ function render(){
  for(let [d,u,k,o] of list){
  let t=o.type,v=horizon+k*(cam-offset(o.x,o.z));
  g.globalAlpha=Math.min(1,(19-d)/11)*(rain?.89:1);
+ if(t==='store'){if(!duel)kiosk(g,u,v,k);continue}
  if(t==='tree'){
  const w=k*o.size*.147,h=Math.max(w*3.1,v*1.08),im=art.trees;
  oval(g,u,v,k*.73,k*.109,'#10160973');
@@ -336,36 +381,40 @@ function render(){
  if(blocked>time){g.fillStyle='rgba(110,43,17,'+(.08+.05*sin(time*24))+')';g.fillRect(0,0,W,H)}
 }
 const radar=$('radar'),mapBtn=$('mapBtn');
-let mapMode=0,rivals=[];
+let mapStamp=-1,mapAngle=null,mapMode=0,rivals=[],phoneLift=0;
 mapBtn.onclick=()=>{
- mapMode=(mapMode+1)%3;mapBtn.className=['','large','small'][mapMode];
- mapBtn.ariaLabel=['Powiększ mapę','Zwiń mapę','Pokaż minimapę'][mapMode]
+ mapMode=1-mapMode;mapBtn.className=mapMode?'on':'';
+ mapBtn.ariaLabel=mapMode?'Schowaj telefon':'Wyjmij telefon z GPS';mapBtn.ariaPressed=String(!!mapMode)
 };
 function drawMap(){
- if(mapMode===2)return;
- const m=radar.getContext('2d');m.clearRect(0,0,360,360);
- m.fillStyle='#ffdc96';m.font='bold 27px system-ui';m.textAlign='center';m.fillText('N',180,32);
+ const stamp=Math.floor(time*10);
+ if(!phoneLift&&mapStamp===stamp&&mapAngle===a)return;
+ mapStamp=phoneLift?-1:stamp;mapAngle=a;
+ const m=radar.getContext('2d');m.fillStyle='#132e28';m.fillRect(0,0,360,360);
+ for(let i=0;i<360;i+=24){line(m,0,i,360,i,'#9ccaae15',1);line(m,i,0,i,360,'#9ccaae15',1)}
+ m.save();m.translate(180,180);m.scale(phoneLift?1.25:1,phoneLift?1.25:1);m.translate(-180,-180);
+ m.fillStyle='#ffdc96';m.font='bold 27px system-ui';m.textAlign='center';m.fillText('N',180,65);
  m.strokeStyle='#fffa';m.lineWidth=2;m.strokeRect(72,72,216,216);
- for(let o of things)if(o.type==='tree'&&Math.max(Math.abs(o.x),Math.abs(o.z))<=36)oval(m,180+3*o.x,180-3*o.z,3,3,'#62836280');
- m.fillStyle='#ffd377';m.fillRect(174,186,12,12);
+ for(let o of things)if(o.type==='tree'&&Math.max(Math.abs(o.x),Math.abs(o.z))<=72)oval(m,180+1.5*o.x,180-1.5*o.z,2,2,'#62836280');
+ m.fillStyle='#ffd377';m.fillRect(174,186,12,12);if(!duel){m.fillStyle='#ffae76';m.fillRect(189,187,9,9)}
  for(const [name,X,Z] of rivals){
- const u=180+3*X,v=180-3*Z;
+ const u=180+1.5*X,v=180-1.5*Z;
  oval(m,u,v,10,10,'#ff9348');
- if(mapMode===1){m.fillStyle='#fff';m.font='bold 13px system-ui';m.fillText(name.slice(0,9),u,v-14)}
+ if(phoneLift){m.fillStyle='#fff';m.font='bold 13px system-ui';m.fillText(name.slice(0,9),u,v-14)}
  }
  line(m,180,180,180,144,'white',4);
- m.fillStyle='#fff';m.fillRect(180,144,26,15);m.font='bold 21px system-ui';m.fillText('START',180,135);
- if(mapMode===1){m.fillStyle='#ffdc96';m.font='bold 14px system-ui';m.fillText('SKUP',180,216);m.fillText('Do startu · '+Math.round(hypot(x,z))+' m',180,321)}
- m.save();m.translate(180+3*x,180-3*z);m.rotate(a);
- m.beginPath();m.moveTo(0,-19);m.lineTo(13,13);m.lineTo(0,8);m.lineTo(-13,13);m.closePath();m.strokeStyle='#0a322a';m.lineWidth=4;m.stroke();m.fillStyle='#58ffce';m.fill();m.restore()
+ m.fillStyle='#fff';m.fillRect(180,144,26,15);m.font='bold 21px system-ui';if(phoneLift)m.fillText('START',180,135);
+ if(phoneLift){m.fillStyle='#ffdc96';m.font='bold 14px system-ui';m.fillText(duel?'SKUP':'SKUP · SKLEP',180,218);m.fillText('Do startu · '+Math.round(hypot(x,z))+' m',180,315)}
+ m.save();m.translate(180+1.5*x,180-1.5*z);m.rotate(a);
+ m.beginPath();m.moveTo(0,-19);m.lineTo(13,13);m.lineTo(0,8);m.lineTo(-13,13);m.closePath();m.strokeStyle='#0a322a';m.lineWidth=4;m.stroke();m.fillStyle='#58ffce';m.fill();m.restore();m.restore()
 }
 let cameraStick=null;const aim=$('aim');
 aim.onpointerdown=e=>{if(cameraStick!==null)return;cameraStick=e.pointerId;aim.setPointerCapture(cameraStick);aim.onpointermove(e)};
 aim.onpointermove=e=>{if(e.pointerId!==cameraStick)return;let r=aim.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,range=r.width*.31,m=Math.max(range,hypot(dx,dy));turn=Math.abs(dx)<4?0:dx/m;tilt=Math.abs(dy)<5?0:dy/m;$('nub').style.transform='translate('+turn*range+'px,'+tilt*range+'px)'};
 aim.onlostpointercapture=aim.onpointerup=aim.onpointercancel=e=>{if(cameraStick!==e.pointerId)return;cameraStick=null;turn=tilt=0;$('nub').style.transform='none'};
-let drag=null,lastX;
-c.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;c.setPointerCapture(drag)};
-c.onpointermove=e=>{if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*2.65/innerWidth;lastX=e.clientX}};
+let drag=null,lastX,lastY;
+c.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(drag)};
+c.onpointermove=e=>{if(e.pointerType==='mouse'&&e.pointerId===drag){a+=(e.clientX-lastX)*2.65/innerWidth;if(Number.isFinite(lastY))horizon=Math.max(-H*.4,Math.min(H*.58,horizon-(e.clientY-lastY)*H/innerHeight));lastY=e.clientY;lastX=e.clientX}};
 c.onpointerup=c.onpointercancel=()=>drag=null;
 const joy=$('joy');let stick;
 joy.onpointerdown=e=>{stick=e.pointerId;joy.setPointerCapture(stick);active=true;joy.onpointermove(e)};
@@ -374,6 +423,6 @@ joy.onpointerup=joy.onpointercancel=()=>{stick=null;jx=jy=0;$('dot').style.trans
 onkeydown=e=>{if(e.repeat||e.target?.tagName==='INPUT')return;if(e.code==='KeyP'){if(!$('panel').open)pause();else if(!ended)$('panel').close();return}if($('panel').open)return;if(e.code==='KeyM'){mapBtn.onclick();return}keys[e.code]=1;if(['KeyW','KeyS','KeyA','KeyD','ArrowUp','ArrowDown'].includes(e.code))active=true;if(e.code==='KeyE')action()};
 onkeyup=e=>delete keys[e.code];document.onvisibilitychange=()=>{if(!duel&&document.hidden&&active&&!ended&&!$('panel').open)pause()};
 loadArt();let last=0;
-function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();drawMap()}requestAnimationFrame(frame)}
+function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:owns('knife')})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>

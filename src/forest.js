@@ -10,31 +10,31 @@ let [floor,fn,bark,bn,leaves]=await Promise.all(['forest_ground_05Diffuse','fore
  if(name.endsWith('Diffuse'))tex.colorSpace=T.SRGBColorSpace;
  tex.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());return tex
 }));
-const geom=new T.PlaneGeometry(116,116,250,250);geom.rotateX(-Math.PI/2);
+const geom=new T.PlaneGeometry(200,200,340,340);geom.rotateX(-Math.PI/2);
 const pos=geom.attributes.position,colors=[];
 for(let i=0;i<pos.count;i++){
  let x=pos.getX(i),z=-pos.getZ(i),n=noise(x*.45,z*.45)*.13+noise(x*.09,z*.09)*.15+.72;
  pos.setY(i,height(x,z));colors.push(n*1.04,n,n*.9)
 }
 geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));geom.computeVertexNormals();
-floor.repeat.set(28,28);fn.repeat.set(28,28);
+floor.repeat.set(48,48);fn.repeat.set(48,48);
 const mat=new T.MeshStandardMaterial({map:floor,normalMap:fn,normalScale:new T.Vector2(.75,.75),vertexColors:true});
 mat.onBeforeCompile=s=>{
  s.uniforms.litter={value:leaves};
  s.fragmentShader='uniform sampler2D litter;\n'+s.fragmentShader.replace('#include <map_fragment>',`
  vec2 p=vMapUv;
- float lane=abs((p.x-14.)*4.143-2.*sin((14.-p.y)*.746));
+ float lane=abs((p.x-24.)*4.143-2.*sin((24.-p.y)*.746));
  float coverage=clamp(.65+.24*sin(p.x*3.+cos(p.y*8.))+.18*cos(p.y*5.)-.53*smoothstep(1.,2.,lane),0.,1.);
  diffuseColor*=mix(texture2D(map,p),texture2D(litter,p*1.37),coverage);`)
 };
 const ground=new T.Mesh(geom,mat);ground.receiveShadow=true;scene.add(ground);
 scene.fog=new T.FogExp2(0xc3c7b1,.064);
 let sky=new T.Texture(art.forest);sky.needsUpdate=true;sky.colorSpace=T.SRGBColorSpace;sky.wrapS=T.MirroredRepeatWrapping;
-const skyGeo=new T.CylinderGeometry(56,56,48,80,1,true);sky.repeat.set(4,1);
-let pano=new T.Mesh(skyGeo,new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:false}));scene.add(pano);
+const skyGeo=new T.CylinderGeometry(56,56,110,80,1,true);sky.repeat.set(4,1);
+let pano=new T.Mesh(skyGeo,new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:true}));scene.add(pano);
 let sun=new T.DirectionalLight(0xffe6bf,2.4);sun.position.set(12,18,8);scene.add(sun,new T.HemisphereLight(0xfff9e9,0x79735c,1.35));
 r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;r.shadowMap.type=T.PCFShadowMap;
-sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-58,right:58,top:58,bottom:-58,far:170,near:.1});sun.position.multiplyScalar(3.6);sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;
+sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-105,right:105,top:105,bottom:-105,far:260,near:.1});sun.position.multiplyScalar(5.5);sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;
 let temp=new T.Object3D();
 function batch(geo,material,list,place,cast=false){
  const m=new T.InstancedMesh(geo,material,list.length);list.forEach((o,i)=>{temp.position.set(o.x,height(o.x,o.z),-o.z);temp.rotation.set(0,0,0);temp.scale.setScalar(1);place(o,i,m);temp.updateMatrix();m.setMatrixAt(i,temp.matrix)});
@@ -43,13 +43,21 @@ function batch(geo,material,list,place,cast=false){
 bark.repeat.set(1,6);bn.repeat.set(1,6);
 let trunks=world.filter(o=>o.type==='tree');
 batch(new T.CylinderGeometry(.13,.29,15,10,2),new T.MeshStandardMaterial({map:bark,normalMap:bn}),trunks,(o,i,m)=>{
- temp.position.y+=7.24;temp.rotation.y=rand()*6.28;temp.rotation.z=(rand()-.5)*.045;temp.scale.set(o.size*.105,1,o.size*.105);m.setColorAt(i,new T.Color().setScalar(.36+.55*rand()))
+ temp.position.y+=5.15;temp.rotation.y=rand()*6.28;temp.rotation.z=(rand()-.5)*.045;temp.scale.set(o.size*.105,.74,o.size*.105);m.setColorAt(i,new T.Color().setScalar(.36+.55*rand()))
 },true);
 function cut(idx){
  let [l,t,b,d]=boxes[idx],tile=document.createElement('canvas');tile.width=256;tile.height=256;
  let img=art.objects;tile.getContext('2d').drawImage(img,img.width*l,img.height*t,(b-l)*img.width,(d-t)*img.height,0,0,256,256);
  let map=new T.CanvasTexture(tile);map.colorSpace=T.SRGBColorSpace;return map
 }
+// Crossed evergreen crowns keep the canopy visible from every bearing.
+const crown=new T.MeshLambertMaterial({map:cut(6),alphaTest:.49,side:T.DoubleSide});
+batch(new T.PlaneGeometry(1,1),crown,trunks.concat(trunks),(o,i,m)=>{
+ temp.position.y+=o.size*.39+5.25;
+ temp.scale.set(o.size*.84,o.size*1.04,1);
+ temp.rotation.y=o.i*.76+(i>=trunks.length?Math.PI/2:0);
+ m.setColorAt(i,new T.Color().setScalar(.46+o.i*.036))
+});
 for(let [name,index,width] of [['fern',4,1.15],['grass',5,.62],['fir',6,1.65],['rock',7,.63]]){
  const group=plants.filter(o=>o.type===name);let terrain=new T.MeshLambertMaterial({map:cut(index),alphaTest:.49,side:T.DoubleSide});
  batch(new T.PlaneGeometry(1,1).translate(0,.45,0),terrain,group.concat(group),(o,i,m)=>{
@@ -71,8 +79,8 @@ let key='',dim='';
 return ({x,z,a,F,H,W,horizon,cam,rain,revision})=>{
  if(dim!==[W,H,horizon].join()){if(canvas.width!==W||canvas.height!==H)r.setSize(W,H,false);dim=[W,H,horizon].join();camera.fov=2*Math.atan(H/2/F)*180/Math.PI;camera.near=.04;camera.far=96;camera.setViewOffset(W,H,0,H/2-horizon,W,H);camera.updateProjectionMatrix()}
  if(key!==revision){mushrooms();key=revision}
- const y=height(x,z);camera.position.set(x,y+cam,-z);camera.rotation.y=-a;pano.position.set(x,y+8,-z);
- scene.fog.density=rain?.102:.059;sun.intensity=rain?1:2.4;r.render(scene,camera);
+ const y=height(x,z);camera.position.set(x,y+cam,-z);camera.rotation.y=-a;pano.position.set(x,y+23,-z);
+ scene.fog.density=rain?.1:.049;sun.intensity=rain?1:2.4;r.render(scene,camera);
  return (X,Z)=>height(X,Z)-y
 }
 }

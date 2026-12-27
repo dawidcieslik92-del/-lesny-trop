@@ -14,7 +14,7 @@ lobby.innerHTML=`<summary>Turnieje · 2–8 osób</summary>
 <label><input style="width:auto" type="checkbox" id="listed"> Pokaż na liście turniejów</label>
 <p><button id="createCup">Utwórz turniej</button></p></section>
 <p id="cupNote"></p><section hidden id="waiting"><b id="pin"></b><p id="players"></p><button id="startCup">Start</button><button id="abortCup">Anuluj</button></section>
-<p>Wspólny teren i jedna pula okazów. Kosz mieści 8 sztuk. Zbiory i różne gatunki liczą się od razu, utarg po sprzedaży, odpady po wyrzuceniu. Kary dotyczą tylko salda i PD tej rundy. Poziom solo nie daje przewagi.</p>`;
+<p>Wspólny teren i jedna pula okazów. Worek mieści 10 sztuk. Zbiory i różne gatunki liczą się od razu, utarg po sprzedaży, odpady po wyrzuceniu. Kary dotyczą tylko salda i PD tej rundy. Poziom solo nie daje przewagi.</p>`;
 panel.insertBefore(lobby,$('shopTab'));
 document.head.insertAdjacentHTML('beforeend','<style>select{background:#263f35;color:white;border:1px solid #fff4;padding:8px;border-radius:10px;font-size:16px}#cupNote{color:#ffd497}#pin{user-select:text}#list button{display:block;margin:7px 0}</style>')
 let session=null,game=null,busy=false,next=null,errors=0,netTimer,requestId=0;
@@ -58,12 +58,15 @@ function updateRoom(r){
  $('startCup').disabled=r.count<2;
  if(r.left===null||r.left>r.duration){
  $('leaveCup').hidden=r.me===0||r.left!==null;
- note(modes[r.mode]+' · '+r.count+'/'+r.limit+' · '+(r.left===null?'Poczekalnia':'Start za '+Math.ceil(r.left-r.duration)+' s'));
+ note(modes[r.mode]+' · '+r.count+'/'+r.limit+' · '+r.mushrooms+' grzybów · '+(r.left===null?'Poczekalnia':'Start za '+Math.ceil(r.left-r.duration)+' s'));
  return
  }
- if(!duel){beginDuel();radar.hidden=false;$('waiting').hidden=true;$('reset').hidden=false;$('resume').hidden=false;$('shopTab').hidden=true;note(modes[r.mode]);lobby.open=false}
+ if(!duel){setPool(r.mushrooms,r.waste);beginDuel();radar.hidden=false;$('waiting').hidden=true;$('reset').hidden=false;$('resume').hidden=false;$('shopTab').hidden=true;note(modes[r.mode]+' · '+r.mushrooms+' grzybów · '+r.waste+' odpadów');lobby.open=false}
  deadline=Date.now()+r.left*1000;clock=r.left;points=me[3];profile.money=r.money;profile.xp=r.xp;
- goods=r.bag.filter(t=>value[t]);trash=r.bag.filter(t=>!value[t]);
+ const collected=r.bag.filter(t=>value[t]);
+ if(collected.length>goods.length)animateUse('pick',collected.at(-1));
+ if(goods.length&&!collected.length&&r.note?.startsWith('Utarg: '))ringSale();
+ goods=collected;trash=r.bag.filter(t=>!value[t]);
  for(const id of r.taken)if(things[id]&&!things[id].gone){things[id].gone=true;revision++}
  if(hypot(x-me[1],z-me[2])>2.7){x=me[1];z=me[2]}
  if(r.note)speak(r.note,1.4);

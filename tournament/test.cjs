@@ -10,7 +10,12 @@ async function run(){
  const login=p=>({token:p.token,code:p.code})
  for(let i=2;i<=8;i++)assert.equal((await send('join',{code:priv.code,name:'P'+i})).count,i)
  await send('join',{code:priv.code,name:'P9'},false)
+ assert.equal((await send('poll',login(priv))).waste,66)
  await send('cancel',login(priv))
+ const max=await send('new',{name:'Max',mode:'count',limit:8,duration:480,public:false})
+ for(let i=2;i<=8;i++)await send('join',{code:max.code,name:'P'+i})
+ assert.equal((await send('poll',login(max))).mushrooms,188)
+ await send('cancel',login(max))
  for(const mode of ['count','price','variety','clean']){
  const A=await send('new',{name:'Jan',mode,limit:2,duration:120,public:true})
  const rooms=(await send('list')).rooms;assert(rooms.some(v=>v.id===A.id));assert(!rooms[0].token)
@@ -21,6 +26,9 @@ async function run(){
  advance(5)
  let item=mode==='clean'?12:2
  const map=JSON.parse(fs.readFileSync('build/turniej/map.json'));if(mode==='clean')item=+Object.keys(map).find(i=>map[i][0]==='bottle')
+ assert.equal(A.mushrooms,{count:128,price:116,variety:110,clean:100}[mode])
+ const outside=+Object.keys(map).find(id=>map[id][3]&&map[id][4]>A.mushrooms)
+ await send('pick',{...login(A),item:outside,x:0,z:0},false)
  let [t,x,z]=map[item];let pair=await Promise.all([A,B].map(p=>send('pick',{...login(p),item,x,z})))
  assert.equal(pair.filter(p=>p.bag.length===1).length,1);assert.equal(pair.filter(p=>p.note.includes('szybszy')).length,1);let who=pair[0].bag.length?A:B
  advance(3)
