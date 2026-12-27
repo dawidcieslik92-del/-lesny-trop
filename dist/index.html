@@ -280,7 +280,7 @@ for(let j=0;j<236;j++){
 }
 for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,75+cos(b)*r)}
 add('store',2.8,-3.6,1);
-add('car',-3.44,6.45,4.25);add('car',-8,5.8,4.25);add('parking',-1.44,5.4,1);add('trail',1.67,6.9,2.1);
+add('car',-3.8,5,4.25);add('car',-8.65,5,4.25);add('parking',-1.44,5.4,1);add('trail',1.67,6.9,2.1);
 for(const side of [-1,1])for(let n=0;n<6;n++)add('post',side*(1.16+1.85*n),7.65,.21);
 function setPool(limit,trashLimit){
  let count=0,waste=0;
@@ -382,7 +382,7 @@ function step(dt){
  for(let o of things){
  if(o.animal){if(active)moveAnimal(o,dt);continue}
  if(o.gone||Math.abs(o.x-x)>12||Math.abs(o.z-z)>12)continue;let d=dist(o),t=o.type;
- if(t==='car'&&Math.abs(x-o.x)<2.06&&Math.abs(z-o.z)<.92){if(2.06-Math.abs(x-o.x)<.92-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*2.06;else z=o.z+Math.sign(z-o.z||1)*.92;continue}
+ if(t==='car'&&Math.abs(x-o.x)<2.24&&Math.abs(z-o.z)<1.12){if(2.24-Math.abs(x-o.x)<1.12-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*2.24;else z=o.z+Math.sign(z-o.z||1)*1.12;continue}
  if(t==='tree'||t==='post'||t==='trail'||t==='parking'){if(d<.32&&d){x+=(x-o.x)*(.32-d)/d;z+=(z-o.z)*(.32-d)/d}continue}
  if(t==='store'&&duel)continue;
  if(names[t]||t==='shop'||t==='bin'||t==='store'){
@@ -505,15 +505,32 @@ function sprite(i,u,v,w){
  let im=art.objects,[l,t,r,b]=boxes[i],hh=w*(b-t)/(r-l);
  g.drawImage(im,l*im.width,t*im.height,(r-l)*im.width,(b-t)*im.height,u-w/2,v-hh,w,hh)
 }
+const parkingTypes=new Set(['car','post','trail','parking','shop','store','bin']);
+const parked=things.filter(o=>o.type==='car');
+// Occlude ground-level Canvas items behind the opaque body of a parked car.
+function behindCar(x,z,X,Z,eye){
+ for(const car of parked){
+  const u=car.x-x,v=car.z-z;
+  if(Math.abs(u)>Math.abs(X)+2.05||Math.abs(v)>Math.abs(Z)+.87)continue;
+  const dx=X||1e-8,dz=Z||1e-8;
+  const near=Math.max(0,u/dx-2.05/Math.abs(dx),v/dz-.87/Math.abs(dz));
+  const far=Math.min(1,u/dx+2.05/Math.abs(dx),v/dz+.87/Math.abs(dz));
+  if(far<=near)continue;
+  const t=(near+far)/2,along=Math.abs(t*X-u);
+  if(eye*(1-t)+.2*t<(along<1.38?1.43:.82))return true
+ }
+ return false
+}
 function render(){
  let C=cos(a),S=sin(a),cam=1.38+.021*sin(stride*2)*pace-(gesture?.kind==='pick'?.34*sin(PI*Math.min(1,gesture.elapsed/.87)):0),list=[];
  g.clearRect(0,0,W,H);
  let offset=()=>0;
- if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision,time})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
+ if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
  for(let o of forest?things:things.concat(plant)){
- if(forest&&(o.type==='tree'||species[o.type]||o.animal))continue;
+ if(forest&&(parkingTypes.has(o.type)||o.type==='tree'||species[o.type]||o.animal))continue;
  if(o.gone&&(!o.cut||forest)||Math.abs(o.x-x)>36||Math.abs(o.z-z)>36)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
  if(d<.23||d>(o.animal?36:19))continue;
+ if(!parkingTypes.has(o.type)&&o.type!=='tree'&&o.type!=='fir'&&behindCar(x,z,X,Z,cam))continue;
  let u=W/2+F*(X*C-Z*S)/d,k=F/d;
  if(Math.abs(u-W/2)>W/2+k*Math.max(o.size*.5,scale[o.type]||1))continue;
  list.push([d,u,k,o])}

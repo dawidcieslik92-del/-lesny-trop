@@ -1,4 +1,4 @@
-# Leśny Trop 0.6.1 • 27 grudnia 2026
+# Leśny Trop 0.6.2 • 27 grudnia 2026
 
 Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, gałąź main. Osobny projekt od Pogranicza i od.nowa. Przed zmianami porównaj ten dokument z ostatnimi commitami, zachowaj zmiany użytkownika, po testach aktualizuj dokument i zapisuj na GitHub. Kierunek zaakceptowany do pierwszych prób, Dawid chce teraz grać i zgłaszać poprawki. Oryginalna polska gra FPP o grzybobraniu, realizm lasu, bez kopiowania cudzej gry.
 
@@ -9,6 +9,8 @@ Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, ga
 - Osobny build PHP do zamkniętych prób 2–8 osób. Brak wdrożenia na Getspace. Zgłoszenie 9921352 potwierdza możliwość subdomeny. Sprawdzić aktualne HTTPS, PHP 8.1+, blokowanie plików i ograniczenia ruchu. Nie zmieniaj strony gabinetu. Użyj tournament/INSTALACJA.txt i po teście usuń sprawdz.php. Kod lub lista pokoi, limit i start przez gospodarza. Tryby liczby, utargu, różnorodności, sprzątania i wyścigu do 250/500/1000/1500 g zadanego gatunku. Serwer generuje mapę na start, wspólne zbiory i pozycje rywali na GPS. Biom losowy, liściasty, iglasty lub mieszany. 100–188 grzybów zależnie od ustawień. Brak stałych kont, powrotu po rozłączeniu i pełnej kontroli ruchu. Przed otwartymi zawodami dodać limity prób kodu i testy obciążenia.
 
 ## Stan gry
+
+- Wersja 0.6.2 poprawia parking. WebGL używa modeli z src/parking.js, z kołami na poziomie żwiru i cieniami kontaktowymi. Słupki, znaki, sklepik, skup i kosz korzystają z bufora głębokości. Tryb Canvas zachowuje płaskie auta z cieniami pod oponami. Testuj z parkingu i od strony lasu.
 
 - Start na parkingu. Solo 120 grzybów tylko w lesie, w tym trujące i złoty borowik, rozstaw co najmniej 8 m. Masa skaluje model, cena za sztukę. Po cięciu znika cień i zostaje trzon. Atlas fikcyjny. Śmieci w osobnym worku. Odzysk z pojemnika przy skupie odblokowuje zakup noża leśnika.
 - Sklep przy skupie, poziomy i monety, pojemność 10/18/28/46, prowiant, lornetka 3× pod L, ekwipunek kafelkowy z sylwetką. Ostrze wybierane w plecaku jest widoczne w animacji. GPS w telefonie M, plecak B, menu P. Dwa drążki na ekranach dotykowych. Ruch, picie, cięcie, stopy, telefon i sprzedaż z dzwonkiem. Pajęczyny, odchody, dzik, pszczoły, komary, korzenie, deszcz, głód i pragnienie. Uciekające zwierzęta są symulowane lokalnie.

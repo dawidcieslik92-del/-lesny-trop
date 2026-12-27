@@ -5,10 +5,21 @@ function drawParking(c,t,u,v,k,o,car){
  const label=(s,x,y,px,col)=>{c.font='600 '+px+'px "Barlow Semi Condensed",sans-serif';c.textAlign='center';c.fillStyle=col;c.fillText(s,x,y)};
  const wood=c.createLinearGradient(-7,0,9,0);
  ['#372815','#96633a','#634222','#322616'].forEach((col,i)=>wood.addColorStop(i/3,col));
- c.fillStyle='#0f100a77';c.beginPath();c.ellipse(0,0,t==='car'?210:26,t==='car'?25:6,0,0,Math.PI*2);c.fill();
+ function contact(x,y,w,h,angle=0){
+  c.save();c.translate(x,y);c.rotate(angle);c.scale(w,h);
+  const grad=c.createRadialGradient(0,0,0,0,0,1);
+  grad.addColorStop(0,'rgba(15,12,8,.95)');grad.addColorStop(.58,'rgba(19,15,12,.64)');grad.addColorStop(1,'rgba(19,15,12,0)');
+  c.fillStyle=grad;c.fillRect(-1,-1,2,2);c.restore()
+ }
+ if(t!=='car')contact(0,0,32,8);
  if(t==='car'){
  const w=o.size*100;if(o.x< -6)c.filter='grayscale(.8) brightness(.78)';
- c.drawImage(car,-w/2,-w*.5,w,w*.5)
+ // The tyre baselines in the oblique 1024 × 512 photograph are staggered.
+ const top=-w*.448;
+ contact(0,0,w*.544,w*.079,.061);
+ for(const [px,py] of [[95,434],[526,509],[877,467]])
+  contact(w*(px/1024-.5),top+w*py/1024,w*.114,w*.029);
+ c.drawImage(car,-w/2,top,w,w*.5)
  }else if(t==='parking'){
  rect(-3,-221,6,221,'#62615a');rect(-3,-221,2,221,'#c3c4bd');
  rect(-34,-221,68,72,'#e1e4dc');rect(-31,-218,62,66,'#154679');label('P',0,-162,63,'#f3f5ef')

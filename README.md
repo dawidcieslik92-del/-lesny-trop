@@ -1,4 +1,4 @@
-# Leśny Trop 0.6.1
+# Leśny Trop 0.6.2
 
 [Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.

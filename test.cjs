@@ -9,6 +9,7 @@ ready=true;startBot();assert(duel&&bot);moveBot(15);assert(other===0&&bot.bag.le
 assert.equal(mushrooms.length,188);
 assert(mushrooms.every(o=>o.z>forestEdge&&o.grams>0&&o.size===bodyScale(o.grams)));
 assert(things.some(o=>o.type==='car'&&o.z<forestEdge));
+assert(behindCar(-3.8,0,0,12,1.38));assert(!behindCar(0,0,0,12,1.38));assert(!behindCar(-3.8,0,0,3,1.38));
 assert.equal(mushrooms.filter(o=>!o.gone).length,120);
 assert.equal(mushrooms.filter(o=>!o.gone&&['fly','pale'].includes(o.type)).length,16);
 assert.equal(cap(),10);assert(!atStore());

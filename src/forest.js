@@ -1,3 +1,4 @@
+import {parkedCar,parkingProps} from './parking.js';
 import * as T from 'three';
 import {createNoise2D} from 'simplex-noise';
 window.makeForest=async function(canvas,world,plants,art,boxes,types,worldSeed=47,biome="mixed"){
@@ -123,6 +124,8 @@ const shadeTile=document.createElement('canvas');shadeTile.width=shadeTile.heigh
 const ctx=shadeTile.getContext('2d'),falloff=ctx.createRadialGradient(32,32,1,32,32,31);
 falloff.addColorStop(0,'rgba(9,6,3,.83)');falloff.addColorStop(.38,'rgba(17,9,3,.38)');falloff.addColorStop(1,'rgba(17,9,3,0)');ctx.fillStyle=falloff;ctx.fillRect(0,0,64,64);
 const shadowTex=new T.CanvasTexture(shadeTile);
+for(const o of world)if(o.type==='car')scene.add(parkedCar(o,shadowTex));
+const faceBoards=parkingProps(world,scene,cut,shadowTex);
 function instances(geo,material,limit){
  const m=new T.InstancedMesh(geo,material,limit);m.frustumCulled=false;m.count=0;scene.add(m);return m
 }
@@ -171,7 +174,8 @@ function mushrooms(){
  dark.instanceMatrix.needsUpdate=stubs.instanceMatrix.needsUpdate=true;for(const pair of colonies.values())for(const mesh of pair)mesh.instanceMatrix.needsUpdate=true
 }
 let key='',dim='';
-const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time})=>{
+const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
+ faceBoards(a,duel);
  if(dim!==[W,H,horizon,F].join()){if(canvas.width!==W||canvas.height!==H)r.setSize(W,H,false);dim=[W,H,horizon,F].join();camera.fov=2*Math.atan(H/2/F)*180/Math.PI;camera.near=.04;camera.far=96;camera.setViewOffset(W,H,0,H/2-horizon,W,H);camera.updateProjectionMatrix()}
  wildlife(x,z,time);if(key!==revision){mushrooms();key=revision}
  const y=height(x,z);camera.position.set(x,y+cam,-z);camera.rotation.y=-a;pano.position.set(x,y+23,-z);
