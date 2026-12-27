@@ -28,7 +28,8 @@ assert(consume(2));const boosted=stamina;assert(exert(1,true));assert.equal(stam
 time=12;exert(1,true);assert(stamina<boosted);
 assert(!purchase(1));profile.money=3;x=3.5;z=6.8;assert(purchase(1));x=z=0;assert.equal(profile.stock[1],2);
 duel=true;assert(!purchase(0));duel=false;time=0;profile=fresh();food=water=stamina=100;boostUntil=0;
-function near(t){things.length=0;add(t,0,.4);step(.01)}
+function near(t){x=z=0;things.length=0;add(t,0,t==='shop'?1.5:t==='store'?1.2:.4);step(.01)}
+things.length=0;x=z=0;add('shop',0,.4);step(.01);assert(Math.abs(z-.4)>=1.37);assert.equal(target.type,'shop');x=z=0;
 let chimes=0;ringSale=()=>chimes++;near('shop');action();assert.equal(chimes,0);near('gold');action();assert.equal(gesture.kind,'pick');assert(things[0].cut&&things[0].gone);assert.equal(goods.length,1);near('shop');action();assert.equal(points,50);assert.equal(chimes,1);
 for(let t of ['bottle','can','tire']){near(t);action()}
 near('bin');action();assert.equal(points,59);assert.equal(profile.salvage.can,1);assert.equal(profile.salvage.tire,1);
