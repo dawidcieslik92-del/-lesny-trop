@@ -130,6 +130,15 @@ falloff.addColorStop(0,'rgba(9,6,3,.83)');falloff.addColorStop(.38,'rgba(17,9,3,
 const shadowTex=new T.CanvasTexture(shadeTile);
 for(const o of world)if(o.type==='car')scene.add(parkedCar(o,shadowTex));
 const faceBoards=parkingProps(world,scene,cut,shadowTex);
+const litterActors=[];
+for(const [type,index,width] of [['bottle',8,.37],['tire',9,.86],['can',10,.22],['poo',13,.31],['root',14,1.46],['web',12,1.4]]){
+ const material=new T.MeshBasicMaterial({map:cut(index),alphaTest:.35,side:T.DoubleSide});
+ const geometry=new T.PlaneGeometry(1,1);
+ for(const o of world.filter(o=>o.type===type)){
+ const mesh=new T.Mesh(geometry,material);const w=width*o.size;
+ mesh.scale.set(w,w,1);mesh.position.set(o.x,height(o.x,o.z)+w*.5,-o.z);scene.add(mesh);litterActors.push({o,mesh});
+ }
+}
 function instances(geo,material,limit){
  const m=new T.InstancedMesh(geo,material,limit);m.frustumCulled=false;m.count=0;scene.add(m);return m
 }
@@ -156,7 +165,7 @@ wildlifeLoader.loadAsync(new URL('vendor.glb',manifestURL).href).then(asset=>{
   root.scale.multiplyScalar(scale);
   root.position.set(-center.x*scale,.16-bounds.min.y*scale,-.25-center.z*scale);
   root.traverse(o=>{if(o.isMesh){o.castShadow=true;o.receiveShadow=true;
-   const tint=m=>{const c=m.clone();const tint=new T.Color(type==='shop'?0x84945e:0xd9c5a0);c.onBeforeCompile=shader=>{shader.uniforms.vendorTint={value:tint};shader.fragmentShader='uniform vec3 vendorTint;\n'+shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float blueCloth=smoothstep(0.015,0.07,diffuseColor.b-diffuseColor.r)*smoothstep(0.005,0.04,diffuseColor.b-diffuseColor.g); diffuseColor.rgb=mix(diffuseColor.rgb, vendorTint * (0.35+0.65*length(diffuseColor.rgb)),blueCloth);');};return c};
+   const tint=m=>{const c=m.clone();const tint=new T.Color(type==='shop'?0x84945e:0xd9c5a0);c.onBeforeCompile=shader=>{shader.uniforms.vendorTint={value:tint};shader.fragmentShader='uniform vec3 vendorTint;\n'+shader.fragmentShader.replace('#include <map_fragment>', '#include <map_fragment>\n float chroma=max(max(diffuseColor.r,diffuseColor.g),diffuseColor.b)-min(min(diffuseColor.r,diffuseColor.g),diffuseColor.b); float blueCloth=(1.0-smoothstep(0.015,0.065,chroma))*smoothstep(0.025,0.09,length(diffuseColor.rgb))*(1.0-smoothstep(0.45,0.75,length(diffuseColor.rgb))); diffuseColor.rgb=mix(diffuseColor.rgb, vendorTint * (0.35+0.65*length(diffuseColor.rgb)),blueCloth);');};return c};
    o.material=Array.isArray(o.material)?o.material.map(tint):tint(o.material);
   }});
   anchor.add(root);const mixer=new T.AnimationMixer(root),idle=mixer.clipAction(clip),look=mixer.clipAction(asset.animations.find(a=>a.name==='look_around')||clip),wave=mixer.clipAction(asset.animations.find(a=>a.name==='wave')||clip);idle.play();vendorActors.push({anchor,type,mixer,idle,look,wave,current:idle,near:false,elapsed:0,next:8+Math.random()*5,transaction:0,arm:root.getObjectByName('forearm_R'),hand:root.getObjectByName('hand_R')});
@@ -183,7 +192,7 @@ function animatedAnimal(o,ground,dt){
  }
  actor.root.visible=true;actor.root.position.set(o.x,ground,-o.z);
  actor.root.rotation.y=-o.heading+(model.entry.yaw||0);
- const state=o.running?'run':o.walking?'walk':'idle';
+ const state=(o.running||o.until>0)?'run':o.walking?'walk':'idle';
  const clip=model.asset.animations.find(a=>a.name===model.entry.clips[state]);
  const action=actor.mixer.clipAction(clip);
  if(action!==actor.action){actor.action?.fadeOut(.15);action.reset().fadeIn(.15).play();actor.action=action}
@@ -195,12 +204,12 @@ function wildlife(x,z,time){
  for(const actor of animalActors.values())actor.root.visible=false;
  parts.count=wildShadows.count=0;
  for(const o of world){
- if(!o.animal||Math.hypot(x-o.x,z-o.z)>40)continue;
- const sn=Math.sin(o.heading),cs=Math.cos(o.heading),ground=height(o.x,o.z);
+ if((!o.animal&&o.type!=='boar')||Math.hypot(x-o.x,z-o.z)>40)continue;
+ if(o.type==='boar'&&!Number.isFinite(o.heading))o.heading=0;const sn=Math.sin(o.heading),cs=Math.cos(o.heading),ground=height(o.x,o.z);
  temp.position.set(o.x,ground+.019,-o.z);temp.rotation.set(0,0,0);temp.scale.setScalar(o.type==='deer'?1.5:1);temp.updateMatrix();
  wildShadows.setMatrixAt(wildShadows.count++,temp.matrix);
  if(animatedAnimal(o,ground,dt))continue;
- window.animalRig(o,time,([ax,ay,az],[bx,by,bz],radius,color)=>{
+ if(!o.animal)continue;window.animalRig(o,time,([ax,ay,az],[bx,by,bz],radius,color)=>{
  const f=(ax+bx)/2,l=(az+bz)/2;
  temp.position.set(o.x+f*sn+l*cs,ground+(ay+by)/2,-o.z-f*cs+l*sn);
  dir.set((bx-ax)*sn+(bz-az)*cs,by-ay,(az-bz)*-sn-(bx-ax)*cs);
@@ -234,7 +243,7 @@ function mushrooms(){
 }
 let key='',dim='';
 const frame=({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})=>{
- faceBoards(a,duel);
+ faceBoards(a,duel);for(const {o,mesh} of litterActors){mesh.visible=!o.gone&&!o.cut;mesh.rotation.y=-a;}
  if(dim!==[W,H,horizon,F].join()){if(canvas.width!==W||canvas.height!==H)r.setSize(W,H,false);dim=[W,H,horizon,F].join();camera.fov=2*Math.atan(H/2/F)*180/Math.PI;camera.near=.04;camera.far=96;camera.setViewOffset(W,H,0,H/2-horizon,W,H);camera.updateProjectionMatrix()}
  wildlife(x,z,time);if(key!==revision){mushrooms();key=revision}
  const y=height(x,z);camera.position.set(x,y+cam,-z);camera.rotation.y=-a;pano.position.set(x,y+23,-z);

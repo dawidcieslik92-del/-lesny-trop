@@ -368,7 +368,7 @@ function step(dt){
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
  $('scope').hidden=!owns('optics');let down=k=>keys[k]?1:0;
- a+=turn*dt*(zoom?.7:2.35);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
+ a+=turn*dt*(zoom?.42:1.41);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt*.6+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
  let f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-jy,s=down('KeyD')-down('KeyA')+jx;
  let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));
  let speed=(sprint?(owns('boots')?7:6):3.3)/Math.max(1,hypot(f,s))*(rain&&!owns('boots')?.8:1),mix=1-Math.exp(-dt*(rain&&!owns('boots')?2.3:19));
@@ -528,7 +528,7 @@ function render(){
  let offset=()=>0;
  if(forest)try{offset=forest({x,z,a,F,H,W,horizon,cam,rain,revision,time,duel})}catch(e){console.warn(e);forest=null;$('graphics').textContent='Las 2,5D · tryb zgodności'}if(!forest)backdrop(cam,S,C);
  for(let o of forest?things:things.concat(plant)){
- if(forest&&(parkingTypes.has(o.type)||o.type==='tree'||species[o.type]||o.animal))continue;
+ if(forest&&(parkingTypes.has(o.type)||o.type==='tree'||species[o.type]||o.animal||['boar','bottle','tire','can','poo','root','web'].includes(o.type)))continue;
  if(o.gone&&(!o.cut||forest)||Math.abs(o.x-x)>36||Math.abs(o.z-z)>36)continue;let X=o.x-x,Z=o.z-z,d=X*S+Z*C;
  if(d<.23||d>(o.animal?36:19))continue;
  if(!parkingTypes.has(o.type)&&o.type!=='tree'&&o.type!=='fir'&&behindCar(x,z,X,Z,cam))continue;
@@ -602,7 +602,7 @@ function drawMap(){
 }
 let cameraStick=null;const aim=$('aim');
 aim.onpointerdown=e=>{if(cameraStick!==null)return;cameraStick=e.pointerId;aim.setPointerCapture(cameraStick);aim.onpointermove(e)};
-aim.onpointermove=e=>{if(e.pointerId!==cameraStick)return;let r=aim.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,range=r.width*.31,m=Math.max(range,hypot(dx,dy));turn=Math.abs(dx)<4?0:dx/m;tilt=Math.abs(dy)<5?0:dy/m;$('nub').style.transform='translate('+turn*range+'px,'+tilt*range+'px)'};
+aim.onpointermove=e=>{if(e.pointerId!==cameraStick)return;let r=aim.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,range=r.width*.31,m=Math.max(range,hypot(dx,dy));const curve=v=>Math.sign(v)*Math.pow(Math.max(0,(Math.abs(v)-.18)/.82),1.6);turn=curve(dx/m);tilt=curve(dy/m);$('nub').style.transform='translate('+turn*range+'px,'+tilt*range+'px)'};
 aim.onlostpointercapture=aim.onpointerup=aim.onpointercancel=e=>{if(cameraStick!==e.pointerId)return;cameraStick=null;turn=tilt=0;$('nub').style.transform='none'};
 let drag=null,lastX,lastY;
 c.onpointerdown=e=>{if(e.pointerType!=='mouse')return;drag=e.pointerId;lastX=e.clientX;lastY=e.clientY;c.setPointerCapture(drag)};
