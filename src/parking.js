@@ -90,6 +90,11 @@ function timberStall(anchor,t){
  for(const x of [-w/2,w/2])box(x,h/2,-d*.15,.1,h,d*.7,wood);
  box(0,.5,d/2-.12,w-.25,1,.13,wood);
  box(0,1.04,d/2-.12,w-.1,.13,.48,dark);
+ const register=new T.MeshStandardMaterial({color:0x303536,roughness:.65});
+ const screen=new T.MeshStandardMaterial({color:0x83a59b,roughness:.45});
+ box(w*.25,1.18,d/2-.16,.34,.15,.28,register);
+ box(w*.25,1.32,d/2-.22,.27,.15,.065,register,-.2);
+ box(w*.25,1.32,d/2-.18,.21,.10,.018,screen,-.2);
  const pitch=.29,half=d/2+.24;
  for(const s of [-1,1])box(0,h+.16+half*Math.tan(pitch)/2,s*half/2,w+.42,.12,half/Math.cos(pitch),roof,s*pitch);
  const tile=document.createElement('canvas');tile.width=512;tile.height=128;
