@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict'),app=require('./lan.cjs')()
+app.listen(0,'127.0.0.1',async()=>{
+try{
+const url='http://127.0.0.1:'+app.address().port
+assert((await (await fetch(url)).text()).includes('window.localRace=true'))
+const post=async data=>fetch(url+'/match',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)})
+const A=await (await post({op:'new'})).json()
+assert((await (await post({...A,op:'poll'})).json()).wait)
+const B=await (await post({op:'join',id:A.id})).json()
+assert.equal((await post({op:'join',id:A.id})).status,409)
+assert.equal((await post({op:'poll',id:A.id})).status,403)
+await new Promise(r=>setTimeout(r,1300))
+let poll=async (player,score,end)=> (await post({...player,op:'poll',score,end})).json()
+await poll(A,12,false);assert.equal((await poll(B,25,true)).points,12)
+let last=await poll(A,20,true);assert(last.end);assert.equal(last.points,25);assert.equal((await poll(B,88,true)).points,20)
+console.log('LAN OK')
+}finally{app.close()}})
