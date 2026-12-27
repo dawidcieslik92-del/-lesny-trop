@@ -26,6 +26,7 @@ for(let t of ['bottle','can','tire']){near(t);action()}
 near('bin');action();assert.equal(points,59);
 assert.equal(profile.money,50);x=2.8;z=-3.6;assert.equal(buy("knife"),true);x=z=0;assert.equal(profile.money,5);near("cap");action();near("shop");action();assert.equal(profile.money,18);near("fly");action();assert.equal(profile.money,13);assert.equal(profile.xp,50);assert.equal(goods.length,0);assert(!buy("basket"));
 for(let i=0;i<11;i++){near('cap');action()}assert.equal(goods.length,10);assert(!target);
+$('bag').onclick();assert.equal($('panel').className,'inventory');assert.match($('inventory').innerHTML,/Borowik szlachetny/);assert.match($('inventory').innerHTML,/Nożyk<small>Założono/);$('panel').onclose();assert.equal($('panel').className,'');
 near('poo');assert.equal($('say').textContent,'nosz k*rwa mać');
 near('web');assert(web>time);near('mos');assert(blocked>time);time+=4;
 R=()=>.1;near('root');assert.equal(goods.length,6);assert.equal(things.length,5);

@@ -1,6 +1,6 @@
 // Local two-player rooms. Run only on a trusted network.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{randomUUID,randomInt}=require('node:crypto')
-const rooms=new Map(),dir=path.join(__dirname,'dist'),files=fs.readdirSync(dir).filter(s=>/\.(js|html|webp|txt)$/.test(s))
+const rooms=new Map(),dir=path.join(__dirname,'dist'),files=fs.readdirSync(dir).filter(s=>/\.(js|html|webp|txt|css)$/.test(s))
 function server(){return http.createServer(async(req,res)=>{
  const send=(obj,code=200)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
  if(req.method==='GET'){
@@ -8,7 +8,7 @@ function server(){return http.createServer(async(req,res)=>{
   if(!files.includes(name))return send({},404)
   let raw=fs.readFileSync(path.join(dir,name))
   if(name==='index.html')raw=raw.toString().replace('<script src="forest.js">','<script>window.localRace=true</script><script src="forest.js">')
-  res.setHeader('Content-Type',({'html':'text/html; charset=utf-8','js':'text/javascript','webp':'image/webp','txt':'text/plain'})[name.split('.').pop()]);return res.end(raw)
+  res.setHeader('Content-Type',({'html':'text/html; charset=utf-8','css':'text/css','js':'text/javascript','webp':'image/webp','txt':'text/plain'})[name.split('.').pop()]);return res.end(raw)
  }
  if(req.method!=='POST'||req.url!=='/match'||req.headers['content-type']!=='application/json'||(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host))return send({},403)
  try{

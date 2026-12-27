@@ -9,6 +9,8 @@ Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech
 - Podgląd prywatny właściciela działa też bez instalacji pod adresem https://lesny-trop-grzybobranie.awareember128.chatgpt.site
 - Telefon obsługuje dwa drążki. Lewy porusza postacią, prawy obraca kamerę i pozwala spojrzeć pod nogi. Dotknięcie lasu nie steruje kamerą. Na komputerze użyj WASD, strzałek w lewo i prawo lub przeciągania myszą, E do akcji, Shift do biegu i P do menu. Menu zatrzymuje tylko rundę solo.
 
+Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać zajęte miejsca. W środku są zbiory według gatunku, znalezione odpady, stan wyposażenia i prowiant. Przycisk z trzema kreskami otwiera menu gry.
+
 ## Rozwój
 
 Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, lupa ostrzega przed niejadalnymi okazami, a repelent skraca drapanie. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
@@ -27,6 +29,7 @@ Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Pierwszy gracz tworz
 
 Tryb WebGL 2 zawiera teren proceduralny, pnie i grzyby przestrzenne, światło kierunkowe i mgłę. Część obiektów i roślinności to płaskie obrazy. Gdy WebGL 2 jest niedostępne, uruchamia się wariant zgodności. Bieżący tryb sprawdzisz w Menu → Jak grać.
 
+- Interfejs korzysta z Tabler Icons 3.31.0 (MIT) i Barlow Semi Condensed z Fontsource 6.0.1 (OFL). Pliki osadzone w dist/assets.css działają lokalnie. Układ opisuje dist/hud.css.
 - Three.js 0.180.0 i simplex-noise 4.0.3 do grafiki i terenu. PeerJS 1.5.5 do połączeń. Licencje w dist/NOTICE.txt.
 - Poly Haven, CC0, tekstury zmniejszone do WebP z 1K JPG. https://polyhaven.com/a/forest_ground_05 i https://polyhaven.com/a/pine_bark (kolor i normalne OpenGL) oraz https://polyhaven.com/a/forest_leaves_03 (kolor). https://polyhaven.com/license
 - Panorama, atlas i tekstury z wersji 0.2 powstały na potrzeby projektu z użyciem generatora obrazów.
