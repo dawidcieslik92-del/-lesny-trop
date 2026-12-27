@@ -5,6 +5,7 @@ vm.runInNewContext(script+`
 aim.onpointerdown({pointerId:1,clientX:80,clientY:50});assert(turn>0);aim.onpointermove({pointerId:1,clientX:10,clientY:50});assert(turn<0);aim.onpointerup({pointerId:1});assert.equal(turn,0);c.onpointerdown({pointerType:"touch",pointerId:2});c.onpointermove({pointerType:"touch",pointerId:2,clientX:100});assert.equal(a,0);
 drawMap();mapBtn.onclick();assert.equal(mapMode,1);drawMap();mapBtn.onclick();assert.equal(mapMode,0);
 const mushrooms=things.filter(o=>species[o.type]);
+ready=true;startBot();assert(duel&&bot);moveBot(15);assert(other===0&&bot.bag.length>0);moveBot(240);assert(finished&&other>0&&rivals[0][0]==="Bot");assert.equal(mushrooms.filter(o=>!o.gone).length,120);bot=null;duel=active=finished=ready=false;other=0;rivals=[];
 assert.equal(mushrooms.length,188);
 assert(mushrooms.every(o=>o.z>forestEdge&&o.grams>0&&o.size===bodyScale(o.grams)));
 assert(things.some(o=>o.type==='car'&&o.z<forestEdge));
@@ -42,5 +43,5 @@ x=2.8;z=-3.6;profile.money=250;assert(!buy("basket"));assert(buy("tote"));assert
 profile.money=320;assert(!buy('ranger'));profile.salvage.can++;assert(buy('ranger'));assert.equal(blade(),'ranger');assert.equal(profile.salvage.tire,0);
 assert(buy('optics'));gesture=null;let focal=F;toggleScope();assert.equal(F,3*focal);toggleScope();assert.equal(F,focal);assert(equip('basic'));assert.equal(blade(),'basic');assert(equip('knife'));animateUse('pick','cap');assert.equal(gesture.knife,'knife');
 time=40;step(.01);assert(rain);clock=.001;step(.01);assert(ended);
-`,{assert,Image:class {},innerWidth:390,innerHeight:840,requestAnimationFrame(){},document:{getElementById:id=>els[id]??={style:{},setPointerCapture(){},getBoundingClientRect:()=>({width:100,height:100,left:0,top:0}),replaceChildren(){},append(){},getContext:()=>ctx,showModal(){}},createElement:()=>({getContext:()=>ctx})}})
+`,{assert,Image:class {},innerWidth:390,innerHeight:840,requestAnimationFrame(){},document:{getElementById:id=>els[id]??={style:{},setPointerCapture(){},getBoundingClientRect:()=>({width:100,height:100,left:0,top:0}),replaceChildren(){},append(){},getContext:()=>ctx,showModal(){},close(){}},createElement:()=>({getContext:()=>ctx})}})
 console.log('OK')

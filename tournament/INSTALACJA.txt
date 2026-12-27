@@ -1,4 +1,4 @@
-Leśny Trop 0.6 • turnieje testowe dla znajomych
+Leśny Trop 0.6.1 • turnieje testowe dla znajomych
 
 1. Przygotuj osobny katalog strony z HTTPS na jednym serwerze PHP 8.1 lub nowszym. Użyj osobnej subdomeny i ogranicz dostęp do grupy testerów. Zachowaj osobne pliki i uprawnienia względem WordPressa.
 2. Przenieś zawartość katalogu turniej do katalogu tej subdomeny. PHP musi wykonywać api.php oraz mieć dostęp do zapisu, flock i rename w prywatnym katalogu tymczasowym poza stroną. Można wskazać osobny pusty katalog zmienną środowiskową TROP_DATA. Nie współdziel go z innym programem. Wyłącz cache odpowiedzi api.php.

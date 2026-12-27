@@ -1,5 +1,6 @@
-# Leśny Trop 0.6.0
+# Leśny Trop 0.6.1
 
+[Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza przy pierwszym kroku. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
 ## Start
@@ -21,7 +22,7 @@ Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki 
 
 ## Pojedynek
 
-Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Pierwszy gracz tworzy pokój i podaje drugiemu sześciocyfrowy kod. Drugi wpisuje go i wybiera Dołącz. Obaj używają tej samej wersji i trybu połączenia. Wynik widać na żywo. Każdy ma identyczną mapę, osobne zbiory i podstawowy sprzęt. Zamiast czasu dzik i pszczoły odbierają punkty. Po meczu wróć do solo przez Nową rundę.
+Przed pierwszym krokiem wejdź w Menu → Pojedynek 1 na 1. Wybierz Bot, aby grać bez połączenia z drugim urządzeniem, albo Gracz, żeby otworzyć pokój. Pierwszy gracz tworzy pokój i podaje drugiemu sześciocyfrowy kod. Drugi wpisuje go i wybiera Dołącz. Obaj używają tej samej wersji i trybu połączenia. Wynik widać na żywo. Każdy ma identyczną mapę, osobne zbiory i podstawowy sprzęt. Zamiast czasu dzik i pszczoły odbierają punkty. Po meczu wróć do solo przez Nową rundę.
 
 - Serwer domowy łączy graczy przez Wi-Fi bez zewnętrznej sygnalizacji. Adres z terminala działa w tej samej sieci. Sieci gościnne mogą blokować połączenia między urządzeniami.
 - Poza serwerem domowym gra oferuje eksperymentalne WebRTC przez PeerJS Cloud i STUN. Połączenie jest nawiązywane dopiero po utworzeniu pokoju lub dołączeniu. Udostępniaj kod wyłącznie znajomemu. Obie osoby otwierają ten sam link. Brak własnego TURN, więc część sieci może blokować zestawienie połączenia.

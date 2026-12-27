@@ -1,0 +1,22 @@
+# Leśny Trop 0.6.1 • 27 grudnia 2026
+
+Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, gałąź main. Osobny projekt od Pogranicza i od.nowa. Przed zmianami porównaj ten dokument z ostatnimi commitami, zachowaj zmiany użytkownika, po testach aktualizuj dokument i zapisuj na GitHub. Kierunek zaakceptowany do pierwszych prób, Dawid chce teraz grać i zgłaszać poprawki. Oryginalna polska gra FPP o grzybobraniu, realizm lasu, bez kopiowania cudzej gry.
+
+## Gdzie grać i co wdrażać
+
+- Adres dla znajomych https://lesny-trop-grzybobranie.awareember128.chatgpt.site . Użytkownik zaakceptował dostęp dla każdego z linkiem. To osobne wdrożenie katalogu dist na ChatGPT Sites. Commit na GitHub sam nie publikuje zmian. Zweryfikuj aktualny dostęp i wdrożenie po zmianach. Bez własnej domeny i bez kont graczy. Postęp solo w localStorage trop3.
+- Przed pierwszym krokiem otwórz menu i Pojedynek 1 na 1. Bot rusza od razu. Gracz otwiera tworzenie pokoju i dołączanie przez 6 cyfr. Klient online używa PeerJS i STUN bez TURN. W sieci lokalnej można użyć node lan.cjs. W pojedynku 4 minuty, podstawowe wyposażenie, osobne zbiory na identycznej mapie, dla ludzi wymiana wyników bez pozycji. Bot ma własną kopię jadalnych okazów, znacznik GPS i worek 10 sztuk. Idzie do najbliższego okazu i sprzedaje w skupie. Nie symuluje jeszcze kolizji, kondycji ani zagrożeń. Nie zastępuje człowieka automatycznie.
+- Osobny build PHP do zamkniętych prób 2–8 osób. Brak wdrożenia na Getspace. Zgłoszenie 9921352 potwierdza możliwość subdomeny. Sprawdzić aktualne HTTPS, PHP 8.1+, blokowanie plików i ograniczenia ruchu. Nie zmieniaj strony gabinetu. Użyj tournament/INSTALACJA.txt i po teście usuń sprawdz.php. Kod lub lista pokoi, limit i start przez gospodarza. Tryby liczby, utargu, różnorodności, sprzątania i wyścigu do 250/500/1000/1500 g zadanego gatunku. Serwer generuje mapę na start, wspólne zbiory i pozycje rywali na GPS. Biom losowy, liściasty, iglasty lub mieszany. 100–188 grzybów zależnie od ustawień. Brak stałych kont, powrotu po rozłączeniu i pełnej kontroli ruchu. Przed otwartymi zawodami dodać limity prób kodu i testy obciążenia.
+
+## Stan gry
+
+- Start na parkingu. Solo 120 grzybów tylko w lesie, w tym trujące i złoty borowik, rozstaw co najmniej 8 m. Masa skaluje model, cena za sztukę. Po cięciu znika cień i zostaje trzon. Atlas fikcyjny. Śmieci w osobnym worku. Odzysk z pojemnika przy skupie odblokowuje zakup noża leśnika.
+- Sklep przy skupie, poziomy i monety, pojemność 10/18/28/46, prowiant, lornetka 3× pod L, ekwipunek kafelkowy z sylwetką. Ostrze wybierane w plecaku jest widoczne w animacji. GPS w telefonie M, plecak B, menu P. Dwa drążki na ekranach dotykowych. Ruch, picie, cięcie, stopy, telefon i sprzedaż z dzwonkiem. Pajęczyny, odchody, dzik, pszczoły, komary, korzenie, deszcz, głód i pragnienie. Uciekające zwierzęta są symulowane lokalnie.
+- dist/index.html zawiera logikę i HUD. src/forest.js buduje się do dist/forest.js. dist/hiker.js, trail.js, wildlife.js i style edytuj bezpośrednio. Grafika mieszana WebGL 2, tekstury i obrazy 2D, awaryjne Canvas. Źródła i licencje w dist/NOTICE.txt. Serwer PHP w tournament. Nie edytuj generowanego build/turniej.
+- Testy i budowa według README. Wykonano npm test, test UI turnieju, PHP z wieloma procesami i 5 trybami, lokalne próby przeglądarkowe WebGL, telefonu i bota. Test bota ze skróconym zegarem dał 194 pkt. Nie potwierdzono połączenia dwóch niezależnych sieci mobilnych.
+
+## Następne kroki
+
+1. Zebrać uwagi Dawida po rozgrywce, sprawdzić płynność i sterowanie na fizycznym iPhonie oraz zestawienie pokoju Wi-Fi ↔ LTE. Priorytetem jest naturalne światło, skala i spójność lasu, grzybów i postaci.
+2. Przetestować pełny turniej na osobnym adresie HTTPS po ustaleniu hostingu. Dążyć do jednej wersji z wyborem trybu i wspólną mapą dla ludzi. Sprawdzić synchronizację pozycji, widoczność rywali i rozłączenia.
+3. Po testach dostroić trudność bota, uwzględnić przeszkody, zmęczenie i błędy rozpoznawania. Nie zmieniać prywatności GitHub ani nie kupować domeny.

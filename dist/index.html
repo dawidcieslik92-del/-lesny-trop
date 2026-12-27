@@ -14,9 +14,10 @@
 <dialog id="panel" aria-labelledby="title"><button class="ic-x" id="closeBag" aria-label="Zamknij plecak"></button><h1 id="title"></h1><section id="inventory"></section><p id="summary"></p><p id="versus"></p><button id="resume">Wróć do lasu</button>
 <details id="provisions"><summary>Prowiant</summary><p id="statusFood"></p><div id="pack"></div><p>Głód i pragnienie przyspieszają zmęczenie i spowalniają odpoczynek. Po wyczerpaniu wrócisz do biegu przy 25% kondycji.</p></details>
 <details id="shopTab"><summary>Sklep i wyposażenie</summary><p id="notice"></p><div id="wares"></div></details>
-<details id="match"><summary>Pojedynek 1 na 1</summary><p>Przed pierwszym krokiem załóż pokój lub wpisz kod znajomego. Start po połączeniu. Każdy ma własne zbiory na tej samej mapie, 4 minuty i sprzęt podstawowy. Liczy się wynik. Menu nie zatrzymuje pojedynku.</p>
-<p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza. Graj ze znajomymi.</p>
-<button id="host">Utwórz pokój</button> <input id="code" placeholder="Kod pokoju" maxlength="6" aria-label="Kod pokoju"> <button id="join">Dołącz</button><p id="room"></p></details>
+<details id="match"><summary>Pojedynek 1 na 1</summary><p>Wybierz przeciwnika przed pierwszym krokiem. Każdy ma własne zbiory na tej samej mapie, 4 minuty i sprzęt podstawowy. Liczy się wynik. Menu nie zatrzymuje pojedynku.</p>
+<button id="botPlay">Bot · zacznij od razu</button> <button id="human" aria-expanded="false">Gracz · kod pokoju</button>
+<section id="online" hidden><p>Załóż pokój lub wpisz kod znajomego. Start po połączeniu.</p><p id="privacy">Gra online używa PeerJS Cloud i połączenia bezpośredniego. Adres sieciowy może być widoczny dla drugiego gracza. Graj ze znajomymi.</p>
+<button id="host">Utwórz pokój</button> <input id="code" placeholder="Kod pokoju" maxlength="6" aria-label="Kod pokoju"> <button id="join">Dołącz</button></section><p id="room"></p></details>
 <details><summary>Atlas i ceny</summary><p>Umowne gatunki i wygląd wyłącznie na potrzeby gry. Nie używaj tego atlasu do oceny prawdziwych grzybów.</p><div id="atlas"></div></details>
 <details><summary>Jak grać</summary><p>Plecak otworzysz ikoną przy kompasie lub klawiszem B. Na parkingu znajdziesz skup, sklep i pojemnik na odpady. Oddaj puszki, opony i butelki, żeby zdobyć materiały. Ulepszenia ubioru zakładają się automatycznie. Nóż wybierzesz w plecaku. Gdy spada zdrowie, szybciej się męczysz. Kanapka przywraca 25 zdrowia. Po zakupie lornetki użyj ikony 3× lub klawisza L. W solo zaczynasz z workiem na 10 okazów. Podejdź do drewnianego sklepiku obok skupu i wybierz Sklepik lub dotknij salda. Poza sklepem możesz oglądać ceny. Przeciągnij myszą w dół, naciśnij Page Down lub wychyl prawy drążek w dół, żeby zobaczyć buty.</p><p>Dotknij GPS lub naciśnij M, żeby wyjąć lub schować telefon. Czas wyprawy biegnie dalej. Turkusowa strzałka pokazuje Twoją pozycję i kierunek patrzenia. Flaga oznacza start, złoty kwadrat to skup. Północ jest zawsze u góry.</p><p>Lewy drążek odpowiada za ruch, prawy za obrót i patrzenie pod nogi. Podejdź do grzyba i sprawdź nazwę nad przyciskiem. Strzałka prowadzi do skupu. Śmieci wrzucaj do pojemnika obok straganu. Od dzika i pszczół uciekaj biegiem.</p><p>Sprzedaż daje monety, punkty i doświadczenie (PD). Każde 100 PD to kolejny poziom. Niejadalny okaz od razu odbiera 10 PD, do 5 monet i 5 pkt. Postęp solo pozostaje w tej przeglądarce.</p><small id="graphics"></small><p>Ikony Game-icons.net na licencji CC BY 3.0 · Delapouite, Lorc, Skoll, Guard13007, sbed. <a href="NOTICE.txt" target="_blank">Licencje</a></p></details>
 <button id="sfx">Kasa wł.</button> <button id="sound">Głos</button> <button id="reset">Nowa runda</button></dialog>
@@ -150,14 +151,45 @@ function summary(){
  $(shop?'wares':'pack').append(b)
  }});
  $('atlas').innerHTML=Object.values(species).map(([name,v])=>'<p>'+name+' · '+(v>0?v+' monet':['fly','pale'].includes(Object.keys(species).find(t=>names[t]===name))?'trujący w grze':'niejadalny w grze')+'</p>').join('');
- if($('join'))$('join').disabled=$('host').disabled=active||!!peer||!ready;
+ if($('join'))$('botPlay').disabled=$('human').disabled=$('join').disabled=$('host').disabled=active||!!peer||!ready;
  if(active&&!duel&&$('room'))$('room').textContent='Zacznij nową rundę, aby rozegrać pojedynek.'
 }
+let bot=null;
+function startBot(){
+ if(!ready||active||peer||duel)return;
+ bot={x:0,z:0,elapsed:0,wait:2,bag:[],target:null,
+  pool:things.filter(o=>!o.gone&&value[o.type]>0).map(({x,z,type})=>({x,z,type}))};
+ beginDuel();rivals=[['Bot',0,0]];result()
+}
+// Symulacja na zegarze meczu, także po powrocie z nieaktywnej karty.
+function moveBot(now){
+ const b=bot,speed=2.35;
+ while(b.elapsed<now){
+  if(b.wait>0){const t=Math.min(now-b.elapsed,b.wait);b.wait-=t;b.elapsed+=t;continue}
+  if(!b.target){
+   const distance=o=>hypot(o.x-b.x,o.z-b.z);
+   b.pool.sort((a,c)=>distance(a)-distance(c));
+   const next=b.pool[0],home={x:0,z:-4};
+   if(b.bag.length>=10||!next||240-b.elapsed<distance(home)/speed+16){
+    if(!b.bag.length){b.elapsed=now;break}
+    b.target=home
+   }else b.target=b.pool.shift()
+  }
+  const o=b.target,dx=o.x-b.x,dz=o.z-b.z,d=hypot(dx,dz),left=now-b.elapsed;
+  if(d>speed*left){b.x+=dx*speed*left/d;b.z+=dz*speed*left/d;b.elapsed=now;break}
+  b.x=o.x;b.z=o.z;b.elapsed+=d/speed;b.target=null;
+  if(o.type){b.bag.push(o.type);b.wait=3}
+  else{other+=b.bag.reduce((sum,k)=>sum+value[k],0);b.bag=[];b.wait=2;result()}
+ }
+ rivals=[['Bot',b.x,b.z]];finished=now>=240
+}
+$('botPlay').onclick=startBot;
+$('human').onclick=()=>{$('online').hidden=false;$('human').setAttribute('aria-expanded','true')};
 function beginDuel(){
  if(active||duel)return;if(zoom)toggleScope();duel=active=true;profile=fresh();deadline=Date.now()+240000;keys={};$('panel').close()
 }
 function result(){
- $('versus').textContent=(finished&&ended?(points===other?'Remis':points>other?'Wygrana':'Przegrana'):'Ty i rywal')+' · '+points+' : '+other
+ $('versus').textContent=(finished&&ended?(points===other?'Remis':points>other?'Wygrana':'Przegrana') :bot?'Ty i bot':'Ty i rywal')+' · '+points+' : '+other+(bot&&ended?' · Bot':'')
 }
 function message(m){
  if(!m||typeof m!=='object')return;
@@ -331,7 +363,7 @@ function action(){
  revision++;target=null}
 $('action').onclick=action;
 function step(dt){
- if(active){time+=dt;clock=duel?Math.max(0,(deadline-Date.now())/1000):clock-dt;if(duel){time=240-clock;sync()}}
+ if(active){time+=dt;clock=duel?Math.max(0,(deadline-Date.now())/1000):clock-dt;if(duel){time=240-clock;if(bot)moveBot(time);else sync()}}
  if(clock<=0){ended=true;if(duel){sync(true);if(link||finished)result()}$('title').textContent='Koniec wyprawy';summary();$('resume').hidden=true;$('reset').textContent='Zagraj ponownie';if(!$('panel').open)$('panel').showModal();return}
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
@@ -376,7 +408,7 @@ function step(dt){
  $('home').textContent=arrow+' Skup · '+Math.round(hypot(x,z+4))+' m'+(rain?' · 🌧 Ślisko':'');
  $('load').textContent=goods.length+'/'+cap();$('points').textContent=points+' pkt';
  $('score').textContent=Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');
- $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+' Rywal':blocked>time?'Chwila przerwy…':z<forestEdge?'Parking · wejdź na szlak':Math.abs(x)>71||z>152?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
+ $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+(bot?' Bot':' Rywal'):blocked>time?'Chwila przerwy…':z<forestEdge?'Parking · wejdź na szlak':Math.abs(x)>71||z>152?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
  $('action').disabled=!target||blocked>time;
  const focus=target?.type;
  const actionIcon='ic-'+({shop:'coins',store:'shopping-cart',bin:'trash'}[focus]||(names[focus]&&!species[focus]?'hand-grab':'mushroom'));
@@ -416,7 +448,7 @@ function loadArt(){
  $('goal').textContent='Wczytywanie lasu…';
  Promise.all(['soil','forest','trees','objects','car','fungi','canopy'].map(key=>new Promise((resolve,reject)=>{
  const im=art[key]=new Image();im.onload=resolve;im.onerror=reject;im.src=key+'.webp'
- }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');art.gravel=gravelTexture();gravel=g.createPattern(art.gravel,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
+ }))).then(async()=>{pattern=g.createPattern(art.soil,'repeat');art.gravel=gravelTexture();gravel=g.createPattern(art.gravel,'repeat');try{if(location.protocol!=='file:'&&$('gl').getContext('webgl2'))forest=await window.makeForest($('gl'),things,plant,art,boxes,species,worldSeed,woodland)}catch(e){console.warn(e)} $('graphics').textContent=forest?'Las 3D · WebGL 2':'Las 2,5D · tryb zgodności';ready=true;if($('panel').open)summary()}).catch(()=>{$('goal').textContent='Nie udało się wczytać lasu. Odśwież stronę.'})
 }
 function growPlants(){
 for(let j=0;j<9800;j++){
