@@ -1,6 +1,6 @@
 {
   "name": "lesny-trop",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "private": true,
   "type": "module",
   "scripts": {
@@ -18,4 +18,5 @@
     "esbuild": "0.25.9"
   }
 }
+
 

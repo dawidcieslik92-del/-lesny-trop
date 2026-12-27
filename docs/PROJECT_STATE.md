@@ -1,4 +1,10 @@
-# Leśny Trop 0.7.1 • 27 grudnia 2026
+# Leśny Trop 0.8.0 • 28 grudnia 2026
+
+## Aktualizacja 0.8.0
+- Ekwipunek podzielony na zakładki: Wyposażenie (ubranie i sprzęt), Noże, Prowiant, Zbiory, Odpady, Materiały. Ilustracje rzeczywistych typów przedmiotów, wspólny atlas items.webp oraz dotychczasowe tekstury grzybów i odpadów. Sklep ma osobne grupy i analogiczne ilustracje.
+- Widoczny przycisk Widok 1× / Lornetka 3× / Odsuń 1×. Otwarcie okna, Escape podczas zoomu i zmiana orientacji wyłączają przybliżenie. Zabezpieczono gesty przeglądarki również w oknach; istniejące powiększenie Safari można wyłączyć gestem lub ustawieniem 100%.
+- PWA: manifest, oryginalna ikona, tryb standalone, service worker z sieciowym pierwszeństwem oraz instrukcja dodawania ikony na iOS i Androidzie. Pamięć lokalna może być odrębna pomiędzy Safari i aplikacją na ekranie początkowym. Nie ma jeszcze kont ani synchronizacji chmurowej.
+- Test fizycznego iPhone'a i faktyczne dodanie do jego ekranu początkowego pozostają do wykonania przez użytkownika.
 
 ## Aktualizacja 0.7.1
 - Repelent wycofany ze sklepu i ekwipunku, ponieważ owady są wyłączone. Dawne zakupy mają automatyczny jednorazowy zwrot 120 monet przy wczytaniu lokalnego profilu; miejsce w ekwipunku zajmuje istniejąca lornetka.
@@ -52,5 +58,6 @@ Wszystkie zwierzęta, nie tylko dzik, muszą otrzymać pełne modele 3D w trybie
 ## Kryteria importu gotowych bibliotek
 
 Gotowe darmowe biblioteki są podstawową metodą budowy całego świata. Każde zwierzę musi mieć animowany model 3D, naturalne proporcje, idle/walk/run oraz attack dla agresywnych gatunków. Statyczne modele nie są docelowe. Quaternius Ultimate Animated Animal Pack (https://poly.pizza/bundle/Animated-Animal-Pack-ILAPXeUYiS) potwierdzony CC0, glTF, lis i jeleń, ponad 12 animacji; rezerwowy ze względu na stylizację. Forest Boar Indie Forge ma tylko idle/head-turn, nie spełnia wymagań. Nie publikować zamienników bez testu wizualnego i animacji.
+
 
 

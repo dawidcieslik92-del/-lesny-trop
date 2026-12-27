@@ -1,4 +1,4 @@
-# Leśny Trop 0.7.1
+# Leśny Trop 0.8.0
 
 [Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza po wyborze trybu wyprawy. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
@@ -10,7 +10,9 @@ Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech
 - Gra dla każdego z linkiem działa też bez instalacji pod adresem https://dawidcieslik92-del.github.io/-lesny-trop/
 - Telefon obsługuje dwa drążki. Lewy porusza postacią, prawy obraca kamerę i pozwala spojrzeć pod nogi. Dotknięcie lasu nie steruje kamerą. Na komputerze użyj WASD, strzałek w lewo i prawo lub przeciągania myszą, E do akcji, Shift do biegu i P do menu. Menu zatrzymuje tylko rundę solo.
 
-Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać zajęte miejsca. W środku są zbiory według gatunku, znalezione odpady, stan wyposażenia i prowiant. Przycisk z trzema kreskami otwiera menu gry.
+Na iPhonie otwórz adres gry w Safari, wybierz Udostępnij → Dodaj do ekranu początkowego i zatwierdź. Na Androidzie użyj opcji instalacji Chrome. Gra uruchomi się z ikony jako PWA, bez App Store.
+
+Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać zajęte miejsca. Plecak ma wydzielone zakładki Wyposażenie, Noże, Prowiant, Zbiory, Odpady i Materiały, z realistycznymi ilustracjami. Przycisk widoku pod GPS umożliwia powrót z lornetki 3× do 1×; w ustawieniach można zresetować widok. Przycisk z trzema kreskami otwiera menu gry.
 
 ## Rozwój
 
@@ -59,5 +61,6 @@ sleep 1
 node tournament/test.cjs
 kill -- -$pid
 ```
+
 
 

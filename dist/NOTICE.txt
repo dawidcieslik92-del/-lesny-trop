@@ -339,3 +339,6 @@ NippleJS v0.10.2 — https://github.com/yoannmoinet/nipplejs/tree/v0.10.2 (MIT)
 Wild Boar (animated) — Mint, https://mint.gg/free-3d-models/wild-boar — CC0 1.0; generated model, downloaded moving pack.
 Casual Walker v1 LOD1 — Tevy, https://tevy.dev/models/casual-walker — CC0 1.0.
 Basis Universal texture transcoder — Apache-2.0; see animals/basis/README.md.
+
+
+items.webp (16 ilustracji wyposażenia) i app-icon-*.png — oryginalne grafiki wygenerowane dla Leśnego Tropu.

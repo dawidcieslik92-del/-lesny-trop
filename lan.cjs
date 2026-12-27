@@ -1,6 +1,6 @@
 // Local two-player rooms. Run only on a trusted network.
 const http=require('node:http'),fs=require('node:fs'),path=require('node:path'),os=require('node:os'),{randomUUID,randomInt}=require('node:crypto')
-const rooms=new Map(),dir=path.join(__dirname,'dist'),files=fs.readdirSync(dir,{recursive:true}).map(s=>s.split(path.sep).join('/')).filter(s=>/\.(js|html|webp|txt|css|json|glb|wasm)$/.test(s))
+const rooms=new Map(),dir=path.join(__dirname,'dist'),files=fs.readdirSync(dir,{recursive:true}).map(s=>s.split(path.sep).join('/')).filter(s=>/\.(js|html|webp|png|txt|css|json|glb|wasm|webmanifest)$/.test(s))
 function server(){return http.createServer(async(req,res)=>{
  const send=(obj,code=200)=>{res.writeHead(code,{'Content-Type':'application/json','Cache-Control':'no-store'});res.end(JSON.stringify(obj))}
  if(req.method==='GET'){
@@ -8,7 +8,7 @@ function server(){return http.createServer(async(req,res)=>{
   if(!files.includes(name))return send({},404)
   let raw=fs.readFileSync(path.join(dir,name))
   if(name==='index.html')raw=raw.toString().replace('<script src="forest.js">','<script>window.localRace=true</script><script src="forest.js">')
-  res.setHeader('Content-Type',({'html':'text/html; charset=utf-8','css':'text/css','js':'text/javascript','webp':'image/webp','txt':'text/plain','json':'application/json','glb':'model/gltf-binary','wasm':'application/wasm'})[name.split('.').pop()]);return res.end(raw)
+  res.setHeader('Content-Type',({'html':'text/html; charset=utf-8','css':'text/css','js':'text/javascript','webp':'image/webp','png':'image/png','webmanifest':'application/manifest+json','txt':'text/plain','json':'application/json','glb':'model/gltf-binary','wasm':'application/wasm'})[name.split('.').pop()]);return res.end(raw)
  }
  if(req.method!=='POST'||req.url!=='/match'||req.headers['content-type']!=='application/json'||(req.headers.origin&&req.headers.origin!=='http://'+req.headers.host))return send({},403)
  try{
@@ -38,4 +38,5 @@ if(require.main===module){
  server().listen(8080,'0.0.0.0',()=>{for(const iface of Object.values(os.networkInterfaces()))for(const ip of iface)if(ip.family==='IPv4'&&!ip.internal)console.log('Leśny Trop   http://'+ip.address+':8080/')})
 }
 module.exports=server
+
 
