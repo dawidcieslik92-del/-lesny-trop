@@ -1,7 +1,14 @@
 const assert=require('node:assert/strict'),vm=require('node:vm');
 const script=require('fs').readFileSync('dist/index.html','utf8').split('<script>')[1].split('</script>')[0];
 let ctx=new Proxy({},{get:()=>()=>ctx}),els={};
+const storage=new Map([['trop3',JSON.stringify({money:17,xp:300,gear:['spray','knife']})]]);
+const localStorage={getItem:k=>storage.get(k)??null,setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)};
 vm.runInNewContext(script+`
+assert.equal(profile.money,137);assert(!owns('spray'));assert(owns('knife'));
+assert.equal(JSON.parse(localStorage.getItem('trop3')).money,137);
+assert(!JSON.parse(localStorage.getItem('trop3')).gear.includes('spray'));
+assert(!refundRetiredSpray(profile));assert.equal(profile.money,137);
+assert(!gear.some(row=>row[0]==='spray'));assert(!slots.some(row=>row[0]==='spray'));assert(slots.some(row=>row[0]==='optics'));
 assert.equal(view,'main');assert($('panel').open);assert($('shopTab').hidden);assert($('closeBag').hidden);
 assert.deepEqual(stickResponse(.1,0,true),[0,0]);assert(stickResponse(.5,0,true)[0]>0);assert(stickResponse(.5,0,true)[0]<.3);assert(stickResponse(-1,0,true)[0]<0);assert(Math.abs(stickResponse(1,1,false)[0])<1);
 showMatch(true);assert.equal(view,'match');assert(!$('online').hidden);closePanel();assert.equal(view,'main');
@@ -42,9 +49,10 @@ near('web');assert(web>time);near('mos');assert.equal(things.length,0);time+=4;
 R=()=>.1;near('root');assert.equal(goods.length,6);assert.equal(things.length,5);
 for(let t of ['boar']){things.length=0;add(t,0,4);step(.05);assert(things[0].z<4);let before=clock;near(t);assert(before-clock>4)}
 x=3.5;z=6.8;profile.money=250;assert(!buy("basket"));assert(buy("tote"));assert.equal(cap(),18);assert(buy("basket"));assert.equal(cap(),28);assert(!buy("big"));profile.xp=200;assert(buy("big"));assert.equal(cap(),46);assert(!buy("big"));
-profile.money=320;assert(!buy('ranger'));profile.salvage.can++;assert(buy('ranger'));assert.equal(blade(),'ranger');assert.equal(profile.salvage.tire,0);
+profile.money=320;assert(!buy('spray'));assert.equal(profile.money,320);assert(!buy('ranger'));profile.salvage.can++;assert(buy('ranger'));assert.equal(blade(),'ranger');assert.equal(profile.salvage.tire,0);
 assert(buy('optics'));gesture=null;let focal=F;toggleScope();assert.equal(F,3*focal);toggleScope();assert.equal(F,focal);assert(equip('basic'));assert.equal(blade(),'basic');assert(equip('knife'));animateUse('pick','cap');assert.equal(gesture.knife,'knife');
 time=40;step(.01);assert(rain);clock=.001;step(.01);assert(ended);
-`,{assert,Image:class {},innerWidth:390,innerHeight:840,requestAnimationFrame(){},document:{getElementById:id=>els[id]??={style:{},setPointerCapture(){},setAttribute(){},getBoundingClientRect:()=>({width:100,height:100,left:0,top:0}),replaceChildren(){},append(){},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false;this.onclose?.()}},createElement:()=>({getContext:()=>ctx})}})
+`,{assert,localStorage,Image:class {},innerWidth:390,innerHeight:840,requestAnimationFrame(){},document:{getElementById:id=>els[id]??={style:{},setPointerCapture(){},setAttribute(){},getBoundingClientRect:()=>({width:100,height:100,left:0,top:0}),replaceChildren(){},append(){},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false;this.onclose?.()}},createElement:()=>({getContext:()=>ctx})}})
 console.log('OK')
+
 

@@ -1,4 +1,7 @@
-# Leśny Trop 0.7.0 • 27 grudnia 2026
+# Leśny Trop 0.7.1 • 27 grudnia 2026
+
+## Aktualizacja 0.7.1
+- Repelent wycofany ze sklepu i ekwipunku, ponieważ owady są wyłączone. Dawne zakupy mają automatyczny jednorazowy zwrot 120 monet przy wczytaniu lokalnego profilu; miejsce w ekwipunku zajmuje istniejąca lornetka.
 
 ## Aktualizacja 0.7.0
 - Wspólny pakiet: nowe menu startowe (solo, pojedynek, zaproszenie znajomego, turnieje), oddzielne panele sklepu, skupu, odpadów, plecaka i ustawień. X i Escape zamykają okna; wybór trybu przed wejściem na mapę.
@@ -23,7 +26,7 @@ Punkt wznowienia pracy. Repozytorium prywatne dawidcieslik92-del/-lesny-trop, ga
 - Wersja 0.6.2 poprawia parking. WebGL używa modeli z src/parking.js, z kołami na poziomie żwiru i cieniami kontaktowymi. Słupki, znaki, sklepik, skup i kosz korzystają z bufora głębokości. Tryb Canvas zachowuje płaskie auta z cieniami pod oponami. Testuj z parkingu i od strony lasu.
 
 - Start na parkingu. Solo 120 grzybów tylko w lesie, w tym trujące i złoty borowik, rozstaw co najmniej 8 m. Masa skaluje model, cena za sztukę. Po cięciu znika cień i zostaje trzon. Atlas fikcyjny. Śmieci w osobnym worku. Odzysk z pojemnika przy skupie odblokowuje zakup noża leśnika.
-- Sklep przy skupie, poziomy i monety, pojemność 10/18/28/46, prowiant, lornetka 3× pod L, ekwipunek kafelkowy z sylwetką. Ostrze wybierane w plecaku jest widoczne w animacji. GPS w telefonie M, plecak B, menu P. Dwa drążki na ekranach dotykowych. Ruch, picie, cięcie, stopy, telefon i sprzedaż z dzwonkiem. Pajęczyny, odchody, dzik, pszczoły, komary, korzenie, deszcz, głód i pragnienie. Uciekające zwierzęta są symulowane lokalnie.
+- Sklep przy skupie, poziomy i monety, pojemność 10/18/28/46, prowiant, lornetka 3× pod L, ekwipunek kafelkowy z sylwetką. Ostrze wybierane w plecaku jest widoczne w animacji. GPS w telefonie M, plecak B, menu P. Dwa drążki na ekranach dotykowych. Ruch, picie, cięcie, stopy, telefon i sprzedaż z dzwonkiem. Pajęczyny, odchody, dzik, korzenie, deszcz, głód i pragnienie. Uciekające zwierzęta są symulowane lokalnie.
 - dist/index.html zawiera logikę i HUD. src/forest.js buduje się do dist/forest.js. dist/hiker.js, trail.js, wildlife.js i style edytuj bezpośrednio. Grafika mieszana WebGL 2, tekstury i obrazy 2D, awaryjne Canvas. Źródła i licencje w dist/NOTICE.txt. Serwer PHP w tournament. Nie edytuj generowanego build/turniej.
 - Testy i budowa według README. Wykonano npm test, test UI turnieju, PHP z wieloma procesami i 5 trybami, lokalne próby przeglądarkowe WebGL, telefonu i bota. Test bota ze skróconym zegarem dał 194 pkt. Nie potwierdzono połączenia dwóch niezależnych sieci mobilnych.
 
@@ -49,4 +52,5 @@ Wszystkie zwierzęta, nie tylko dzik, muszą otrzymać pełne modele 3D w trybie
 ## Kryteria importu gotowych bibliotek
 
 Gotowe darmowe biblioteki są podstawową metodą budowy całego świata. Każde zwierzę musi mieć animowany model 3D, naturalne proporcje, idle/walk/run oraz attack dla agresywnych gatunków. Statyczne modele nie są docelowe. Quaternius Ultimate Animated Animal Pack (https://poly.pizza/bundle/Animated-Animal-Pack-ILAPXeUYiS) potwierdzony CC0, glTF, lis i jeleń, ponad 12 animacji; rezerwowy ze względu na stylizację. Forest Boar Indie Forge ma tylko idle/head-turn, nie spełnia wymagań. Nie publikować zamienników bez testu wizualnego i animacji.
+
 

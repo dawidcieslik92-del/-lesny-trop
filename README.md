@@ -1,4 +1,4 @@
-# Leśny Trop 0.7.0
+# Leśny Trop 0.7.1
 
 [Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
 Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza po wyborze trybu wyprawy. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
@@ -16,7 +16,7 @@ Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać z
 
 Zaczynasz na parkingu. Grzyby rosną wyłącznie w lesie. Wielkość zależy od masy, a cena od gatunku i noża. Odpady odkładaj do osobnego worka. Po wyrzuceniu ich do kosza odzyskane materiały pozwalają kupić nóż leśnika. Ostrze wybierzesz w plecaku. Lornetka (L) przybliża obraz trzykrotnie. Zwierzęta reagują lokalnie na graczy.
 
-Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, lupa ostrzega przed niejadalnymi okazami, a repelent skraca drapanie. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
+Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, a lupa ostrzega przed niejadalnymi okazami. Repelent jest czasowo wycofany do powrotu owadów; właściciele otrzymują jednorazowy zwrot 120 monet. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
 
 Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki karane. Zebranie niejadalnego okazu odbiera maksymalnie 10 PD, 5 monet i 5 pkt. Salda nie spadają poniżej zera. Śmieci dają po 3 pkt przy wyrzuceniu. To fikcyjna gra z uproszczonymi modelami. Nie oceniaj na jej podstawie bezpieczeństwa prawdziwych grzybów.
 
@@ -59,4 +59,5 @@ sleep 1
 node tournament/test.cjs
 kill -- -$pid
 ```
+
 

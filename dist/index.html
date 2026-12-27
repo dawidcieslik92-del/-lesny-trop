@@ -106,7 +106,14 @@ function exert(dt,wants){
  return run
 }
 function save(){if(!duel)try{localStorage.setItem('trop3',JSON.stringify(profile))}catch{}}
-const gear=[['tote','Torba płócienna · 18 miejsc',12,1],['basket','Kosz wiklinowy · 28 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 46 miejsc',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2],['spray','Repelent · krótsze drapanie',120,4]];
+// The insect encounters are disabled. Retire the obsolete purchase once, at its original price.
+function refundRetiredSpray(p){
+ if(!p.gear.includes('spray'))return false;
+ p.gear=p.gear.filter(id=>id!=='spray');p.money+=120;return true
+}
+if(refundRetiredSpray(profile))save();
+
+const gear=[['tote','Torba płócienna · 18 miejsc',12,1],['basket','Kosz wiklinowy · 28 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 46 miejsc',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2]];
 gear.push(['optics','Lornetka · przybliżenie 3×',35,1],['hat','Czapka · wolniejsza utrata wody',18,1],['pants','Spodnie terenowe · zachowujesz zbiory po potknięciu',28,1],['ruck','Plecak trekkingowy · +10 miejsc na odpady',25,1],['ranger','Nóż leśnika · +40% do ceny grzybów',55,1]);
 const knives={basic:['Scyzoryk',1],knife:['Nożyk grzybiarza',1.25],ranger:['Nóż leśnika',1.4]};
 const blade=()=>profile.blade==='basic'?'basic':profile.blade&&knives[profile.blade]&&owns(profile.blade)?profile.blade:owns('ranger')?'ranger':owns('knife')?'knife':'basic';
@@ -120,7 +127,7 @@ function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profil
  for(const [k,n] of parts(id))profile.salvage[k]-=n;
  profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;save();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'store'}));return true}
 let bagTab='harvest',selectedSlot=0;
-const slots=[['hat','Czapka'],['ruck','Plecak'],['pants','Spodnie'],['boots','Buty'],['blade','Nóż'],['vessel','Pojemnik'],['guide','Lupa'],['spray','Repelent']];
+const slots=[['hat','Czapka'],['ruck','Plecak'],['pants','Spodnie'],['boots','Buty'],['blade','Nóż'],['vessel','Pojemnik'],['guide','Lupa'],['optics','Lornetka']];
 function showItems(){
  const equipped=([id,name])=>{
  const icon=id==='blade'?blade():id==='vessel'?(cap()>=28?'basket':'sack'):id;
@@ -476,7 +483,6 @@ function step(dt){
  o.cool=time+18;
  if(t==='web'){web=time+4;speak('Pająk mnie złapał!')}
  if(t==='poo')speak('nosz k*rwa mać');
- if(t==='mos'){blocked=time+(owns('spray')?.55:3);speak(owns('spray')?'Dobrze, że mam spray!':'Komary! Drapię się… 3 s')}
  if(t==='root'){blocked=time+.65;let n=goods.length&&!owns('pants')&&R()<.75?Math.ceil(goods.length/3):0;speak(n?'O korzeń! Wypadło grzybów: '+n:'O mało co!');for(let i=0;i<n;i++)add(goods.pop(),x+sin(a+i*.33-.3)*2,Math.max(9,z+cos(a+i*.33-.3)*2),1,weights.pop())}
  }}
  let diff=atan2(-3.5-x,7.5-z)-a,arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(diff*4/PI)%8+8)%8];
@@ -713,4 +719,5 @@ loadArt();let last=0;
 function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&entered&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
+
 
