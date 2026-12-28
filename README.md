@@ -1,7 +1,7 @@
-# Leśny Trop 0.8.0
+# Leśny Trop 0.9.0
 
 [Stan projektu i dalsze kroki](docs/PROJECT_STATE.md)
-Grzybobranie z widokiem pierwszoosobowym. Zbieraj okazy i przed końcem czterech minut oddaj je w skupie. Zegar rusza po wyborze trybu wyprawy. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
+Grzybobranie z widokiem pierwszoosobowym. Samotna wyprawa nie ma limitu czasu: eksploruj większy las, zbieraj odrastające grzyby i dbaj o cztery segmenty zdrowia. Pojedynek nadal trwa cztery minuty. Kompas znajduje się u góry po prawej. Osobna strzałka pokazuje kierunek do straganu. Kosz na śmieci znajdziesz obok niego.
 
 ## Start
 
@@ -18,7 +18,7 @@ Ikona plecaka przy kompasie lub klawisz B otwiera ekwipunek. Pod ikoną widać z
 
 Zaczynasz na parkingu. Grzyby rosną wyłącznie w lesie. Wielkość zależy od masy, a cena od gatunku i noża. Odpady odkładaj do osobnego worka. Po wyrzuceniu ich do kosza odzyskane materiały pozwalają kupić nóż leśnika. Ostrze wybierzesz w plecaku. Lornetka (L) przybliża obraz trzykrotnie. Zwierzęta reagują lokalnie na graczy.
 
-Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. Pojemniki kupujesz po kolei. Zaczynasz z workiem na 10 sztuk, potem możesz kupić torbę na 18, kosz na 28 i kosz wyprawowy na 46. Buty pomagają w deszczu, a lupa ostrzega przed niejadalnymi okazami. Repelent jest czasowo wycofany do powrotu owadów; właściciele otrzymują jednorazowy zwrot 120 monet. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
+Dotknięcie salda pokazuje ceny. Na zakupy podejdź do sklepiku obok skupu. Przy sprzedaży otrzymujesz monety, wynik i doświadczenie. Co 100 PD awansujesz. Nożyk zwiększa zapłatę o 25% po zaokrągleniu. W sklepie wybierasz pojemniki na 18, 22, 28, 36, 46 oraz 64 sztuki (część wymaga wcześniejszego zakupu i poziomu). W plecaku możesz przełączać posiadane warianty ubrania, obuwia, pojemników i plecaków; bonusy jednego slotu nie sumują się. Wyższe poziomy odblokowują kolejne warianty. Buty pomagają w deszczu, a lupa ostrzega przed niejadalnymi okazami. Repelent jest czasowo wycofany do powrotu owadów; właściciele otrzymują jednorazowy zwrot 120 monet. Kolejne rundy zachowują pieniądze, rekord, PD i wyposażenie w pamięci tej przeglądarki pod tym samym adresem. Nie ma synchronizacji kont.
 
 Atlas zawiera 6 zwykłych gatunków na sprzedaż, złotego borowika i 4 gatunki karane. Zebranie niejadalnego okazu odbiera maksymalnie 10 PD, 5 monet i 5 pkt. Salda nie spadają poniżej zera. Śmieci dają po 3 pkt przy wyrzuceniu. To fikcyjna gra z uproszczonymi modelami. Nie oceniaj na jej podstawie bezpieczeństwa prawdziwych grzybów.
 
@@ -43,11 +43,11 @@ Testy logiki i lokalnej wymiany wyników uruchom przez npm test. Do odtworzenia 
 
 ## Wyprawy i turnieje w 0.6
 
-Dotknij minimapy pod kompasem lub wciśnij M, aby wyjąć telefon z GPS. Powtórz gest, żeby go schować. Telefon pokazuje położenie w grze, bez geolokalizacji urządzenia. Animacje postaci działają w warstwie Canvas 2D na pierwszym planie. Spójrz w dół prawym drążkiem, przeciągając mysz lub klawiszem Page Down. Dzwonek kasy po udanej sprzedaży możesz wyciszyć w menu niezależnie od głosu.
+Dotknij minimapy pod kompasem lub wciśnij M, aby wyjąć telefon z GPS. Powtórz gest, żeby go schować. Telefon pokazuje położenie w grze, bez geolokalizacji urządzenia. Animacje postaci działają w warstwie Canvas 2D na pierwszym planie. Spójrz w dół prawym drążkiem, przeciągając mysz lub klawiszem Page Down: niedopracowany widok nóg usunięto; zachowano animacje rąk, przedmiotów i GPS. Dzwonek kasy po udanej sprzedaży możesz wyciszyć w menu niezależnie od głosu.
 
 W turnieju serwer wylicza pulę z liczby graczy obecnych na starcie, czasu i konkurencji. Przy dwóch graczach i dwóch minutach tryb liczbowy ma 128 grzybów, utarg 116, różnorodność 110, a sprzątanie 100. Każda kolejna osoba zwiększa pulę o 8. Gra na 4 minuty dodaje 6, na 8 minut dodaje 12. Czysty las ma też 42–66 odpadów. Na starcie serwer losuje mapę. Skład gatunków zależy od lasu i celu. W wyścigu wagowym pierwszy gracz, który zbierze ustaloną masę wybranego gatunku, wygrywa. W zawodach wszyscy korzystają z worka na 10 okazów.
 
- Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. Solo i pojedynek mają 120 grzybów w stałym układzie, minimum 8 m między okazami na starcie. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę i izotonik. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
+ Flaga wskazuje start, strzałka pokazuje pozycję i kierunek patrzenia. Pojedynek ma 120 grzybów w stałym układzie. Solo ma do 188 losowo rozmieszczonych okazów, każdy ścięty okaz odradza się w innym miejscu po 30–75 s aktywnej rozgrywki. Gdy nie ma bezpiecznego miejsca, następuje kolejna próba po kilku sekundach. Teren solo powiększono z ok. 144×145 m do 180×182 m. Bieg zużywa kondycję. Marsz i postój ją odbudowują. Głód i odwodnienie zwiększają koszt biegu i spowalniają regenerację; w solo poniżej 50% każdego wskaźnika stopniowo spada prędkość ruchu. Dzik ostrzega od 12 m, czeka 3,5 s przed szarżą, goni maksymalnie 8 s i odbiera jeden segment zdrowia. Po utracie czwartego wyprawa się kończy. Dotknij pasków nad lewym drążkiem, aby otworzyć prowiant. Sklep solo sprzedaje kanapki, wodę, izotonik i plastry (9 monet, +1 segment zdrowia). Kanapka nie leczy. W skupie cennik podaje bazową wartość każdego gatunku oraz premię noża. Każdy uczestnik rywalizacji zaczyna z kanapką, dwiema wodami i izotonikiem.
 
 Statyczny wariant dist zachowuje pojedynek. Aby zbudować wersję PHP ze wspólnymi turniejami, uruchom `node tournament/build.cjs`. Powstanie katalog build/turniej. Instrukcje są w [tournament/INSTALACJA.txt](tournament/INSTALACJA.txt).
 

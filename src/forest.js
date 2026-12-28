@@ -15,14 +15,14 @@ let [floor,fn,bark,bn,leaves]=await Promise.all(['forest_ground_05Diffuse','fore
  if(name.endsWith('Diffuse'))tex.colorSpace=T.SRGBColorSpace;
  tex.anisotropy=Math.min(4,r.capabilities.getMaxAnisotropy());return tex
 }));
-const geom=new T.PlaneGeometry(200,200,340,340);geom.rotateX(-Math.PI/2);geom.translate(0,0,-72);
+const geom=new T.PlaneGeometry(240,240,360,360);geom.rotateX(-Math.PI/2);geom.translate(0,0,-94);
 const pos=geom.attributes.position,colors=[];
 for(let i=0;i<pos.count;i++){
  let x=pos.getX(i),z=-pos.getZ(i),n=noise(x*.45,z*.45)*.13+noise(x*.09,z*.09)*.15+.72;
  pos.setY(i,height(x,z));colors.push(n*1.04,n,n*.9)
 }
 geom.setAttribute('color',new T.Float32BufferAttribute(colors,3));geom.computeVertexNormals();
-floor.repeat.set(48,48);fn.repeat.set(48,48);
+floor.repeat.set(57.6,57.6);fn.repeat.set(57.6,57.6);
 const mat=new T.MeshStandardMaterial({map:floor,normalMap:fn,normalScale:new T.Vector2(.75,.75),vertexColors:true});
 const gravel=new T.CanvasTexture(art.gravel);gravel.wrapS=gravel.wrapT=T.RepeatWrapping;gravel.colorSpace=T.SRGBColorSpace;
 mat.onBeforeCompile=s=>{
@@ -30,7 +30,7 @@ mat.onBeforeCompile=s=>{
  s.uniforms.litter={value:leaves};
  s.fragmentShader='uniform sampler2D litter; uniform sampler2D gravel;\n'+s.fragmentShader.replace('#include <map_fragment>',`
  vec2 p=vMapUv;
- vec2 world=(p-24.)*4.166667+vec2(0.,72.);
+ vec2 world=(p-28.8)*4.166667+vec2(0.,94.);
  float lane=abs(world.x-2.*sin(world.y*.18));
  float coverage=clamp(.65+.24*sin(p.x*3.+cos(p.y*8.))+.18*cos(p.y*5.)-.53*smoothstep(1.,2.,lane),0.,1.);
  vec4 earth=mix(texture2D(map,p),texture2D(litter,p*1.37),coverage);
@@ -47,7 +47,7 @@ const skyGeo=new T.CylinderGeometry(56,56,110,80,1,true);sky.repeat.set(4,1);
 let pano=new T.Mesh(skyGeo,new T.MeshBasicMaterial({map:sky,side:T.BackSide,fog:true}));scene.add(pano);
 let sun=new T.DirectionalLight(0xffe6bf,2.4);sun.position.set(12,18,8);scene.add(sun,new T.HemisphereLight(0xfff9e9,0x79735c,1.35));
 r.shadowMap.enabled=true;r.shadowMap.autoUpdate=false;r.shadowMap.needsUpdate=true;r.shadowMap.type=T.PCFShadowMap;
-sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-105,right:105,top:105,bottom:-105,far:260,near:.1});sun.position.multiplyScalar(5.5);sun.position.z-=72;sun.target.position.z=-72;scene.add(sun.target);sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;
+sun.castShadow=true;Object.assign(sun.shadow.camera,{left:-125,right:125,top:125,bottom:-125,far:300,near:.1});sun.position.multiplyScalar(5.5);sun.position.z-=94;sun.target.position.z=-94;scene.add(sun.target);sun.shadow.camera.updateProjectionMatrix();sun.shadow.mapSize.set(2048,2048);sun.shadow.normalBias=.035;sun.shadow.bias=-.00015;
 let temp=new T.Object3D();
 function batch(geo,material,list,place,cast=false){
  const m=new T.InstancedMesh(geo,material,list.length);list.forEach((o,i)=>{temp.position.set(o.x,height(o.x,o.z),-o.z);temp.rotation.set(0,0,0);temp.scale.setScalar(1);place(o,i,m);temp.updateMatrix();m.setMatrixAt(i,temp.matrix)});
@@ -118,7 +118,7 @@ for(const [id,[,,color]] of Object.entries(types)){
     diffuseColor.rgb*=mix(.53,1.,smoothstep(.0,.08,localPos.y));
     `)
   };
-  const mesh=new T.InstancedMesh(geo,surface,256);
+  const mesh=new T.InstancedMesh(geo,surface,512);
   mesh.frustumCulled=false;mesh.receiveShadow=true;scene.add(mesh);return mesh
  }
  colonies.set(id,[build(stem,false),build(cap,true)])
@@ -142,9 +142,9 @@ for(const [type,index,width] of [['bottle',8,.37],['tire',9,.86],['can',10,.22],
 function instances(geo,material,limit){
  const m=new T.InstancedMesh(geo,material,limit);m.frustumCulled=false;m.count=0;scene.add(m);return m
 }
-const footprints=()=>instances(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),256);
+const footprints=()=>instances(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),new T.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2}),512);
 const dark=footprints(),wildShadows=footprints();
-const stubs=instances(new T.CylinderGeometry(.032,.048,.07,12),new T.MeshStandardMaterial({color:0xe6d6ad,roughness:.98}),256);
+const stubs=instances(new T.CylinderGeometry(.032,.048,.07,12),new T.MeshStandardMaterial({color:0xe6d6ad,roughness:.98}),512);
 const parts=instances(new T.SphereGeometry(1,12,8),new T.MeshStandardMaterial({roughness:.89}),1800);
 const up=new T.Vector3(0,1,0),dir=new T.Vector3(),tone=new T.Color();
 // Optional locally bundled animated assets; retain the existing rig until verified.
@@ -259,4 +259,5 @@ frame.dispose=()=>{
 };
 return frame
 }
+
 

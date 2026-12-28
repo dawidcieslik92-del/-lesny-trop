@@ -1,4 +1,12 @@
-# Leśny Trop 0.8.0 • 28 grudnia 2026
+# Leśny Trop 0.9.0 • 28 grudnia 2026
+
+## Aktualizacja 0.9.0 — survival i sklep
+- Solo bez limitu czasu, około 180×182 m lasu (ok. 57% większa powierzchnia niż wcześniej), 188 slotów grzybów losowanych od nowa przy wejściu. Po ścięciu odnowa w innej lokalizacji po 30–75 s aktywnej gry; recykling slotów ogranicza zużycie pamięci. Pojedynki i turnieje zachowują swoje zegary, pulę i granice.
+- Dzik ostrzega w promieniu 12 m, daje 3,5 s na reakcję, goni z prędkością 3 m/s maks. 8 s. Po ataku odpuszcza na 25 s; globalna ochrona przez 6 s. Nie goni do parkingu. Słupki odsunięto z obrysów budynków, dachu i pojemnika.
+- Solo: cztery segmenty zdrowia, atak dzika zabiera jeden; trujące okazy także mogą zabrać segment jako dotychczasowa kara w grze (zaokrąglona do 25%). Przy zerze koniec wyprawy. Uzupełnianie przez plaster za 9 monet, nie kanapkę. Spowolnienie ruchu do 60% przy pustych wskaźnikach głodu i wody, wolniejszy ubytek zasobów w solo. Włącznik biegu rozróżnia stan aktywacji, sprint i odpoczynek.
+- Skup: cennik bazowy według gatunku, premia noża oraz informacja o PD. Co 100 PD poziom; poziomy 2–4 odblokowują kolejne warianty, bez samoczynnego zwiększania statystyk. Ekwipunek umożliwia przełączanie zakupionych wariantów. Dodano 15 typów nowych przedmiotów (w tym plaster) z realistycznym atlasem items-extra.webp: kosze 22/36/64 miejsca, koszulki/kamizelka, nakrycia głowy, spodnie, buty i plecaki. Bonusy z jednego slotu nie sumują się. Zachowano dawne zakupy, salda i PD. Zapis samej wyprawy nie jest trwały; powrót do menu rozpoczyna nową mapę.
+- Usunięto nieproporcjonalne nogi w widoku FPP, zachowano animacje rąk, grzybobrania, pojemnika i GPS.
+- Testy obejmują 1000 odrodzeń bez rozrostu listy obiektów, granice mapy, brak nakładania słupków, cztery trafienia i śmierć, cennik, zakupy, zmianę wyposażenia, zdrowie i osobny tryb czasowy.
 
 ## Aktualizacja 0.8.0
 - Ekwipunek podzielony na zakładki: Wyposażenie (ubranie i sprzęt), Noże, Prowiant, Zbiory, Odpady, Materiały. Ilustracje rzeczywistych typów przedmiotów, wspólny atlas items.webp oraz dotychczasowe tekstury grzybów i odpadów. Sklep ma osobne grupy i analogiczne ilustracje.

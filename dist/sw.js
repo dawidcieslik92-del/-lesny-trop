@@ -1,6 +1,6 @@
 // Network-first so a home-screen installation receives new releases when online.
 // Offline fallback is best-effort and only serves previously cached static assets.
-const version='lesny-trop-0.8.0';
+const version='lesny-trop-0.9.0';
 const scope=new URL(self.registration.scope);
 const staticExt=/\.(?:html|css|js|webp|png|glb|wasm|json|webmanifest)$/i;
 self.addEventListener('install',event=>event.waitUntil(self.skipWaiting()));

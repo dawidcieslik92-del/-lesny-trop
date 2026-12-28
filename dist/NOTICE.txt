@@ -342,3 +342,5 @@ Basis Universal texture transcoder — Apache-2.0; see animals/basis/README.md.
 
 
 items.webp (16 ilustracji wyposażenia) i app-icon-*.png — oryginalne grafiki wygenerowane dla Leśnego Tropu.
+
+items-extra.webp — oryginalnie wygenerowany atlas realistycznych grafik dodatkowego wyposażenia i plastra (0.9.0).

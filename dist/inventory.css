@@ -79,3 +79,30 @@ dialog a{color:var(--gold)}
 @media(max-height:500px){#scope{top:calc(var(--top) + var(--dial) + 83px);min-height:34px;padding:5px 8px}}
 
 html.browser-enlarged,html.browser-enlarged body,html.browser-enlarged body *{touch-action:pan-x pan-y pinch-zoom!important}
+
+/* Four equal, separately visible damage segments in the unlimited solo mode. */
+#hpSegments:not([hidden]){display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px;height:7px;align-items:stretch}
+#hpSegments b{background:#ffffff24;border-radius:1px}
+#hpSegments[data-segments="4"] b,#hpSegments[data-segments="3"] b:nth-child(-n+3),#hpSegments[data-segments="2"] b:nth-child(-n+2),#hpSegments[data-segments="1"] b:first-child{background:#e78377}
+#score.unlimited-score{font-size:clamp(12px,2.8vw,16px);letter-spacing:0;white-space:nowrap;color:#e3ddc8}
+.progress-summary{display:grid;gap:7px;border:1px solid #87987955;border-radius:10px;padding:12px;margin:12px 0;background:#223328}
+.progress-summary progress{height:8px;--bar:#d2ba77}
+.progress-summary small{color:#c3ccb8;font-size:12px}
+.progress-summary p{margin:0;color:#e6d9bb;font-size:14px}
+
+.extra-item-photo{background-image:url(items-extra.webp);background-size:400% 400%}
+.variant-section{margin-top:16px;border-top:1px solid var(--rule);padding-top:12px}
+.variant-section h3{margin:0 0 8px;font-size:15px}
+.variant-card{width:100%;margin:5px 0;min-height:62px;padding:7px 9px}
+.variant-card .item-photo{width:49px}
+.variant-card:disabled{opacity:.76}
+.gear-card[aria-pressed=true]{border:2px solid #efcc86}
+#priceList{margin:12px 0;border:1px solid #aeb39155;border-radius:8px;padding:10px;background:#17261c}
+#priceList summary{cursor:pointer;color:#f0dbaa;font-weight:650;padding:5px 2px}
+#priceTable p{font-size:12px;color:#c5cfbc}
+.price-row{display:flex;align-items:center;gap:8px;border-top:1px solid #ffffff15;padding:6px 0;font-size:13px}
+.price-row .item-photo{width:29px}.price-row strong{flex:1;font-weight:550}.price-row b{color:#e9cb8b;white-space:nowrap;font-size:12px}
+#run{touch-action:manipulation;min-width:76px;font-weight:700;white-space:nowrap}
+#run.on{background:#d6bd82!important;color:#17231b!important;border-color:#efcf8e!important;box-shadow:0 0 0 2px #463c23aa,0 3px 12px #0006}
+#run.sprinting{background:#a9d194!important;border-color:#d4efbf!important;color:#162616!important}
+#run.recovering{background:#61492e!important;border-color:#d7ad71!important;color:#f3dec2!important}

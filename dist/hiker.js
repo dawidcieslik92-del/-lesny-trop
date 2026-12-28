@@ -36,24 +36,6 @@ function glove(x,y,angle,prop){
  stroke('M-25 16 Q-7 11 12 26','#c2976877',1)
  })
 }
-function boot(side,phase,quality,pace){
- const lift=Math.max(0,cos(phase)),forward=sin(phase)*pace;
- pose(side*39,forward*47,side*.125,1+.07*lift*pace,()=>{
- egg(3,14,34,65,'#13100c44');
- box(-27,-63,54,112,25,'#171613');
- for(let i=0;i<8;i++)box(-28,-36+10*i,56,5,2,'#26241e');
- box(-25,-61,50,100,24,quality?cloth():leather());
- stroke('M-21 -31 Q0 -42 21 -31','#1c1916',3);
- stroke('M-21 -34 Q0 -45 21 -34','#d2b18588',1);
- box(-15,-29,30,64,7,'#32291e');
- for(let i=-23;i<=14;i+=9){
- for(let side of [-1,1])egg(16*side,i,3,3,'#c7a777');
- stroke('M-16 '+i+' l32 8 M16 '+i+' l-32 8',quality?'#f1ae60':'#bcab84',2)
- }
- box(-29,13,58,290,18,cloth());
- for(let i=0;i<5;i++)egg(0,23+i*17,30,8,'#19201655',i%2?.13:-.13)
- })
-}
 function fungus(type,size=1){
  pose(0,0,.12,size,()=>{
  box(-9,-12,18,40,8,shade(-9,0,18,0,'#ad8956','#ffedc5','#cfaf7b'));
@@ -64,7 +46,7 @@ function fungus(type,size=1){
  })
 }
 function container(capacity,items,types,drop){
- const wicker=capacity>=28,w=capacity===46?94:capacity===28?82:capacity===18?71:59;
+ const wicker=capacity>=22,w=capacity>=64?108:capacity>=46?94:capacity>=36?88:capacity>=28?82:capacity>=22?76:capacity>=18?71:59;
  const weave=wicker?'#c08c4b':capacity===18?'#8a9268':'#c3ab86';
  const rim=shade(-w,0,w*2,0,'#332519',weave,'#f1d29a',weave,'#36281b');
  if(capacity!==10){
@@ -103,6 +85,7 @@ function phone(lift,radar,sway){
  })
 }
 function snack(i){
+ if(i===3){box(-40,-20,80,40,9,shade(-40,-20,80,40,'#b38b62','#f0d7b6','#c7a781'));box(-12,-19,24,38,5,'#ece0cf');for(let x of [-30,-24,24,30])for(let y of [-10,0,10])egg(x,y,1,1,'#886d54');return}
  if(!i){box(-42,-53,84,53,12,'#ac692a');box(-39,-50,78,50,10,'#f7cf8e');box(-42,-31,84,8,3,'#669541');box(-39,-24,79,6,3,'#b0603c');return}
  let hue=i===1?'#52a9c8':'#f99935';
  box(-11,-95,22,31,5,'#c1dada');box(-13,-97,26,5,2,hue);
@@ -125,9 +108,6 @@ function fieldKnife(kind){
 window.drawHiker=(ctx,{W,H,horizon,stride,pace,gesture,goods,capacity,species,boots,knife,phoneLift,radar})=>{
  c=ctx;const unit=Math.min(W/390,H/565),sway=sin(stride)*pace,down=ease((.16-horizon/H)/.49);
  pose(W*.5,H*.51,0,unit,()=>{
- if(down>0)pose(sway*5,H*.49/unit+75-down*264,.015*sway,1,()=>{
- for(let side of [-1,1])boot(side,stride+(side<0?PI:0),boots,pace)
- });
  if(gesture?.kind==='pick'){
  const t=gesture.elapsed/gesture.length,reach=ease(t/.3),carry=ease((t-.34)/.44),away=ease((t-.81)/.19);
  const X=108-76*reach-119*carry-120*away,Y=220-201*reach+39*carry-112*sin(PI*carry)+208*away;
@@ -146,8 +126,8 @@ window.drawHiker=(ctx,{W,H,horizon,stride,pace,gesture,goods,capacity,species,bo
  pose(hx,Y,-.25,1,()=>{c.scale(-1,1);glove(0,0,.2,()=>{if(t>=.34&&t<=.71)pose(-19,-18,.16,1,()=>fungus(species[gesture.item],gesture.size||1))})})
  }
  }else if(gesture){
- const t=gesture.elapsed/gesture.length,k=ease(t/.34)*(1-ease((t-.7)/.3)),x=198-(gesture.item?113:154)*k,y=337-380*k;
- sleeve(x,y,264,297);glove(x,y,.23-k*(gesture.item?1.94:.1)+.055*sin(t*34),()=>snack(gesture.item))
+ const t=gesture.elapsed/gesture.length,k=ease(t/.34)*(1-ease((t-.7)/.3)),x=198-(gesture.item===3?137:gesture.item?113:154)*k,y=337-380*k;
+ sleeve(x,y,264,297);glove(x,y,.23-k*(gesture.item===3?.3:gesture.item?1.94:.1)+.055*sin(t*34),()=>snack(gesture.item))
  }else if(down>.15&&!phoneLift){
  pose(-W*.49/unit+9+7*sway,H*.49/unit-112*down+8*pace*cos(stride*2),-.19+sway*.05,.88,()=>container(capacity,goods,species))
  }
@@ -170,3 +150,4 @@ window.kiosk=(ctx,u,v,k)=>{
  })
 }
 })();
+

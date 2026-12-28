@@ -10,7 +10,7 @@
 </header>
 <div id="compass"><div id="dial"><b>N</b><i>S</i><div id="needle"></div></div></div>
 <div class="glass" id="home"></div><div class="glass" id="goal"></div><div class="glass" id="say" aria-live="polite"></div>
-<button id="vitals" aria-label="Zdrowie, kondycja i prowiant"><i class="ic-life" title="Zdrowie"></i><progress id="hp" aria-label="Zdrowie" max="100" value="100"></progress><i class="ic-stamina" title="Kondycja"></i><progress aria-label="Kondycja" id="energy" max="100" value="100"></progress><i class="ic-food" title="Sytość"></i><progress aria-label="Sytość" id="meal" max="100" value="100"></progress><i class="ic-aqua" title="Nawodnienie"></i><progress aria-label="Nawodnienie" id="drink" max="100" value="100"></progress><span id="boost"></span></button>
+<button id="vitals" aria-label="Zdrowie, kondycja, prowiant i apteczka"><i class="ic-life" title="Zdrowie"></i><progress id="hp" aria-label="Zdrowie" max="100" value="100"></progress><span id="hpSegments" hidden role="progressbar" aria-label="Zdrowie" aria-valuemin="0" aria-valuemax="4" aria-valuenow="4" data-segments="4"><b></b><b></b><b></b><b></b></span><i class="ic-stamina" title="Kondycja"></i><progress aria-label="Kondycja" id="energy" max="100" value="100"></progress><i class="ic-food" title="Sytość"></i><progress aria-label="Sytość" id="meal" max="100" value="100"></progress><i class="ic-aqua" title="Nawodnienie"></i><progress aria-label="Nawodnienie" id="drink" max="100" value="100"></progress><span id="boost"></span></button>
 <button id="mapBtn" aria-pressed="false" aria-label="Wyjmij telefon z GPS"><canvas id="radar" width="360" height="360"></canvas></button><div id="nearby" class="glass"></div><footer><div id="joy" aria-label="Ruch"><span class="stick-label">RUCH</span></div><div id="keys" class="glass">WASD · ruch　 ← → · obrót<br>E · zbierz　 Shift · bieg　 P · menu</div><div id="side"><button id="run" class="ic-run" aria-pressed="false">Bieg</button><button id="action" class="ic-mushroom" aria-describedby="nearby">Ścinaj</button></div><div id="aim" aria-label="Rozglądanie"><span class="stick-label">WIDOK</span></div></footer>
 <dialog id="panel" aria-labelledby="title">
 <div id="panelZoom" role="status" hidden>Widok przeglądarki jest powiększony. Zsuń dwa palce lub ustaw powiększenie 100% w Safari.</div><div class="panel-top"><h1 id="title"></h1><button class="ic-x" id="closeBag" aria-label="Zamknij okno" title="Zamknij (Esc)"></button></div>
@@ -19,7 +19,7 @@
  <div class="game-name">Leśny<br>Trop<span>.</span></div>
  <p class="menu-intro">Wybierz tryb wyprawy</p>
  <div class="mode-list">
-  <button id="solo" class="mode ic-mushroom"><span><strong>Samotna wyprawa</strong><small>Eksploracja, zbiory i rozwój wyposażenia</small></span><b>›</b></button>
+  <button id="solo" class="mode ic-mushroom"><span><strong>Samotna wyprawa</strong><small>Bez limitu czasu · eksploracja i rozwój</small></span><b>›</b></button>
   <button id="duelMode" class="mode ic-trophy"><span><strong>Pojedynek</strong><small>4 minuty · bot lub drugi gracz</small></span><b>›</b></button>
   <button id="friendsMode" class="mode ic-backpack"><span><strong>Graj ze znajomym</strong><small>Utwórz pokój lub wpisz kod</small></span><b>›</b></button>
   <button id="cupMode" class="mode ic-trophy"><span><strong>Turniej</strong><small id="cupStatus">Wymaga serwera turniejowego</small></span><b>›</b></button>
@@ -37,7 +37,7 @@
 <section id="inventory" class="view" hidden></section>
 <section id="provisions" class="view" hidden><h2>Prowiant</h2><p id="statusFood"></p><div id="pack"></div></section>
 <section id="shopTab" class="view" hidden><div class="balance"><span>Twoje saldo</span><strong id="shopBalance"></strong></div><p id="notice"></p><div id="wares"></div></section>
-<section id="transaction" class="view" hidden><div class="balance"><span id="transactionLabel"></span><strong id="transactionValue"></strong></div><div id="transactionList"></div><button id="confirmTransaction" class="primary"></button><p id="transactionNote"></p></section>
+<section id="transaction" class="view" hidden><div class="balance"><span id="transactionLabel"></span><strong id="transactionValue"></strong></div><div id="transactionList"></div><details id="priceList"><summary>Cennik grzybów w skupie</summary><div id="priceTable"></div></details><button id="confirmTransaction" class="primary"></button><p id="transactionNote"></p></section>
 <section id="settingsView" class="view" hidden>
  <h2>Sterowanie</h2>
  <label class="setting">Czułość ruchu <output id="moveValue"></output><input id="moveSensitivity" type="range" min="50" max="150" step="5"></label>
@@ -47,10 +47,10 @@
  <button id="defaults">Przywróć ustawienia sterowania</button><button id="resetView" class="wide">Przywróć widok 1×</button>
  <h2>Dźwięk</h2><button id="sfx">Kasa wł.</button> <button id="sound">Głos</button>
 </section>
-<section id="pauseView" class="view" hidden><p id="summary"></p><button id="pauseViewReset" class="wide">Przywróć widok 1×</button><button id="pauseSettings" class="wide">Ustawienia</button><button id="atlasButton" class="wide">Atlas i ceny</button><button id="helpButton" class="wide">Jak grać</button></section>
+<section id="pauseView" class="view" hidden><p id="summary"></p><div id="progressSummary" class="progress-summary"></div><button id="pauseViewReset" class="wide">Przywróć widok 1×</button><button id="pauseSettings" class="wide">Ustawienia</button><button id="atlasButton" class="wide">Atlas i ceny</button><button id="helpButton" class="wide">Jak grać</button></section>
 <section id="atlasView" class="view" hidden><p>Atlas wyłącznie na potrzeby gry. Nie służy do oceny prawdziwych grzybów.</p><div id="atlas"></div></section>
-<section id="helpView" class="view" hidden><p>Lewy drążek lub WASD — ruch. Prawy drążek lub strzałki — rozglądanie. E — interakcja, B — plecak, M — GPS, L — lornetka, Home — przywróć widok 1×, P — menu. Shift lub przycisk Bieg — sprint.</p><p>Ścinaj grzyby i sprzedawaj je w skupie. Odpady oddawaj do pojemnika przy skupie. Sprzęt i prowiant kupisz w sklepiku. Unikaj dzika, odpoczywaj i uzupełniaj wodę.</p><small id="graphics"></small><p><a href="NOTICE.txt" target="_blank">Licencje i autorzy zasobów</a></p></section>
-<section id="endView" class="view" hidden><p id="endSummary"></p></section>
+<section id="helpView" class="view" hidden><p>Lewy drążek lub WASD — ruch. Prawy drążek lub strzałki — rozglądanie. E — interakcja, B — plecak, M — GPS, L — lornetka, Home — przywróć widok 1×, P — menu. Shift lub przycisk Bieg — sprint.</p><p>Ścinaj grzyby i sprzedawaj je w skupie. Odpady oddawaj do pojemnika przy skupie. Sprzęt i prowiant kupisz w sklepiku. W samotnej wyprawie nie ma limitu czasu. Grzyby odrastają w nowych miejscach. Masz 4 segmenty zdrowia; dzik odbiera jeden. Gdy usłyszysz ostrzeżenie, oddal się przed szarżą. Głód i pragnienie stopniowo spowalniają ruch. Plaster ze sklepiku przywraca jeden segment zdrowia. Za sprzedaż otrzymujesz PD, a co 100 PD wzrasta poziom i odblokowuje wybrane wyposażenie.</p><small id="graphics"></small><p><a href="NOTICE.txt" target="_blank">Licencje i autorzy zasobów</a></p></section>
+<section id="endView" class="view" hidden><p id="endReason"></p><p id="endSummary"></p></section>
 <p id="versus" hidden></p>
 <div id="panelFoot"><button id="resume" class="primary">Wróć do lasu</button><button id="reset">Wróć do menu głównego</button></div>
 </dialog>
@@ -68,42 +68,65 @@ const species={
  fly:['Muchomor czerwony',-1,0xda2114,1.24,.085],bitter:['Goryczak żółciowy',-1,0xa67a47,1.16,.093],pale:['Muchomor zielonawy',-1,0x9ca050,1.05,.08],false:['Lisówka pomarańczowa',-1,0xd66a20,.78,.05]};
 const things=[],names={bottle:'Butelka',tire:'Opona',can:'Puszka'},value={};
 for(let [id,[name,price]] of Object.entries(species)){names[id]=name;value[id]=price}
-const fresh=()=>({money:0,xp:0,gear:[],salvage:{can:0,bottle:0,tire:0},best:0,stock:[1,2,1]}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>duel?10:owns('big')?46:owns('basket')?28:owns('tote')?18:10;
-const bagName=()=>({10:'Worek',18:'Torba',28:'Kosz',46:'Kosz XL'})[cap()];
+const fresh=()=>({money:0,xp:0,gear:[],salvage:{can:0,bottle:0,tire:0},best:0,stock:[1,2,1,0],equipped:{}}),level=()=>1+Math.floor(profile.xp/100),owns=k=>profile.gear.includes(k),cap=()=>duel?10:(containerCaps[activeGear('vessel')]||10);
+const bagName=()=>({10:'Worek',18:'Torba',22:'Koszyk mały',28:'Kosz wiklinowy',36:'Kosz szeroki',46:'Kosz wyprawowy',64:'Kosz XL'})[cap()];
 const atStore=()=>!duel&&hypot(x-3.5,z-6.8)<=3;
-const upgrades=['tote','basket','big'];
-function unlocked(id){let i=upgrades.indexOf(id);return i<0||cap()===[10,18,28][i]}
+const upgrades=['tote','basketSmall','basket','basketWide','big','basketMax'];
+const containerCaps={sack:10,tote:18,basketSmall:22,basket:28,basketWide:36,big:46,basketMax:64};
+const predecessor={basketSmall:'tote',basket:'tote',basketWide:'basket',big:'basket',basketMax:'big'};
+function unlocked(id){return !predecessor[id]||owns(predecessor[id])}
 let stride=0,pace=0,gesture=null;
 function animateUse(kind,item){if(zoom)toggleScope();if(mapMode)mapBtn.onclick();gesture={kind,item,knife:blade(),elapsed:0,length:kind==='pick'?1.25:1.55}}
 
 let profile=fresh(),revision=0,forest=null,turn=0,tilt=0,duel=false,peer,link,host=false,deadline=0,other=0,lastSent=0,finished=false;
 try{let data=JSON.parse(localStorage.getItem('trop3'));if(data&&Array.isArray(data.gear)&&Number.isFinite(data.money)&&Number.isFinite(data.xp))profile=data}catch{}
 profile.salvage??=fresh().salvage;
-profile.stock??=fresh().stock;
+profile.stock??=fresh().stock;while(profile.stock.length<4)profile.stock.push(0);profile.equipped??={};
 let health=100,stamina=100,food=100,water=100,resting=false,boostUntil=0;
-const provisionsList=[['Kanapka',6,'+55 sytości, +20 kondycji, +25 zdrowia'],['Woda',3,'+60 nawodnienia'],['Izotonik',12,'+30 wody i kondycji · 12 s biegu bez zmęczenia']];
+let soloRun=false,endReason='',hurtUntil=0;
+const soloBounds={x:90,z:190},duelBounds={x:72,z:153};
+const mapBounds=()=>soloRun?soloBounds:duelBounds;
+function syncVitals(){
+ $('hp').hidden=soloRun;$('hpSegments').hidden=!soloRun;
+ const segments=Math.max(0,Math.ceil(health/25));
+ $('hpSegments').setAttribute('data-segments',String(segments));$('hpSegments').setAttribute('aria-valuenow',String(segments));
+ $('hp').value=health;$('energy').value=stamina;$('meal').value=food;$('drink').value=water;
+}
+function movementPenalty(){
+ if(!soloRun)return 1;
+ return 1-.2*Math.max(0,1-food/50)-.2*Math.max(0,1-water/50)
+}
+function endSolo(reason){
+ if(!soloRun||ended)return;
+ ended=true;endReason=reason;syncVitals();showPanel('end')
+}
+function takeDamage(amount,reason){
+ health=Math.max(0,health-amount);syncVitals();
+ if(soloRun&&health===0)endSolo(reason)
+}
+const provisionsList=[['Kanapka',6,'+55 sytości, +20 kondycji'],['Woda',3,'+60 nawodnienia'],['Izotonik',12,'+30 wody i kondycji · 12 s biegu bez zmęczenia'],['Plaster',9,'+1 segment zdrowia (25%)']];
 function purchase(i){
  const cost=provisionsList[i][1];
  if(!atStore()||profile.money<cost)return false;
  profile.money-=cost;profile.stock[i]++;save();return true
 }
-function usable(i){return active&&!ended&&profile.stock[i]>0&&[food<100||stamina<100||health<100,water<100,time>=boostUntil][i]}
+function usable(i){return active&&!ended&&profile.stock[i]>0&&[food<100||stamina<100,water<100,time>=boostUntil,health<100][i]}
 function consume(i){
  if(!usable(i))return false;
- profile.stock[i]--;if(i===0)health=Math.min(100,health+25);animateUse('use',i);
- food=Math.min(100,food+[55,0,0][i]);water=Math.min(100,water+[0,60,30][i]);
- stamina=Math.min(100,stamina+[20,0,30][i]);if(i===2)boostUntil=time+12;
- save();return true
+ profile.stock[i]--;if(i===3)health=Math.min(100,health+25);animateUse(i===3?'bandage':'use',i);
+ food=Math.min(100,food+[55,0,0,0][i]);water=Math.min(100,water+[0,60,30,0][i]);
+ stamina=Math.min(100,stamina+[20,0,30,0][i]);if(i===2)boostUntil=time+12;
+ syncVitals();save();return true
 }
 function exert(dt,wants){
  if(!active)return false;
  if(stamina>=25)resting=false;
  const run=!!wants&&!resting;
- const strain=1+(100-health)*.005+(100-food)*.004+(100-water)*.006;
- food=Math.max(0,food-dt*(run?.65:.32));water=Math.max(0,water-dt*(run?.95:.45)*(owns('hat')?.75:1));
+ const strain=(1+(100-health)*.005+(100-food)*.004+(100-water)*.006)*shirtStrain();
+ food=Math.max(0,food-dt*(soloRun?(run?.25:.12):(run?.65:.32)));water=Math.max(0,water-dt*(soloRun?(run?.36:.18):(run?.95:.45))*headWaterFactor());
  stamina=Math.max(0,Math.min(100,stamina+dt*(run?(time<boostUntil?0:-9*strain):7/strain)));
  if(stamina===0)resting=true;
- $('hp').value=health;$('energy').value=stamina;$('meal').value=food;$('drink').value=water;
+ syncVitals();
  $('boost').textContent=time<boostUntil?'Izotonik · '+Math.ceil(boostUntil-time)+' s':resting?'Złap oddech':water<25?'Napij się':food<25?'Zjedz coś' :'';
  return run
 }
@@ -116,7 +139,32 @@ function refundRetiredSpray(p){
 if(refundRetiredSpray(profile))save();
 
 const gear=[['tote','Torba płócienna · 18 miejsc',12,1],['basket','Kosz wiklinowy · 28 miejsc',25,1],['knife','Nożyk · +25% do ceny grzybów',45,1],['boots','Buty · mniej poślizgu, szybszy bieg',65,2],['big','Kosz wyprawowy · 46 miejsc',110,3],['guide','Lupa · ostrzega przed złą zdobyczą',80,2]];
-gear.push(['optics','Lornetka · przybliżenie 3×',35,1],['hat','Czapka · wolniejsza utrata wody',18,1],['pants','Spodnie terenowe · zachowujesz zbiory po potknięciu',28,1],['ruck','Plecak trekkingowy · +10 miejsc na odpady',25,1],['ranger','Nóż leśnika · +40% do ceny grzybów',55,1]);
+gear.push(['optics','Lornetka · przybliżenie 3×',35,1],['hat','Czapka · o 25% mniejsza utrata wody',18,1],['pants','Spodnie terenowe · zachowujesz zbiory po potknięciu',28,1],['ruck','Plecak trekkingowy · 20 miejsc na odpady',25,1],['ranger','Nóż leśnika · +40% do ceny grzybów',55,1],
+ ['boonie','Kapelusz terenowy · o 35% mniejsza utrata wody',45,2],['raincap','Czapka wodoodporna · o 45% mniejsza utrata wody',80,3],
+ ['shirt','Koszulka bawełniana · o 8% mniejsze zmęczenie',25,1],['techshirt','Koszulka techniczna · o 20% mniejsze zmęczenie',75,3],['vest','Kamizelka terenowa · o 25% mniejsze zmęczenie',135,4],
+ ['trekpants','Spodnie trekkingowe · chronią zbiory i skracają potknięcie o 35%',85,2],['rainpants','Spodnie przeciwdeszczowe · chronią zbiory i zmniejszają poślizg',140,4],
+ ['trekboots','Buty trekkingowe · bieg 7,5 m/s, mniej poślizgu',115,3],['rainboots','Buty wodoodporne · bieg 8 m/s, brak kary za deszcz',190,4],
+ ['basketSmall','Koszyk mały · 22 miejsca',22,1],['basketWide','Kosz szeroki · 36 miejsc',65,2],['basketMax','Kosz XL · 64 miejsca',210,4],
+ ['ruckSmall','Plecak kompaktowy · 15 miejsc na odpady',14,1],['ruckMax','Plecak wyprawowy · 30 miejsc na odpady',95,3]);
+const gearGroups={hat:['hat','boonie','raincap'],shirt:['shirt','techshirt','vest'],pants:['pants','trekpants','rainpants'],boots:['boots','trekboots','rainboots'],ruck:['ruckSmall','ruck','ruckMax'],vessel:upgrades,guide:['guide'],optics:['optics']};
+const groupFor=id=>Object.keys(gearGroups).find(k=>gearGroups[k].includes(id));
+function activeGear(group){
+ if(duel)return group==='vessel'?'sack':null;
+ const ids=gearGroups[group]||[],chosen=profile.equipped?.[group];
+ if(chosen==='sack'&&group==='vessel')return chosen;
+ if(chosen&&ids.includes(chosen)&&owns(chosen))return chosen;
+ return ids.filter(owns).at(-1)||(group==='vessel'?'sack':null)
+}
+function equipGear(group,id){
+ if(duel||!(group==='vessel'&&id==='sack')&&(!gearGroups[group]?.includes(id)||!owns(id)))return false;
+ if(group==='vessel'&&goods.length>(containerCaps[id]||10)||group==='ruck'&&trash.length>({ruckSmall:15,ruck:20,ruckMax:30}[id]||10))return false;
+ profile.equipped??={};profile.equipped[group]=id;save();return true
+}
+const headWaterFactor=()=>({hat:.75,boonie:.65,raincap:.55}[activeGear('hat')]||1);
+const shirtStrain=()=>({shirt:.92,techshirt:.8,vest:.75}[activeGear('shirt')]||1);
+const runSpeed=()=>({boots:7,trekboots:7.5,rainboots:8}[activeGear('boots')]||6);
+const rainFactor=()=>!rain?1:activeGear('boots')?1:activeGear('pants')==='rainpants'?.92:.8;
+const slippery=()=>rain&&!activeGear('boots')&&activeGear('pants')!=='rainpants';
 const knives={basic:['Scyzoryk',1],knife:['Nożyk grzybiarza',1.25],ranger:['Nóż leśnika',1.4]};
 const blade=()=>profile.blade==='basic'?'basic':profile.blade&&knives[profile.blade]&&owns(profile.blade)?profile.blade:owns('ranger')?'ranger':owns('knife')?'knife':'basic';
 function equip(id){if(!Object.hasOwn(knives,id)||id!=='basic'&&!owns(id)||duel)return false;profile.blade=id;save();return true}
@@ -124,17 +172,20 @@ const needs={hat:{bottle:1},pants:{tire:1},ruck:{bottle:1,can:1},ranger:{can:2,b
 const material={can:'Metal',bottle:'Tworzywo',tire:'Guma'};
 const parts=id=>Object.entries(needs[id]||{});
 const enough=id=>parts(id).every(([k,n])=>profile.salvage[k]>=n);
-const wasteCap=()=>owns('ruck')?20:10;
+const wasteCap=()=>({ruckSmall:15,ruck:20,ruckMax:30}[activeGear('ruck')]||10);
 function buy(id){let row=gear.find(v=>v[0]===id);if(!row||duel||owns(id)||profile.money<row[2]||level()<row[3]||!atStore()||!unlocked(id)||!enough(id))return false;
  for(const [k,n] of parts(id))profile.salvage[k]-=n;
- profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;save();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'store'}));return true}
-let bagTab='equipment',selectedSlot=0;
-const slots=[['hat','Czapka'],['pants','Spodnie'],['boots','Buty'],['ruck','Plecak'],['vessel','Pojemnik'],['guide','Lupa'],['optics','Lornetka']];
+ const group=groupFor(id),current=group?activeGear(group):null;
+ profile.money-=row[2];profile.gear.push(id);if(knives[id])profile.blade=id;else if(group&&gearGroups[group].indexOf(id)>gearGroups[group].indexOf(current))equipGear(group,id);save();if(typeof CustomEvent!=='undefined')window.dispatchEvent?.(new CustomEvent('vendor-transaction',{detail:'store'}));return true}
+let bagTab='equipment',selectedSlot=0,selectedGear='';
+const slots=[['hat','Nakrycie głowy'],['shirt','Koszulka'],['pants','Spodnie'],['boots','Buty'],['ruck','Plecak'],['vessel','Pojemnik'],['guide','Lupa'],['optics','Lornetka']];
 const itemIndex={hat:0,ruck:1,pants:2,boots:3,sack:4,tote:5,basket:6,big:7,guide:8,optics:9,basic:10,knife:11,ranger:12,sandwich:13,water:14,isotonic:15};
-const provisionArt=['sandwich','water','isotonic'];
-const vesselArt=()=>({10:'sack',18:'tote',28:'basket',46:'big'})[cap()];
+const provisionArt=['sandwich','water','isotonic','bandage'];
+const extraItemIndex={bandage:0,boonie:1,raincap:2,shirt:3,techshirt:4,trekpants:5,rainpants:6,trekboots:7,rainboots:8,basketSmall:9,basketWide:10,basketMax:11,ruckSmall:12,ruckMax:13,vest:14};
+const vesselArt=()=>activeGear('vessel')||'sack';
 const inventoryTabs=[['equipment','Wyposażenie'],['knives','Noże'],['provisions','Prowiant'],['harvest','Zbiory'],['waste','Odpady'],['materials','Materiały']];
 function itemPicture(id){
+ if(Object.hasOwn(extraItemIndex,id)){const i=extraItemIndex[id];return '<span aria-hidden="true" class="item-photo equipment-photo extra-item-photo" style="--sx:'+(i%4*100/3)+'%;--sy:'+(Math.floor(i/4)*100/3)+'%"></span>'}
  if(Object.hasOwn(itemIndex,id)){const i=itemIndex[id];return '<span aria-hidden="true" class="item-photo equipment-photo" style="--sx:'+(i%4*100/3)+'%;--sy:'+(Math.floor(i/4)*100/3)+'%"></span>'}
  if(Object.hasOwn(spriteIndex,id)){const i=spriteIndex[id];return '<span aria-hidden="true" class="item-photo mushroom-photo" style="--sx:'+(i%4*100/3)+'%;--sy:'+(Math.floor(i/4)*50)+'%"></span>'}
  const index={bottle:8,tire:9,can:10}[id];
@@ -144,30 +195,41 @@ function itemPicture(id){
 function cardContent(id,title,info,price=''){
  return itemPicture(id)+'<span class="item-label"><strong>'+title+'</strong><small>'+info+'</small></span>'+(price?'<b class="item-price">'+price+'</b>':'')
 }
-function provisionCards(shop=false){
+function provisionCards(shop=false,medical=false){
  return provisionsList.map(([name,cost,effect],i)=>{
+ if(medical!==(i===3))return '';
  const enabled=shop?atStore()&&profile.money>=cost:usable(i);
  return '<button class="item-card provision-card" '+(shop?'data-purchase':'data-consume')+'="'+i+'" '+(enabled?'':'disabled')+'>'+cardContent(provisionArt[i],name,effect,shop?cost+' monet':'× '+profile.stock[i])+'</button>'
  }).join('')
 }
 function equipmentCard([id,name]){
- const key=id==='vessel'?vesselArt():id,have=id==='vessel'||owns(id),title=id==='vessel'?bagName():name;
- const hint=id==='vessel'?bagName()+' · '+cap()+' miejsc':gear.find(g=>g[0]===id)[1];
- return '<button class="item-card gear-card '+(have?'worn':'vacant')+'" data-slot="'+id+'" title="'+hint+'" aria-label="'+title+(have?' · na wyposażeniu':' · brak')+'">'+cardContent(key,title,have?(id==='vessel'?cap()+' miejsc':'Na wyposażeniu'):'Brak')+'</button>'
+ const key=activeGear(id),have=!!key,art=key||gearGroups[id][0]||id;
+ const row=gear.find(g=>g[0]===key),title=id==='vessel'?bagName():row?.[1].split(' · ')[0]||name;
+ const hint=id==='vessel'?bagName()+' · '+cap()+' miejsc':row?.[1]||name;
+ return '<button class="item-card gear-card '+(have?'worn':'vacant')+'" data-slot="'+id+'" aria-pressed="'+(selectedGear===id)+'" title="'+hint+'" aria-label="'+title+(have?' · na wyposażeniu':' · brak')+'">'+cardContent(art,title,have?(id==='vessel'?cap()+' miejsc':'Na wyposażeniu'):'Brak')+'</button>'
+}
+function equipmentVariants(){
+ if(!selectedGear)return '<p class="item-detail">Wybierz element, aby zmienić wyposażenie i sprawdzić jego bonusy.</p>';
+ const ids=selectedGear==='vessel'?['sack',...gearGroups[selectedGear]]:gearGroups[selectedGear]||[];
+ return '<section class="variant-section"><h3>'+slots.find(([id])=>id===selectedGear)[1]+'</h3>'+ids.map(id=>{
+ const row=gear.find(g=>g[0]===id),name=row?.[1]||'Worek · 10 miejsc',have=id==='sack'||owns(id),on=activeGear(selectedGear)===id;
+ const [title,effect]=name.split(' · ');
+ return '<button data-equip-gear="'+id+'" class="item-card variant-card" '+(have&&!on&&!duel?'':'disabled')+'>'+cardContent(id,title,effect||'',on?'Założono':have?'Załóż':'Sklep')+'</button>'
+ }).join('')+'<p class="item-detail" id="gearHint">Bonusy wariantów z jednego slotu nie sumują się.</p></section>'
 }
 function showItems(){
  const totals={provisions:profile.stock.reduce((a,b)=>a+b,0),harvest:goods.length,waste:trash.length,materials:Object.values(profile.salvage).reduce((a,b)=>a+b,0)};
  const tabs=inventoryTabs.filter(([k])=>k!=='materials'||!duel).map(([k,label])=>'<button data-tab="'+k+'" aria-pressed="'+(k===bagTab)+'">'+label+(Object.hasOwn(totals,k)?' <b>'+totals[k]+'</b>':'')+'</button>').join('');
  let content='';
  if(bagTab==='equipment'){
- content='<div class="sectionLabel">Ubranie <b>POZ. '+level()+'</b></div><div class="equipment-grid">'+slots.slice(0,3).map(equipmentCard).join('')+'</div><div class="sectionLabel separated">Sprzęt terenowy</div><div class="equipment-grid">'+slots.slice(3).map(equipmentCard).join('')+'</div><p id="gearHint" class="item-detail">Wybierz przedmiot, aby sprawdzić jego właściwości.</p>'
+ content='<div class="sectionLabel">Ubranie <b>POZ. '+level()+'</b></div><div class="equipment-grid">'+slots.slice(0,4).map(equipmentCard).join('')+'</div><div class="sectionLabel separated">Sprzęt terenowy</div><div class="equipment-grid">'+slots.slice(4).map(equipmentCard).join('')+'</div>'+equipmentVariants()
  }else if(bagTab==='knives'){
  content='<div class="sectionLabel">Noże <b>Premia w skupie</b></div><div id="knives" class="equipment-grid">'+Object.entries(knives).map(([k,[name,factor]])=>{
   const have=k==='basic'||owns(k),on=k===blade();
   return '<button data-blade="'+k+'" class="item-card gear-card '+(on?'selected':have?'worn':'vacant')+'" '+(have&&!on&&!duel?'':'disabled')+'>'+cardContent(k,name,(on?'Założono':have?'Załóż':'Brak')+' · +'+Math.round((factor-1)*100)+'%')+'</button>'
  }).join('')+'</div>'
  }else if(bagTab==='provisions'){
- content='<div class="sectionLabel">Prowiant <b>'+totals.provisions+' szt.</b></div><div class="provision-grid">'+provisionCards()+'</div><p class="item-detail">Wybierz prowiant, aby go użyć, gdy jest potrzebny.</p>'
+ content='<div class="sectionLabel">Prowiant <b>'+totals.provisions+' szt.</b></div><div class="provision-grid">'+provisionCards()+'</div><div class="sectionLabel separated">Apteczka</div><div class="provision-grid">'+provisionCards(false,true)+'</div><p class="item-detail">Wybierz prowiant lub plaster, aby go użyć, gdy jest potrzebny.</p>'
  }else if(bagTab==='materials'){
  content='<div class="sectionLabel">Materiały z odzysku</div><div class="equipment-grid">'+Object.entries(material).map(([id,name])=>'<div class="item-card gear-card">'+cardContent(id,name,'Odzysk',String(profile.salvage[id]))+'</div>').join('')+'</div>'
  }else{
@@ -189,19 +251,20 @@ $('inventory').onclick=e=>{
  if(d.cell!==undefined){selectedSlot=Number(d.cell);showItems();return}
  if(d.blade){equip(d.blade);showItems();return}
  if(d.consume!==undefined){if(consume(Number(d.consume)))closePanel();summary();return}
- if(d.slot){$('gearHint').textContent=b.title+(b.classList.contains('vacant')?' · kup w sklepiku':'')}
+ if(d.slot){selectedGear=d.slot;showItems();return}
+ if(d.equipGear){if(equipGear(selectedGear,d.equipGear))showItems();else $('gearHint').textContent='Najpierw opróżnij część pojemnika lub plecaka.'}
 };
 function storeCards(){
- const groups=[['Pojemniki',upgrades],['Noże',['knife','ranger']],['Wyposażenie',['hat','ruck','pants','boots','guide','optics']]];
+ const groups=[['Pojemniki',upgrades],['Noże',['knife','ranger']],['Nakrycia głowy',gearGroups.hat],['Koszulki i kamizelki',gearGroups.shirt],['Spodnie',gearGroups.pants],['Obuwie',gearGroups.boots],['Plecaki',gearGroups.ruck],['Akcesoria',['guide','optics']]];
  return groups.map(([label,ids])=>'<section class="shop-group"><h2>'+label+'</h2><div class="shop-grid">'+ids.map(id=>{
- const [,name,cost,lvl]=gear.find(row=>row[0]===id),have=owns(id)||upgrades.includes(id)&&cap()>=[18,28,46][upgrades.indexOf(id)];
+ const [,name,cost,lvl]=gear.find(row=>row[0]===id),have=owns(id);
  const [title,effect]=name.split(' · ');let desc=effect||'';
  if(!have&&level()<lvl)desc+=' · poz. '+lvl;
- if(!have&&!unlocked(id))desc+=' · kup poprzedni pojemnik';
+ if(!have&&!unlocked(id))desc+=' · wymaga: '+gear.find(g=>g[0]===predecessor[id])[1].split(' · ')[0];
  if(!have&&needs[id])desc+=' · '+parts(id).map(([k,n])=>material[k]+' '+profile.salvage[k]+'/'+n).join(' · ');
  const enabled=atStore()&&enough(id)&&unlocked(id)&&!have&&profile.money>=cost&&level()>=lvl;
  return '<button class="item-card shop-card" data-buy="'+id+'" '+(enabled?'':'disabled')+'>'+cardContent(id,title,desc,have?'Posiadasz':cost+' monet')+'</button>'
- }).join('')+'</div></section>').join('')+'<section class="shop-group"><h2>Prowiant</h2><div class="shop-grid">'+provisionCards(true)+'</div></section>'
+ }).join('')+'</div></section>').join('')+'<section class="shop-group"><h2>Prowiant</h2><div class="shop-grid">'+provisionCards(true)+'</div></section><section class="shop-group"><h2>Apteczka</h2><div class="shop-grid">'+provisionCards(true,true)+'</div></section>'
 }
 $('wares').onclick=e=>{
  const d=e.target.closest('button')?.dataset;if(!d)return;
@@ -218,8 +281,11 @@ function summary(){
  $('shopBalance').textContent=profile.money+' monet';$('endSummary').textContent=$('summary').textContent;
  $('notice').textContent=duel?'W rywalizacji każdy ma worek na 10 sztuk.':atStore()?'Zakupy zostają na kolejne wyprawy. Oddaj odpady do pojemnika przy skupie, żeby odzyskać materiały.':'Podejdź do sklepiku obok skupu · '+Math.ceil(hypot(x-3.5,z-6.8))+' m. Tu możesz przejrzeć ceny.';
  $('wares').innerHTML=storeCards();
- $('statusFood').textContent='Zdrowie '+health+'% · Kondycja '+Math.ceil(stamina)+'% · Sytość '+Math.ceil(food)+'% · Woda '+Math.ceil(water)+'%';
- $('pack').innerHTML=provisionCards();
+ $('endReason').textContent=endReason;
+ $('progressSummary').hidden=duel;
+ $('progressSummary').innerHTML=duel?'':'<strong>Rozwój gracza · poziom '+level()+'</strong><progress aria-label="Postęp do kolejnego poziomu" max="100" value="'+profile.xp%100+'"></progress><small>'+profile.xp%100+' / 100 PD do następnego poziomu</small><p>'+ (level()<2?'Poziom 2: buty, lupa, kapelusz, spodnie trekkingowe i szerszy kosz.':level()<3?'Poziom 3: kosz wyprawowy, większy plecak, koszulka techniczna i inne ulepszenia.':level()<4?'Poziom 4: kosz XL, kamizelka i sprzęt przeciwdeszczowy.':'Wszystkie obecne wymagania poziomu odblokowane.')+'</p><small>Sprzedaż grzybów daje PD według ich wartości bazowej. Poziom odblokowuje zakupy; sam nie zwiększa statystyk.</small>';
+ $('statusFood').textContent='Zdrowie '+(soloRun?Math.ceil(health/25)+'/4':health+'%')+' · Kondycja '+Math.ceil(stamina)+'% · Sytość '+Math.ceil(food)+'% · Woda '+Math.ceil(water)+'%';
+ $('pack').innerHTML=provisionCards()+'<h2>Apteczka</h2>'+provisionCards(false,true);
  $('atlas').innerHTML=Object.entries(species).map(([id,[name,v]])=>'<div class="item-card atlas-card">'+cardContent(id,name,v>0?v+' monet':['fly','pale'].includes(id)?'Trujący w grze':'Niejadalny w grze')+'</div>').join('');
  if($('join'))$('botPlay').disabled=$('human').disabled=$('join').disabled=$('host').disabled=active||!!peer||!ready;
  $('solo').disabled=$('duelMode').disabled=$('friendsMode').disabled=!ready||!!peer;$('loadingState').textContent=ready?'Gotowe do wyprawy':'Wczytywanie lasu…';
@@ -257,7 +323,7 @@ function moveBot(now){
 $('botPlay').onclick=startBot;
 $('human').onclick=()=>{$('online').hidden=false;$('human').setAttribute('aria-expanded','true')};
 function beginDuel(){
- if(active||duel)return;if(zoom)toggleScope();duel=active=entered=true;profile=fresh();deadline=Date.now()+240000;resetInputs();$('panel').close()
+ if(active||duel)return;if(zoom)toggleScope();duel=active=entered=true;profile=fresh();clock=240;deadline=Date.now()+240000;syncVitals();resetInputs();$('panel').close()
 }
 function result(){
  $('versus').textContent=(finished&&ended?(points===other?'Remis':points>other?'Wygrana':'Przegrana') :bot?'Ty i bot':'Ty i rywal')+' · '+points+' : '+other+(bot&&ended?' · Bot':'')
@@ -352,7 +418,15 @@ for(let j=0;j<236;j++){
 for(let i=0;i<15;i++){let b=i*2.4,r=15+R()*53;add(i%2?'boar':'bee',sin(b)*r,75+cos(b)*r)}
 add('store',3.5,6.8,1);
 add('car',-3.8,-4.5,4.25);add('car',-8.65,-4.5,4.25);add('parking',-1.44,-4.5,1);add('trail',1.5,9.5,2.1);
-for(const side of [-1,1])for(let n=0;n<6;n++)add('post',side*(1.16+1.85*n),7.65,.21);
+// Leave access gaps at both shops and the recycling point. The clearance
+// includes the roof overhang and the radius of the boundary post.
+function clearPost(X,Z){
+ return !things.some(o=>['shop','store','bin'].includes(o.type)&&Math.abs(o.x-X)<({shop:2.2,store:1.55,bin:.9}[o.type])&&Math.abs(o.z-Z)<({shop:1.65,store:1.35,bin:.9}[o.type]))
+}
+for(const side of [-1,1])for(let n=0;n<6;n++){
+ const X=side*(1.16+1.85*n),Z=7.65;
+ if(clearPost(X,Z))add('post',X,Z,.21)
+}
 function setPool(limit,trashLimit){
  let count=0,waste=0;
  for(const o of things){
@@ -386,6 +460,49 @@ function moveAnimal(o,dt){
  o.stride+=distance*(o.type==='deer'?2.9:4.7)
 }
 setPool(120,34);
+// Static forest extension is generated once. The original duel pool is unchanged.
+for(let j=0;j<1750;j++){
+ const X=R()*216-108,Z=R()*216-14;
+ if(Math.abs(X)<87&&Z<160||Z<forestEdge||Math.abs(X-2*sin(Z*.18))<2.6)continue;
+ add('tree',X,Z,6+R()*6)
+}
+const regrowDelay=()=>30+Math.random()*45;
+let nextRegrowCheck=0;
+function placeSoloMushroom(o,initial=false){
+ for(let attempt=0;attempt<(initial?300:100);attempt++){
+  const X=(Math.random()*2-1)*(soloBounds.x-1),Z=11+Math.random()*(soloBounds.z-12);
+  if(hypot(X-x,Z-z)<15||!initial&&hypot(X-o.x,Z-o.z)<15)continue;
+  if(things.some(q=>{
+   if(q===o||q.gone)return false;
+   const clearance=species[q.type]?7.2:q.type==='tree'?1.05:parkingTypes.has(q.type)?2.5:1.5;
+   return (X-q.x)**2+(Z-q.z)**2<clearance**2
+  }))continue;
+  const type=Math.random()<1/41?'gold':spawnKinds[Math.floor(Math.random()*spawnKinds.length)];
+  const grams=Math.round(avgMass[type]*(.39+1.5*Math.random()));
+  Object.assign(o,{type,x:X,z:Z,grams,size:bodyScale(grams),i:Math.floor(Math.random()*9),gone:false,cut:false,cool:0,regrowsAt:0});
+  revision++;return true
+ }
+ return false
+}
+function startSoloWorld(){
+ soloRun=true;clock=Infinity;setPool(188,50);
+ const pool=things.filter(o=>species[o.type]);
+ for(const o of pool){o.gone=true;o.cut=false;o.regrowsAt=0}
+ for(const o of pool)if(!placeSoloMushroom(o,true))o.regrowsAt=time+2;
+ nextRegrowCheck=time+1;mapStamp=-1;
+}
+function scheduleRegrowth(o){
+ if(soloRun&&species[o.type]&&!o.dropped)o.regrowsAt=time+regrowDelay()
+}
+function regrowMushrooms(){
+ if(!soloRun||time<nextRegrowCheck)return;
+ nextRegrowCheck=time+1;
+ for(let i=things.length-1;i>=0;i--){
+  const o=things[i];if(!species[o.type])continue;
+  if(o.dropped){if(o.gone||time>=o.dropExpires){things.splice(i,1);revision++}continue}
+  if(o.gone&&o.regrowsAt&&time>=o.regrowsAt&&!placeSoloMushroom(o))o.regrowsAt=time+5
+ }
+}
 function syncScope(){
  const button=$('scope'),label=zoom?'Odsuń 1×':owns('optics')?'Lornetka 3×':'Widok 1×';
  button.hidden=!entered||ended;if(button.ariaPressed!==String(zoom))button.ariaPressed=String(zoom);
@@ -425,7 +542,7 @@ function ringSale(){
 let view='main',entered=false,dialogTarget=null;
 const viewIds={main:['mainView'],match:['match'],cup:['cupView'],inventory:['inventory'],install:['installView'],provisions:['provisions'],store:['shopTab'],shop:['transaction'],bin:['transaction'],pause:['pauseView'],settings:['settingsView'],atlas:['atlasView'],help:['helpView'],end:['endView']};
 const titles={main:'Leśny Trop',match:'Pojedynek',cup:'Turnieje',inventory:'Plecak',install:'Dodaj do telefonu',provisions:'Prowiant',store:'Sklepik',shop:'Skup grzybów',bin:'Pojemnik na odpady',pause:'Twoja wyprawa',settings:'Ustawienia',atlas:'Atlas i ceny',help:'Jak grać',end:'Koniec wyprawy'};
-function resetInputs(){turn=tilt=jx=jy=vx=vz=0;keys={};drag=null;fast=false;$('run').classList?.remove('on');$('run').setAttribute?.('aria-pressed','false');resetSticks()}
+function resetInputs(){turn=tilt=jx=jy=vx=vz=0;keys={};drag=null;fast=false;syncRun();resetSticks()}
 function showPanel(mode,object=null){
  if(zoom)resetView();view=mode;dialogTarget=object;
  const panel=$('panel');panel.className=mode;panel.dataset&&(panel.dataset.view=mode);
@@ -441,7 +558,7 @@ function showPanel(mode,object=null){
 function cancelPeer(){if(peer&&!duel){const old=peer;peer=null;link=null;old.destroy();$('room').textContent=''}}
 function closePanel(){if(ended)return;if(!entered){cancelPeer();showPanel('main');return}resetInputs();$('panel').close()}
 function pause(){if(!ended)showPanel('pause')}
-function enterSolo(){if(!ready||peer||entered)return;entered=active=true;resetInputs();$('panel').close()}
+function enterSolo(){if(!ready||peer||entered)return;entered=active=true;startSoloWorld();syncVitals();resetInputs();$('panel').close()}
 $('panel').onclose=()=>{resetInputs();cancelPeer();if(!entered&&!ended&&!$('panel').open)showPanel('main')};
 $('panel').addEventListener?.('cancel',e=>{e.preventDefault();closePanel()});
 $('solo').onclick=enterSolo;
@@ -451,7 +568,7 @@ $('menuSettings').onclick=$('pauseSettings').onclick=()=>showPanel('settings');
 $('atlasButton').onclick=()=>showPanel('atlas');$('helpButton').onclick=()=>showPanel('help');
 $('vitals').onclick=()=>{if(!ended)showPanel('provisions')};
 $('wallet').onclick=()=>{if(!ended)showPanel('store')};
-$('bag').onclick=()=>{if(ended)return;if(duel&&bagTab==='materials')bagTab='equipment';selectedSlot=0;showPanel('inventory')};
+$('bag').onclick=()=>{if(ended)return;if(duel&&bagTab==='materials')bagTab='equipment';selectedSlot=0;selectedGear='';showPanel('inventory')};
 $('resetView').onclick=$('pauseViewReset').onclick=()=>{resetView();if(entered&&!ended)closePanel()};
 $('closeBag').onclick=$('resume').onclick=closePanel;
 $('info').onclick=pause;$('reset').onclick=()=>{if(ended||typeof confirm==='undefined'||confirm('Zakończyć wyprawę i wrócić do menu?'))location.reload()};$('sound').onclick=()=>{voice=!voice;summary();if(!voice)window.speechSynthesis?.cancel()};
@@ -461,6 +578,8 @@ function transactionSummary(){
  $('transactionValue').textContent=selling?cash+' monet':items.length+' szt.';
  $('transactionList').innerHTML=items.length?Object.entries(items.reduce((acc,k)=>(acc[k]=(acc[k]||0)+1,acc),{})).map(([k,n])=>'<div class="receipt-row">'+itemPicture(k)+'<span>'+names[k]+'</span><b>× '+n+'</b></div>').join(''):'<p>Nie masz nic do oddania.</p>';
  $('confirmTransaction').textContent=selling?'Sprzedaj zbiory':'Oddaj odpady';$('confirmTransaction').disabled=!items.length;
+ $('priceList').hidden=!selling;if(!selling)$('priceList').open=false;
+ if(selling)$('priceTable').innerHTML='<p>Ceny za sztukę · premia twojego noża: +'+Math.round((knives[blade()][1]-1)*100)+'%. PD naliczane od wartości bazowej.</p>'+Object.entries(species).filter(([,v])=>v[1]>0).sort((a,b)=>b[1][1]-a[1][1]).map(([id,[name,price]])=>'<div class="price-row">'+itemPicture(id)+'<strong>'+name+'</strong><b>'+price+' monet</b></div>').join('')+'<p>Niejadalne gatunki: skup ich nie przyjmuje.</p>';
  $('transactionNote').textContent=selling?'Otrzymasz '+base+' punktów i PD.':duel?'Każda sztuka daje 3 pkt.':'Odzyskane materiały trafią do plecaka.'
 }
 function completeTransaction(){
@@ -471,37 +590,93 @@ function completeTransaction(){
  revision++;target=null;closePanel()
 }
 $('confirmTransaction').onclick=()=>completeTransaction();
-$('run').onclick=()=>{fast=!fast;$('run').classList.toggle('on',fast);$('run').setAttribute('aria-pressed',String(fast))};
+function syncRun(sprinting=false){
+ const el=$('run'),armed=fast||!!keys.ShiftLeft||!!keys.ShiftRight;
+ el.classList?.toggle('on',armed);el.classList?.toggle('sprinting',sprinting);el.classList?.toggle('recovering',armed&&resting);el.setAttribute('aria-pressed',String(armed));
+ const label=armed?(resting?'Odpoczynek':sprinting?'BIEGNIESZ':'Bieg wł.'):'Bieg';
+ if(el.textContent!==label)el.textContent=label
+}
+function toggleRun(){if(!entered||ended||$('panel').open)return;fast=!fast;syncRun()}
+let lastRunTouch=0;
+$('run').onpointerdown=e=>{
+ if(!['touch','pen'].includes(e.pointerType))return;
+ e.preventDefault();e.stopPropagation();lastRunTouch=Date.now();toggleRun();
+ try{e.currentTarget.setPointerCapture(e.pointerId)}catch{}
+};
+$('run').onpointerup=$('run').onpointercancel=e=>{if(['touch','pen'].includes(e.pointerType))lastRunTouch=Date.now()};
+$('run').onclick=e=>{if(e&&e.detail!==0&&Date.now()-lastRunTouch<700)return;toggleRun()};
 function action(){
  if(!entered||!target||ended||blocked>time||$('panel').open)return;
  active=true;let t=target.type;
  if(t==='store'){showPanel('store');return}
  if(t==='shop'||t==='bin'){showPanel(t,target);return}
- else if(value[t]<0){if(['fly','pale'].includes(t))health=Math.max(0,health-15);let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.cut=true;target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.')}
+ else if(value[t]<0){let m=Math.min(profile.money,5),xp=Math.min(profile.xp,10);profile.xp-=xp;profile.money-=m;points=Math.max(0,points-5);target.cut=true;target.gone=true;save();speak('Niejadalny! −'+xp+' PD, −'+m+' monet.');if(['fly','pale'].includes(t))takeDamage(soloRun?25:15,'Koniec wyprawy · utrata zdrowia po zebraniu trującego grzyba.');}
  else if(!value[t]&&trash.length>=wasteCap())speak('Worek na odpady pełny. Wróć do pojemnika.');
  else if(value[t]&&goods.length>=cap())speak('Brak miejsca! Wracam do skupu.');
  else{if(value[t]){target.cut=true;weights.push(target.grams);animateUse('pick',t);gesture.size=target.size}(value[t]?goods:trash).push(t);target.gone=true;speak(t==='gold'?'Złoty borowik! Pięćdziesiąt punktów za okaz!':value[t]?pick(['Ale okaz!','Biorę cię ze sobą!','Tu się schowałeś!']):names[t]+'! Znowu ktoś pomylił las z wysypiskiem.')}
+ if(target.gone)scheduleRegrowth(target);
  revision++;target=null}
 $('action').onclick=action;
+// The warning is a real grace period; only the subsequent chase can hurt.
+// A slower charge than sprint, bounded chase length, and a global hit cooldown
+// ensure the player has a fair chance to get away.
+function stopBoar(o,cooldown){
+ o.until=0;o.warnUntil=0;o.cool=time+cooldown
+}
+function boarStep(o,dt){
+ if(!active||o.cool>time)return '';
+ const d=dist(o);
+ if(z<forestEdge||d>17){if(o.until||o.warnUntil)stopBoar(o,12);return ''}
+ if(!o.until&&!o.warnUntil&&d<=12){
+  o.warnUntil=time+3.5;o.heading=atan2(x-o.x,z-o.z);
+  speak('Uwaga, dzik w pobliżu! Oddal się!',3.5)
+ }
+ if(o.warnUntil){
+  o.heading=atan2(x-o.x,z-o.z);
+  if(time<o.warnUntil)return 'Uwaga, dzik! Oddal się';
+  o.warnUntil=0;if(d>13){stopBoar(o,12);return ''}
+  o.until=time+8
+ }
+ if(!o.until)return '';
+ if(time>=o.until){stopBoar(o,16);return ''}
+ o.heading=atan2(x-o.x,z-o.z);
+ if(d<1.2){
+  if(time<hurtUntil){stopBoar(o,20);return ''}
+  o.attackUntil=time+1.2;hurtUntil=time+6;stopBoar(o,25);
+  if(duel){points=Math.max(0,points-8);takeDamage(18,'');speak('Dzik cię dogonił! Tracisz punkty.')}
+  else{speak('Dzik cię dogonił! −1 segment zdrowia.');takeDamage(25,'Koniec wyprawy · utrata ostatniego segmentu zdrowia.')}
+  return 'Dzik odpuścił'
+ }
+ const bound=mapBounds(),stride=dt*3.0;
+ for(const angle of [0,.5,-.5,1.0,-1.0,1.5,-1.5]){
+  const h=o.heading+angle,X=o.x+sin(h)*stride,Z=o.z+cos(h)*stride;
+  if(Math.abs(X)>bound.x-1||Z<forestEdge+1||Z>bound.z-1)continue;
+  if(things.some(q=>['tree','shop','store','car','post'].includes(q.type)&&hypot(q.x-X,q.z-Z)<(q.type==='tree'?.53:q.type==='post'?.32:2.3)))continue;
+  o.x=X;o.z=Z;o.heading=h;break
+ }
+ return 'Uciekaj przed dzikiem!'
+}
 function step(dt){
- if(active){time+=dt;clock=duel?Math.max(0,(deadline-Date.now())/1000):clock-dt;if(duel){time=240-clock;if(bot)moveBot(time);else sync()}}
- if(clock<=0){ended=true;if(duel){sync(true);if(link||finished)result()}showPanel('end');return}
+ if(active){time+=dt;if(duel){clock=Math.max(0,(deadline-Date.now())/1000);time=240-clock;if(bot)moveBot(time);else sync()}regrowMushrooms()}
+ if(duel&&clock<=0){ended=true;sync(true);if(link||finished)result();showPanel('end');return}
  if(time>alertTime)$('say').textContent='';
  rain=time%55>37;
  syncScope();let down=k=>keys[k]?1:0;
  a+=turn*dt*(zoom?.38:1.22);horizon=Math.max(-H*(zoom?2.2:.4),Math.min(H*(zoom?.74:.58),horizon-(tilt*.6+down('PageDown')-down('PageUp'))*dt*H*.56));a+=(down('ArrowRight')-down('ArrowLeft'))*dt*(zoom?.7:2);
  let f=down('KeyW')+down('ArrowUp')-down('KeyS')-down('ArrowDown')-jy,s=down('KeyD')-down('KeyA')+jx;
- let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));
- let speed=(sprint?(owns('boots')?7:6):3.3)/Math.max(1,hypot(f,s))*(rain&&!owns('boots')?.8:1),mix=1-Math.exp(-dt*(rain&&!owns('boots')?2.3:19));
+ let sprint=exert(dt,blocked<=time&&hypot(f,s)>.1&&(fast||keys.ShiftLeft||keys.ShiftRight));syncRun(sprint);
+ let speed=(sprint?runSpeed():3.3)*movementPenalty()/Math.max(1,hypot(f,s))*rainFactor(),mix=1-Math.exp(-dt*(slippery()?2.3:19));
  vx+=((sin(a)*f+cos(a)*s)*speed-vx)*mix;vz+=((cos(a)*f-sin(a)*s)*speed-vz)*mix;
  const oldX=x,oldZ=z;
- if(blocked<=time){x=Math.max(-72,Math.min(72,x+dt*vx));z=Math.max(-7,Math.min(153,z+dt*vz));if(z<forestEdge)x=Math.max(-11,Math.min(11,x))}
+ const bounds=mapBounds();
+ if(blocked<=time){x=Math.max(-bounds.x,Math.min(bounds.x,x+dt*vx));z=Math.max(-7,Math.min(bounds.z,z+dt*vz));if(z<forestEdge)x=Math.max(-11,Math.min(11,x))}
  const walked=hypot(x-oldX,z-oldZ);
  stride+=walked*3.1;pace+=((Math.min(1,walked/Math.max(.001,dt)/3))-pace)*(1-Math.exp(-dt*12));
  if(gesture&&(gesture.elapsed+=dt)>=gesture.length)gesture=null;
  target=null;let best=1e6,danger='';
  for(let o of things){
  if(o.animal){if(active)moveAnimal(o,dt);continue}
+ if(o.type==='boar'){const warning=boarStep(o,dt);if(warning)danger=warning;if(ended)return;continue}
  if(o.gone||Math.abs(o.x-x)>12||Math.abs(o.z-z)>12)continue;let d=dist(o),t=o.type;
  if((t==='shop'||(t==='store'&&!duel))&&Math.abs(x-o.x)<(t==='shop'?2.05:1.35)&&Math.abs(z-o.z)<(t==='shop'?1.38:1.08)){const hw=t==='shop'?2.05:1.35,hd=t==='shop'?1.38:1.08;if(hw-Math.abs(x-o.x)<hd-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*hw;else z=o.z+Math.sign(z-o.z||1)*hd;d=dist(o)}
  if(t==='car'&&Math.abs(x-o.x)<2.24&&Math.abs(z-o.z)<1.12){if(2.24-Math.abs(x-o.x)<1.12-Math.abs(z-o.z))x=o.x+Math.sign(x-o.x||1)*2.24;else z=o.z+Math.sign(z-o.z||1)*1.12;continue}
@@ -512,25 +687,18 @@ function step(dt){
  if(d<(t==='shop'?3.2:t==='store'?3:2.55)&&(angle<.86||d<1.6||t==='shop'||t==='bin'||t==='store')&&d+(t==='bin'||t==='shop'||t==='store'?0:angle*.5)<best){best=d+(t==='bin'||t==='shop'||t==='store'?0:angle*.5);target=o}
  continue}
  if(!active||o.cool>time)continue;
- if(t==='boar'||t==='bee'){
- if(!o.until&&d<5){o.until=time+8;speak(t==='boar'?'Dzik! Nogi za pas!':'Pszczoły! Sprint!',2)}
- if(!o.until)continue;
- if(d>10||time>o.until){o.until=0;o.cool=time+12;continue}
- danger=t==='boar'?'Uciekaj przed dzikiem!':'Uciekaj przed rojem!';
- o.heading=atan2(x-o.x,z-o.z);
- if(d<1){o.attackUntil=time+1.3;health=Math.max(0,health-(t==='boar'?18:8));if(duel)points=Math.max(0,points-(t==='boar'?8:5));else clock-=t==='boar'?8:5;speak(duel?'Złapany! Tracisz punkty.':t==='boar'?'To ja już sobie pójdę… −8 s':'Au! Miodu nie będzie. −5 s');o.until=0;o.cool=time+14}
- else{const dx=(x-o.x)/d*dt*3.65,dz=(z-o.z)/d*dt*3.65;if(!things.some(q=>['tree','shop','store','car'].includes(q.type)&&hypot(q.x-o.x-dx,q.z-o.z-dz)<(q.type==='tree'?.45:2.3))){o.x+=dx;o.z+=dz}}
- }else if(d<(t==='mos'?1.7:.8)){
+ if(d<(t==='mos'?1.7:.8)){
  o.cool=time+18;
  if(t==='web'){web=time+4;speak('Pająk mnie złapał!')}
  if(t==='poo')speak('nosz k*rwa mać');
- if(t==='root'){blocked=time+.65;let n=goods.length&&!owns('pants')&&R()<.75?Math.ceil(goods.length/3):0;speak(n?'O korzeń! Wypadło grzybów: '+n:'O mało co!');for(let i=0;i<n;i++)add(goods.pop(),x+sin(a+i*.33-.3)*2,Math.max(9,z+cos(a+i*.33-.3)*2),1,weights.pop())}
+ if(t==='root'){blocked=time+(activeGear('pants')==='trekpants'?.42:.65);let n=goods.length&&!activeGear('pants')&&R()<.75?Math.ceil(goods.length/3):0;speak(n?'O korzeń! Wypadło grzybów: '+n:'O mało co!');for(let i=0;i<n;i++){add(goods.pop(),Math.max(-bounds.x+1,Math.min(bounds.x-1,x+sin(a+i*.33-.3)*2)),Math.max(9,Math.min(bounds.z-1,z+cos(a+i*.33-.3)*2)),1,weights.pop());if(soloRun)Object.assign(things.at(-1),{dropped:true,dropExpires:time+120})}}
  }}
+ x=Math.max(-bounds.x,Math.min(bounds.x,x));z=Math.max(-7,Math.min(bounds.z,z));if(z<forestEdge)x=Math.max(-11,Math.min(11,x));
  let diff=atan2(-3.5-x,7.5-z)-a,arrow=['↑','↗','→','↘','↓','↙','←','↖'][(Math.round(diff*4/PI)%8+8)%8];
  $('home').textContent=arrow+' Skup · '+Math.round(hypot(x+3.5,z-7.5))+' m'+(rain?' · 🌧 Ślisko':'');
  $('load').textContent=goods.length+'/'+cap();$('points').textContent=points+' pkt';
- $('score').textContent=Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');
- $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+(bot?' Bot':' Rywal'):blocked>time?'Chwila przerwy…':z<forestEdge?'Parking · wejdź na szlak':Math.abs(x)>71||z>152?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
+ $('score').textContent=soloRun?'Bez limitu':Math.floor(Math.ceil(Math.max(0,clock))/60)+':'+String(Math.ceil(Math.max(0,clock))%60).padStart(2,'0');$('score').className=soloRun?'unlimited-score':'ic-clock';
+ $('dial').style.transform='rotate('+(-a)+'rad)';$('money').textContent=profile.money;$('level').textContent='POZ. '+level();$('goal').textContent=danger||(duel?'Ty '+points+' : '+other+(bot?' Bot':' Rywal'):blocked>time?'Chwila przerwy…':z<forestEdge?'Parking · wejdź na szlak':Math.abs(x)>bounds.x-1||z>bounds.z-1?'Skraj lasu · zawróć':goods.length===cap()?'Brak miejsca · wróć do skupu':!active?'Rusz, by rozpocząć':rain?'Deszcz · śliski szlak':'');
  $('action').disabled=!target||blocked>time;
  const focus=target?.type;
  const actionIcon='ic-'+({shop:'coins',store:'shopping-cart',bin:'trash'}[focus]||(names[focus]&&!species[focus]?'hand-grab':'mushroom'));
@@ -578,7 +746,11 @@ for(let j=0;j<9800;j++){
  if((Z<forestEdge&&Math.abs(X)<13)||Math.abs(X-2*sin(Z*.18))<1.6)continue;
  plant.push({type:pick(['fern','grass','grass','fern',woodland==='leaf'?'fern':'fir','rock']),x:X,z:Z,size:.48+R()*.87,i:j})
 }
-
+for(let j=0;j<4400;j++){
+ const X=R()*208-104,Z=R()*215-10;
+ if(Math.abs(X)<82&&Z<160||Z<forestEdge||Math.abs(X-2*sin(Z*.18))<1.6)continue;
+ plant.push({type:pick(['fern','grass','grass','fern',woodland==='leaf'?'fern':'fir','rock']),x:X,z:Z,size:.48+R()*.87,i:j})
+}
 }
 growPlants();
 function backdrop(cam,S,C){
@@ -707,18 +879,19 @@ function drawMap(){
  for(let i=0;i<360;i+=24){line(m,0,i,360,i,'#9ccaae15',1);line(m,i,0,i,360,'#9ccaae15',1)}
  m.save();m.translate(180,180);m.scale(phoneLift?1.25:1,phoneLift?1.25:1);m.translate(-180,-180);
  m.fillStyle='#ffdc96';m.font='bold 27px system-ui';m.textAlign='center';m.fillText('N',180,65);
+ const bounds=mapBounds(),mx=108/bounds.x,mz=206/bounds.z;
  m.strokeStyle='#fffa';m.lineWidth=2;m.strokeRect(72,72,216,216);
- for(let o of things)if(o.type==='tree'&&Math.abs(o.x)<=72&&o.z>=8&&o.z<=153)oval(m,180+1.5*o.x,278-1.34*o.z,2,2,'#62836280');
+ for(let o of things)if(o.type==='tree'&&Math.abs(o.x)<=bounds.x&&o.z>=8&&o.z<=bounds.z)oval(m,180+mx*o.x,278-mz*o.z,soloRun?1.7:2,soloRun?1.7:2,'#62836280');
  m.fillStyle='#ffd377';m.fillRect(174,279,12,12);if(!duel){m.fillStyle='#ffae76';m.fillRect(189,280,9,9)}
  for(const [name,X,Z] of rivals){
- const u=180+1.5*X,v=278-1.34*Z;
+ const u=180+mx*X,v=278-mz*Z;
  oval(m,u,v,10,10,'#ff9348');
  if(phoneLift){m.fillStyle='#fff';m.font='bold 13px system-ui';m.fillText(name.slice(0,9),u,v-14)}
  }
  line(m,180,278,180,249,'white',4);
  m.fillStyle='#fff';m.fillRect(180,249,26,15);m.font='bold 21px system-ui';if(phoneLift)m.fillText('PARKING',180,240);
  if(phoneLift){m.fillStyle='#ffdc96';m.font='bold 14px system-ui';m.fillText(duel?'SKUP':'SKUP · SKLEP',180,302);m.fillText('Do startu · '+Math.round(hypot(x,z))+' m',180,320)}
- m.save();m.translate(180+1.5*x,278-1.34*z);m.rotate(a);
+ m.save();m.translate(180+mx*x,278-mz*z);m.rotate(a);
  m.beginPath();m.moveTo(0,-19);m.lineTo(13,13);m.lineTo(0,8);m.lineTo(-13,13);m.closePath();m.strokeStyle='#0a322a';m.lineWidth=4;m.stroke();m.fillStyle='#58ffce';m.fill();m.restore();m.restore()
 }
 const defaultControls={move:100,look:65,dead:15,opacity:80};
@@ -774,7 +947,7 @@ if(typeof window!=='undefined'){
 }
 syncSettings();showPanel('main');
 loadArt();let last=0;
-function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&entered&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:owns('boots'),knife:blade()})}requestAnimationFrame(frame)}
+function frame(now){let dt=Math.min(.06,(now-last)/1000);last=now;if(ready&&entered&&(duel||!$('panel').open)&&!ended){step(dt);render();phoneLift=Math.max(0,Math.min(1,phoneLift+dt*(mapMode?2.3:-2.8)));drawMap();if(!zoom)window.drawHiker?.(g,{phoneLift,radar,W,H,horizon,stride,pace,gesture,goods,capacity:cap(),species,boots:!!activeGear('boots'),knife:blade()})}requestAnimationFrame(frame)}
 requestAnimationFrame(frame)
 </script></html>
 

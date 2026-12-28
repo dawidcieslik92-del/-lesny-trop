@@ -53,14 +53,14 @@ assert.match($('wares').innerHTML,/equipment-photo/);assert.match($('wares').inn
 near('poo');assert.equal($('say').textContent,'nosz k*rwa mać');
 near('web');assert(web>time);near('mos');assert.equal(things.length,0);time+=4;
 R=()=>.1;near('root');assert.equal(goods.length,6);assert.equal(things.length,5);
-for(let t of ['boar']){things.length=0;add(t,0,4);step(.05);assert(things[0].z<4);let before=clock;near(t);assert(before-clock>4)}
+things.length=0;x=0;z=20;soloRun=true;health=100;time=20;add('boar',0,30);const wild=things[0];boarStep(wild,.05);assert(wild.warnUntil>time&&wild.z===30);time+=3.6;boarStep(wild,.05);assert(wild.z<30);wild.z=20.6;boarStep(wild,.05);assert.equal(health,75);assert.equal(wild.cool,time+25);soloRun=false;health=100;blocked=0;
 x=3.5;z=6.8;profile.money=250;assert(!buy("basket"));assert(buy("tote"));assert.equal(cap(),18);assert(buy("basket"));assert.equal(cap(),28);assert(!buy("big"));profile.xp=200;assert(buy("big"));assert.equal(cap(),46);assert(!buy("big"));
 profile.money=320;assert(!buy('spray'));assert.equal(profile.money,320);assert(!buy('ranger'));profile.salvage.can++;assert(buy('ranger'));assert.equal(blade(),'ranger');assert.equal(profile.salvage.tire,0);
 assert(buy('optics'));gesture=null;let focal=F;toggleScope();assert.equal(F,3*focal);assert.equal($('scope').textContent,'Odsuń 1×');assert.equal($('lens').hidden,false);toggleScope();assert.equal(F,focal);assert.equal($('lens').hidden,true);
 toggleScope();showPanel('inventory');assert.equal(F,focal);assert(!zoom);closePanel();
 toggleScope();onkeydown({code:'Escape'});assert(!zoom);assert.equal(F,focal);
 toggleScope();onresize();assert(!zoom);assert.equal(F,baseF);assert($('lens').hidden);assert(equip('basic'));assert.equal(blade(),'basic');assert(equip('knife'));animateUse('pick','cap');assert.equal(gesture.knife,'knife');
-time=40;step(.01);assert(rain);clock=.001;step(.01);assert(ended);
+time=40;step(.01);assert(rain);duel=true;deadline=Date.now()-1;step(.01);assert(ended);
 `,{assert,localStorage,Image:class {},innerWidth:390,innerHeight:840,requestAnimationFrame(){},document:{getElementById:id=>els[id]??={style:{},setPointerCapture(){},setAttribute(){},getBoundingClientRect:()=>({width:100,height:100,left:0,top:0}),replaceChildren(){},append(){},getContext:()=>ctx,showModal(){this.open=true},close(){this.open=false;this.onclose?.()}},createElement:()=>({getContext:()=>ctx})}})
 console.log('OK')
 

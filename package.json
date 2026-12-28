@@ -1,11 +1,11 @@
 {
   "name": "lesny-trop",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "private": true,
   "type": "module",
   "scripts": {
     "start": "node lan.cjs",
-    "test": "node test.cjs && node test-parking.mjs && node test-lan.cjs",
+    "test": "node test.cjs && node test-parking.mjs && node test-lan.cjs && node test-survival.cjs",
     "build": "esbuild src/forest.js --bundle --minify --outfile=dist/forest.js && node -e \"require('fs').copyFileSync('node_modules/peerjs/dist/peerjs.min.js','dist/peer.js');require('fs').copyFileSync('node_modules/nipplejs/dist/nipplejs.js','dist/nipplejs.js')\""
   },
   "dependencies": {
@@ -18,5 +18,3 @@
     "esbuild": "0.25.9"
   }
 }
-
-

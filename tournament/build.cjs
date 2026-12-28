@@ -8,5 +8,6 @@ let ctx={innerWidth:390,innerHeight:840,document:{getElementById:()=>({getContex
 vm.runInNewContext(src.slice(0,src.indexOf('function speak('))+';this.masses=avgMass;this.prices=value;',ctx)
 for(let f of ['masses','prices'])fs.writeFileSync(out+'/'+f+'.json',JSON.stringify(ctx[f]))
 html=html .replace('loadArt();let last=0;',()=>fs.readFileSync('tournament/turniej.js','utf8')+'\nloadArt();let last=0;').replace('Menu · 1 na 1','Turnieje').replace(' /　03',' /　04')
-html=html.replace('if(duel)points=Math.max(0,points-(t===\'boar\'?8:5))','if(duel)blocked=time+2').replace('Złapany! Tracisz punkty.','Złapany! Postój 2 s.').replace("let n=goods.length&&","let n=!duel&&goods.length&&").replace('time=240-clock','time=(game?.duration||240)-clock').replace("if(clock<=0)","if(clock<=0&&!session)").replace("if(e.code==='KeyP'){","if(e.code==='KeyP'){if(session&&!duel)return;").replace("if(ended)return;turn","if(ended)return;turn").replace("if(!duel&&document.hidden","if(!session&&document.hidden")
+html=html.replace("points=Math.max(0,points-8)","blocked=time+2").replace('Dzik cię dogonił! Tracisz punkty.','Dzik cię dogonił! Postój 2 s.').replace("let n=goods.length&&","let n=!duel&&goods.length&&").replace('time=240-clock','time=(game?.duration||240)-clock').replace("if(duel&&clock<=0)","if(duel&&clock<=0&&!session)").replace("if(e.code==='KeyP'){","if(e.code==='KeyP'){if(session&&!duel)return;").replace("if(ended)return;turn","if(ended)return;turn").replace("if(!duel&&document.hidden","if(!session&&document.hidden")
 fs.writeFileSync(out+'/index.html',html)
+
